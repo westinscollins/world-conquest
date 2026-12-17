@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Glow Up">
+<meta name="theme-color" content="#101114">
+<title>Glow Up</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f2ee,#101114);--card:light-dark(#ffffff,#1a1b20);--card2:light-dark(#efebe6,#23242b);--ink:light-dark(#17171a,#f3f1ee);--mut:light-dark(#6c6a70,#9a99a2);--line:light-dark(#e2ddd6,#2c2d35);--acc:#ff9466;--acc2:light-dark(#d9632f,#ffb08a);--ok:light-dark(#1f9d74,#6fd8b0);--warn:#f2b84b;--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#app{max-width:560px;margin:0 auto;min-height:100%;padding:calc(var(--sat) + 14px) 16px calc(var(--sab) + 96px)}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+header h1{margin:0;font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+header p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--card2);font-size:13px;font-weight:600;white-space:nowrap}
+.card{background:var(--card);border-radius:22px;padding:16px;margin-bottom:12px;border:1px solid var(--line)}
+.card h2{margin:0 0 10px;font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px}
+.card h2 small{margin-left:auto;color:var(--mut);font-size:13px;font-weight:500}
+.mut{color:var(--mut);font-size:14px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 100% 0%,rgba(255,148,102,.38),transparent 55%),var(--card);display:flex;gap:16px;align-items:center}
+.ring{width:118px;height:118px;flex:none;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:28px;font-weight:800;line-height:1}
+.ring b span{display:block;font-size:11px;font-weight:600;color:var(--mut);margin-top:3px}
+.hero h3{margin:0;font-size:22px;line-height:1.15;font-weight:800}
+.hero p{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.days{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -2px 6px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;scroll-snap-align:center;width:50px;padding:8px 0 9px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:center;font-size:12px;color:var(--mut)}
+.day b{display:block;font-size:17px;color:var(--ink);margin:1px 0 4px}
+.day i{display:block;width:26px;height:4px;border-radius:4px;margin:0 auto;background:var(--line);overflow:hidden}
+.day i em{display:block;height:100%;background:var(--ok)}
+.day.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day.on b{color:var(--bg)}
+.day.fut{opacity:.55}
+.grp{margin:4px 0 2px;font-size:13px;font-weight:700;color:var(--mut)}
+.it{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 4px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left}
+.it:last-child{border-bottom:0}
+.ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;transition:background .2s,border-color .2s,transform .15s}
+.it.done .ck{background:var(--ok);border-color:var(--ok);transform:scale(1.05)}
+.it.done .ck::after{content:"";width:10px;height:6px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:translateY(-1px) rotate(-45deg)}
+.it .t{flex:1}
+.it .t b{display:block;font-weight:600;font-size:15px}
+.it .t span{display:block;color:var(--mut);font-size:13px}
+.it.done .t b{color:var(--mut);text-decoration:line-through}
+.water{display:flex;align-items:center;gap:10px}
+.drops{display:flex;gap:5px;flex:1;flex-wrap:wrap}
+.drops i{width:18px;height:24px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--line)}
+.drops i.on{background:#5fb9e8}
+.rb{width:44px;height:44px;border-radius:50%;border:0;background:var(--card2);font-size:22px;font-weight:600;display:grid;place-items:center}
+.rb.acc{background:var(--acc);color:#1a0d05}
+.tip{display:flex;gap:12px;align-items:flex-start}
+.tip .ic{width:38px;height:38px;border-radius:12px;background:rgba(255,148,102,.16);color:var(--acc2);display:grid;place-items:center;flex:none;font-weight:800}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;padding:8px 10px calc(var(--sab) + 8px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+nav.tabs div{display:flex;width:100%;max-width:560px}
+nav.tabs button{flex:1;border:0;background:none;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mut);min-height:50px}
+nav.tabs button svg{width:23px;height:23px}
+nav.tabs button.on{color:var(--acc2)}
+.ex{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.ex:last-child{border-bottom:0}
+.ex .n{width:30px;height:30px;border-radius:10px;background:var(--card2);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.ex .t{flex:1}
+.ex .t b{display:block;font-weight:600;font-size:15px}
+.ex .t span{color:var(--mut);font-size:13px}
+.ex .sets{display:flex;gap:5px}
+.ex .sets button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:none;font-size:12px;font-weight:700;color:var(--mut)}
+.ex .sets button.on{background:var(--acc);border-color:var(--acc);color:#1a0d05}
+.seg{display:flex;gap:6px;background:var(--card2);padding:4px;border-radius:14px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;border-radius:11px;padding:9px 0;font-weight:700;font-size:14px;color:var(--mut);min-height:40px}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.timer{display:flex;align-items:center;gap:12px}
+.timer b{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;flex:1}
+.btn{border:0;border-radius:14px;padding:12px 16px;font-weight:700;font-size:15px;background:var(--card2);min-height:44px}
+.btn.acc{background:var(--acc);color:#1a0d05}
+.step{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step .n{width:26px;height:26px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.step b{font-weight:600}
+.step p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.ev{padding:12px 0;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:0}
+.ev header{margin:0 0 4px}
+.ev h4{margin:0;font-size:16px;font-weight:700}
+.ev p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.tag{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px}
+.tag.do{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
+.tag.opt{background:color-mix(in srgb,var(--warn) 22%,transparent);color:light-dark(#9a6a00,#f2c66b)}
+.tag.skip{background:rgba(240,90,90,.18);color:light-dark(#c23a3a,#ff9a9a)}
+.tag.huh{background:var(--card2);color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.cell{aspect-ratio:1;border-radius:12px;background:var(--card2);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mut);border:0;position:relative;overflow:hidden}
+.cell em{position:absolute;inset:auto 0 0 0;background:var(--ok);opacity:.85}
+.cell span{position:relative}
+.cell.today{outline:2px solid var(--acc);outline-offset:1px}
+.stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.stat div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.stat b{display:block;font-size:26px;font-weight:800;line-height:1.1}
+.stat span{font-size:12.5px;color:var(--mut)}
+.hrow{display:flex;align-items:center;gap:10px;margin:8px 0}
+.hrow span{width:110px;font-size:14px}
+.hrow .bar{flex:1;height:10px;border-radius:9px;background:var(--card2);overflow:hidden}
+.hrow .bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.hrow em{font-style:normal;font-size:13px;color:var(--mut);width:42px;text-align:right}
+.phase{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.phase:last-child{border-bottom:0}
+.phase .dot{width:12px;height:12px;border-radius:50%;margin-top:6px;flex:none;background:var(--line)}
+.phase.cur .dot{background:var(--acc);box-shadow:0 0 0 5px rgba(255,148,102,.22)}
+.phase b{display:block}
+.phase ul{margin:4px 0 0;padding-left:18px;color:var(--mut);font-size:14px}
+ul.rules{margin:0;padding-left:18px}
+ul.rules li{margin:5px 0}
+.note{font-size:12.5px;color:var(--mut);margin-top:8px}
+#toast{position:fixed;left:50%;bottom:calc(var(--sab) + 84px);transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;transition:.3s;pointer-events:none;z-index:9;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.sync{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.sync i{width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.sync.ok i{background:var(--ok)}
+section{display:none;animation:in .3s ease}
+section.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <section id="s-today" class="on"></section>
+  <section id="s-plan"></section>
+  <section id="s-work"></section>
+  <section id="s-face"></section>
+  <section id="s-prog"></section>
+</div>
+<nav class="tabs" aria-label="Sections"><div>
+  <button data-tab="today" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>Today</button>
+  <button data-tab="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Plan</button>
+  <button data-tab="work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>Workout</button>
+  <button data-tab="face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9 10h.01M15 10h.01M8.5 14.5c2 2 5 2 7 0"/></svg>Face</button>
+  <button data-tab="prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8"/></svg>Progress</button>
+</div></nav>
+<div id="toast" role="status"></div>
+<script>
+{
+/* ---------- plan data ---------- */
+const START=[2026,11,17], N=18;
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const dayDate=i=>new Date(START[0],START[1],START[2]+i);
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const todayIdx=()=>{ const t=new Date(); const d=Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-dayDate(0))/864e5); return d };
+// workout for each of the 18 days (A/C upper, B/D lower, R rest = walk + stretch)
+const WPLAN=['A','B','R','C','D','R','A','B','R','C','D','R','A','B','R','C','D','R'];
+const WORK={
+  A:{name:'Upper body + posture',ex:[['Push-ups','3 × as many as you can',3],['Pike push-ups','3 × 8',3],['Rows (dumbbell or towel-on-door)','3 × 12',3],['Band pull-aparts or reverse snow angels','3 × 15',3],['Plank','3 × 45 sec',3]]},
+  B:{name:'Lower body + core',ex:[['Squats or goblet squats','4 × 12',4],['Lunges','3 × 10 per leg',3],['Glute bridges','3 × 15',3],['Leg raises','3 × 12',3],['Side plank','3 × 30 sec each side',3]]},
+  C:{name:'Upper body + posture',ex:[['Push-ups (slow, 3 sec down)','3 × as many as you can',3],['Pike push-ups','3 × 8',3],['Rows','3 × 12',3],['Reverse snow angels','3 × 15',3],['Plank','3 × 45 sec',3]]},
+  D:{name:'Lower body + core',ex:[['Squats (pause at the bottom)','4 × 12',4],['Reverse lunges','3 × 10 per leg',3],['Single-leg glute bridges','3 × 10 per leg',3],['Leg raises','3 × 12',3],['Side plank','3 × 30 sec each side',3]]},
+  R:{name:'Rest day',ex:[['Walk','30–45 min, 8,000+ steps',1],['Stretch','10 min: hips, chest, hamstrings',1]]}
+};
+const PHASES=[
+  {n:'Week 1 · Set up',a:0,b:6,l:['Buy SPF 30+, a gentle cleanser and a moisturizer','Start the 4-day workout split','Build the water and sleep habits','Book a haircut for Dec 30 or 31']},
+  {n:'Week 2 · Stay consistent',a:7,b:13,l:['Holiday meals are fine: get back on plan at the next meal','Keep sugary drinks out','Don’t skip the morning SPF']},
+  {n:'Final days · Peak',a:14,b:17,l:['Haircut Dec 30 or 31','Lower salt and plenty of water for the last 2 days','Best sleep of the 18 days','Ice roller in the morning','No new skincare products']}
+];
+// the daily checklist
+const BASE=[
+  ['m','sleep','Woke up after 8+ hours','Same bedtime every night'],
+  ['m','spf','Morning skincare + SPF 30+','Cleanse · moisturize · sunscreen'],
+  ['m','posture','Posture drill (2 min)','15 chin tucks · 15 wall angels'],
+  ['d','protein','Protein at every meal','Eggs, yogurt, chicken, fish, beans, tofu'],
+  ['d','veg','Fruit or veg twice','Half the plate, two meals'],
+  ['d','nosoda','No soda or sugary drinks','Water, milk or unsweetened tea instead'],
+  ['d','steps','8,000+ steps','A walk counts'],
+  ['d','workout','Today’s workout',''],
+  ['d','tongue','Tongue up, lips closed, nose breathing','A posture habit, not a jaw changer'],
+  ['n','pm','Night skincare','Cleanse · moisturize · spot treatment if needed'],
+  ['n','phone','Phone down 30 min before bed','Helps you fall asleep faster']
+];
+const EXTRA={0:[['d','buy','Buy SPF, cleanser and moisturizer','Drugstore brands are fine']],1:[['d','book','Book a haircut for Dec 30 or 31','3–5 days before the end looks best']],3:[['n','pillow','Change pillowcase','Do it twice a week']],7:[['n','pillow','Change pillowcase','Do it twice a week']],10:[['n','pillow','Change pillowcase','Do it twice a week']],13:[['d','haircut','Haircut (today or tomorrow)','Bring a photo of what you want']],14:[['d','haircut','Haircut if not done yet','']],16:[['d','salt','Lower salt today','Less puffiness tomorrow']],17:[['m','ice','Ice roller or cold water, 2–3 min','Temporary de-puffing'],['d','salt','Lower salt today','']]};
+const TIPS=['Posture is the fastest visible upgrade: ribs down, shoulders back, chin slightly tucked.','Salt holds water. Less salty snacks means less face puffiness by morning.','SPF is the single most important skincare step, even in winter.','Sleep is when skin repairs. Same bedtime beats sleeping in.','Don’t start strong new actives (retinoids, acids) now: they can irritate for 2–4 weeks.','Protein keeps you full and helps muscles respond to the workouts.','Clothes that fit your shoulders and waist matter more than brand.','Don’t pick at spots: it makes marks that last longer than the spot.','Holiday meals are fine. One meal off-plan changes nothing; get back on at the next one.','Teens need 8–10 hours of sleep. Under-eye bags are mostly a sleep problem.','Mewing won’t reshape bone, but tongue-up nose-breathing keeps your chin and neck posture good.','Cold water or an ice roller in the morning reduces puffiness for a few hours.','Brush twice, floss once. A clean smile is a big part of looking put-together.','Tidy stray brow hairs only. Over-plucking takes months to grow back.','Walk after dinner: it adds steps and helps digestion.','Keep hydrating: 8–10 glasses today.','Get your best sleep tonight and tomorrow night.','Final day: no new products, cold water splash, good posture. You did the work.'];
+const itemsFor=i=>{ const L=BASE.map(x=>x.slice()); (EXTRA[i]||[]).forEach(x=>L.push(x)); const w=WORK[WPLAN[i]]; const wi=L.find(x=>x[1]==='workout'); wi[2]=WPLAN[i]==='R'?'Rest day: walk + stretch':'Workout '+WPLAN[i]+': '+w.name; wi[3]=WPLAN[i]==='R'?'30–45 min walk and 10 min stretching':w.ex.length+' exercises · about 35 min'; return L };
+
+/* ---------- state + saving ---------- */
+const LS='glowup-v1';
+let S={}; try{ S=JSON.parse(localStorage.getItem(LS)||'{}')||{} }catch(e){ S={} }
+S.days=S.days||{};
+let db=null, uid=null, pend={}, wt={};
+const dayS=k=>S.days[k]||(S.days[k]={c:{},w:0,x:{}});
+function persist(k){ try{ localStorage.setItem(LS,JSON.stringify(S)) }catch(e){} if(!db||!uid) return; pend[k]=1; clearTimeout(wt[k]); wt[k]=setTimeout(()=>flush(k),500) }
+let busy={};
+async function flush(k){ if(busy[k]){ wt[k]=setTimeout(()=>flush(k),400); return } busy[k]=true; delete pend[k];
+  try{ const u=Date.now(); S.days[k].u=u; await db.collection('data/users/'+uid).doc('d'+k).set({c:S.days[k].c,w:S.days[k].w,x:S.days[k].x||{},u}); syncState(true) }catch(e){ syncState(false) } busy[k]=false }
+function syncState(ok){ document.querySelectorAll('.sync').forEach(el=>{ el.classList.toggle('ok',!!ok); el.lastChild.textContent=ok?' Saved to your account':' Saved on this device' }) }
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sel=Math.min(N-1,Math.max(0,todayIdx()));
+const pct=i=>{ const it=itemsFor(i), d=S.days[ymd(dayDate(i))]; if(!d) return 0; return Math.round(it.filter(x=>d.c[x[1]]).length/it.length*100) };
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('on'),1800) }
+const syncHTML=()=>'<span class="sync'+(db&&uid?' ok':'')+'"><i></i> '+(db&&uid?'Saved to your account':'Saved on this device')+'</span>';
+
+/* ---------- Today ---------- */
+function rToday(){
+  const ti=todayIdx(), i=sel, k=ymd(dayDate(i)), d=dayS(k), it=itemsFor(i), p=pct(i), left=Math.max(0,N-1-ti);
+  const ph=PHASES.find(x=>i>=x.a&&i<=x.b)||PHASES[0];
+  const C=2*Math.PI*50;
+  const head=ti<0?'Starts '+WD[dayDate(0).getDay()]+', '+MON[dayDate(0).getMonth()]+' '+dayDate(0).getDate():ti>=N?'Plan finished':'Day '+(ti+1)+' of '+N;
+  $('#s-today').innerHTML='<header><div><h1>Glow Up</h1><p>'+head+(ti>=0&&ti<N?' · '+left+' day'+(left!==1?'s':'')+' left':'')+'</p></div>'+syncHTML()+'</header>'+
+  '<div class="days" id="strip">'+[...Array(N)].map((_,j)=>{ const dd=dayDate(j); return '<button class="day'+(j===i?' on':'')+(j>ti?' fut':'')+'" data-d="'+j+'" aria-label="Day '+(j+1)+'">'+WD[dd.getDay()]+'<b>'+dd.getDate()+'</b><i><em style="width:'+pct(j)+'%"></em></i></button>' }).join('')+'</div>'+
+  '<div class="card hero"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="11"/><circle cx="60" cy="60" r="50" fill="none" stroke="var(--acc)" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-p/100))+'" style="transition:stroke-dashoffset .5s"/></svg><b>'+p+'%<span>day '+(i+1)+'</span></b></div><div><h3>'+(i===ti?'Today':WD[dayDate(i).getDay()]+', '+MON[dayDate(i).getMonth()]+' '+dayDate(i).getDate())+'</h3><p>'+esc(ph.n)+'</p><p style="margin-top:8px;color:var(--ink)">'+(WPLAN[i]==='R'?'Rest day: walk + stretch':'Workout '+WPLAN[i]+' · '+WORK[WPLAN[i]].name)+'</p></div></div>'+
+  '<div class="card"><h2>Water<small>'+d.w+' of 10 glasses</small></h2><div class="water"><button class="rb" data-w="-1" aria-label="One less glass">−</button><div class="drops">'+[...Array(10)].map((_,j)=>'<i class="'+(j<d.w?'on':'')+'"></i>').join('')+'</div><button class="rb acc" data-w="1" aria-label="One more glass">+</button></div></div>'+
+  [['m','Morning'],['d','During the day'],['n','Night']].map(([g,n])=>'<div class="card"><h2>'+n+'<small>'+it.filter(x=>x[0]===g&&d.c[x[1]]).length+'/'+it.filter(x=>x[0]===g).length+'</small></h2>'+it.filter(x=>x[0]===g).map(x=>'<button class="it'+(d.c[x[1]]?' done':'')+'" data-c="'+x[1]+'"><span class="ck"></span><span class="t"><b>'+esc(x[2])+'</b>'+(x[3]?'<span>'+esc(x[3])+'</span>':'')+'</span></button>').join('')+'</div>').join('')+
+  '<div class="card tip"><span class="ic">!</span><div><b>Tip of the day</b><div class="mut">'+esc(TIPS[i])+'</div></div></div>';
+  const st=$('#strip .day.on'); if(st) st.scrollIntoView({inline:'center',block:'nearest'});
+}
+$('#s-today').addEventListener('click',e=>{
+  const dd=e.target.closest('[data-d]'); if(dd){ sel=+dd.dataset.d; rToday(); return }
+  const k=ymd(dayDate(sel)), d=dayS(k);
+  const w=e.target.closest('[data-w]'); if(w){ d.w=Math.max(0,Math.min(10,d.w+ +w.dataset.w)); d.c.water=d.w>=8?1:0; persist(k); rToday(); if(d.w===8&&+w.dataset.w>0) toast('8 glasses, nice'); return }
+  const c=e.target.closest('[data-c]'); if(c){ d.c[c.dataset.c]=d.c[c.dataset.c]?0:1; persist(k); const before=pct(sel); rToday(); if(pct(sel)===100&&before===100) toast('Perfect day ✓'); return }
+});
+
+/* ---------- Plan ---------- */
+function rPlan(){ const ti=todayIdx();
+  $('#s-plan').innerHTML='<header><div><h1>The plan</h1><p>Dec 17 → Jan 3 · 18 days</p></div></header>'+
+  '<div class="card"><h2>What can change in 18 days</h2><p class="mut" style="margin:0">Less puffiness, calmer skin, better posture, sharper grooming and a slightly tighter body. Bone structure and jawline shape won’t change in 2.5 weeks.</p></div>'+
+  '<div class="card"><h2>Phases</h2>'+PHASES.map(p=>'<div class="phase'+(ti>=p.a&&ti<=p.b?' cur':'')+'"><span class="dot"></span><div><b>'+esc(p.n)+'</b><span class="mut">'+MON[dayDate(p.a).getMonth()]+' '+dayDate(p.a).getDate()+' – '+MON[dayDate(p.b).getMonth()]+' '+dayDate(p.b).getDate()+'</span><ul>'+p.l.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></div>').join('')+'</div>'+
+  '<div class="card"><h2>Diet rules</h2><ul class="rules"><li><b>Protein at every meal</b>, about 1.6 g per kg of body weight a day.</li><li><b>Half your plate fruit or veg</b>, twice a day.</li><li><b>Water:</b> 8–10 glasses (2–3 L).</li><li><b>No soda or sugary drinks.</b> The easiest visible win.</li><li><b>Less salty processed food</b> (chips, instant noodles, fast food): salt shows up as face puffiness.</li><li><b>No crash dieting or skipped meals.</b> It dulls skin, weakens hair and isn’t safe while you’re still growing.</li><li><b>Optional, if you get acne:</b> try less milk and sugary food. The evidence is moderate.</li></ul></div>'+
+  '<div class="card"><h2>Grooming checklist</h2><ul class="rules"><li><b>Haircut</b> Dec 30 or 31, with a photo of what you want.</li><li><b>Brows:</b> tidy stray hairs only.</li><li><b>Teeth:</b> brush twice, floss once. Ask a dentist before whitening strips, especially under 18.</li><li><b>Clothes</b> that fit your shoulders and waist.</li><li><b>Sleep 8–10 hours</b>, same time every night.</li></ul></div>'+
+  '<div class="card"><h2>Workout calendar</h2><div class="grid">'+WPLAN.map((w,j)=>'<button class="cell'+(j===ti?' today':'')+'" data-go="'+j+'" aria-label="Day '+(j+1)+'"><span>'+(w==='R'?'·':w)+'</span></button>').join('')+'</div><p class="note">A and C: upper body + posture. B and D: lower body + core. · = rest day (walk + stretch).</p></div>';
+}
+$('#s-plan').addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(g){ sel=+g.dataset.go; tab('today') } });
+
+/* ---------- Workout ---------- */
+let wSel=null, rest={left:0,iv:null};
+function rWork(){ const ti=Math.min(N-1,Math.max(0,todayIdx())); if(!wSel) wSel=WPLAN[ti]==='R'?'A':WPLAN[ti]; const k=ymd(dayDate(ti)), d=dayS(k); d.x=d.x||{}; const w=WORK[wSel];
+  $('#s-work').innerHTML='<header><div><h1>Workout</h1><p>Today: '+(WPLAN[ti]==='R'?'rest day (walk + stretch)':'Workout '+WPLAN[ti])+'</p></div></header>'+
+  '<div class="seg">'+['A','B','C','D'].map(x=>'<button data-ws="'+x+'" class="'+(x===wSel?'on':'')+'">'+x+'</button>').join('')+'</div>'+
+  '<div class="card"><h2>'+esc(w.name)+'<small>tap a circle per set</small></h2>'+w.ex.map((x,j)=>{ const key=wSel+j; const done=d.x[key]||0; return '<div class="ex"><span class="n">'+(j+1)+'</span><span class="t"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></span><span class="sets">'+[...Array(x[2])].map((_,s)=>'<button class="'+(s<done?'on':'')+'" data-set="'+key+'" data-s="'+(s+1)+'" aria-label="Set '+(s+1)+'">'+(s+1)+'</button>').join('')+'</span></div>' }).join('')+'</div>'+
+  '<div class="card"><h2>Rest timer</h2><div class="timer"><b id="rt">'+(rest.left?fmt(rest.left):'1:00')+'</b><button class="btn" data-rt="60">60s</button><button class="btn" data-rt="90">90s</button><button class="btn acc" data-rt="0">'+(rest.left?'Stop':'Start')+'</button></div></div>'+
+  '<div class="card"><h2>Posture drill · every day</h2><div class="step"><span class="n">1</span><div><b>Chin tucks × 15</b><p>Slide your head straight back, making a double chin. Hold 2 seconds.</p></div></div><div class="step"><span class="n">2</span><div><b>Wall angels × 15</b><p>Back flat on a wall, arms in a W, slide up to a Y and back down slowly.</p></div></div><div class="step"><span class="n">3</span><div><b>Stand tall</b><p>Ribs down, shoulders back and down. Check it every time you sit down.</p></div></div></div>'+
+  '<div class="card"><h2>Every day</h2><p class="mut" style="margin:0">8,000–10,000 steps. On rest days, a 30–45 minute walk plus 10 minutes of stretching.</p></div>';
+}
+const fmt=s=>Math.floor(s/60)+':'+pad(s%60);
+function startRest(s){ clearInterval(rest.iv); rest.left=s; rest.iv=setInterval(()=>{ rest.left--; const el=$('#rt'); if(el) el.textContent=fmt(Math.max(0,rest.left)); if(rest.left<=0){ clearInterval(rest.iv); rest.left=0; toast('Rest over: next set'); try{ navigator.vibrate&&navigator.vibrate(200) }catch(e){} if(cur==='work') rWork() } },1000); rWork() }
+$('#s-work').addEventListener('click',e=>{ const ws=e.target.closest('[data-ws]'); if(ws){ wSel=ws.dataset.ws; rWork(); return }
+  const st=e.target.closest('[data-set]'); if(st){ const ti=Math.min(N-1,Math.max(0,todayIdx())), k=ymd(dayDate(ti)), d=dayS(k); d.x=d.x||{}; const n=+st.dataset.s; d.x[st.dataset.set]=(d.x[st.dataset.set]===n)?n-1:n;
+    const w=WORK[wSel]; const all=w.ex.every((x,j)=>(d.x[wSel+j]||0)>=x[2]); if(all&&wSel===WPLAN[ti]&&!d.c.workout){ d.c.workout=1; toast('Workout done ✓') } persist(k); rWork(); return }
+  const rt=e.target.closest('[data-rt]'); if(rt){ const v=+rt.dataset.rt; if(v) startRest(v); else if(rest.left){ clearInterval(rest.iv); rest.left=0; rWork() } else startRest(60) } });
+
+/* ---------- Face ---------- */
+const EVID=[
+  ['Mewing (tongue on the roof of the mouth)','opt','Posture habit only','No good studies show it reshapes the jaw in teens or adults. Keeping your tongue up, lips closed and breathing through your nose is a fine habit that helps you hold a better chin and neck posture. It won’t change bone in 2.5 weeks.'],
+  ['Ice roller, cold water, light facial massage (gua sha)','do','Worth doing','Reduces puffiness for a few hours. 2–3 minutes in the morning, especially on the final days.'],
+  ['Facial yoga / face exercises','opt','Optional','One small 2018 study (JAMA Dermatology, middle-aged women, 30 min a day) found slightly fuller cheeks, but only after 20 weeks. Harmless, but don’t expect a visible change by Jan 3.'],
+  ['Jaw exercisers / very hard gum','skip','Skip','No evidence of visible change, and a real risk of jaw (TMJ) pain.'],
+  ['“Aero”','huh','Not a recognized method','Not a standard name for a facial technique. If it’s from an app or video, check the source before trying it.']
+];
+function rFace(){
+  $('#s-face').innerHTML='<header><div><h1>Face</h1><p>Skincare and what actually works</p></div></header>'+
+  '<div class="card"><h2>Morning</h2>'+[['Gentle cleanser','Or just water if your skin is dry.'],['Moisturizer','Any simple, fragrance-free one.'],['SPF 30+','The most important step, even in winter.']].map((x,j)=>'<div class="step"><span class="n">'+(j+1)+'</span><div><b>'+x[0]+'</b><p>'+x[1]+'</p></div></div>').join('')+'</div>'+
+  '<div class="card"><h2>Night</h2>'+[['Gentle cleanser','Wash off the day and the sunscreen.'],['Moisturizer','Same one as the morning is fine.'],['If you have acne','Benzoyl peroxide 2.5–5% on the problem areas.']].map((x,j)=>'<div class="step"><span class="n">'+(j+1)+'</span><div><b>'+x[0]+'</b><p>'+x[1]+'</p></div></div>').join('')+'</div>'+
+  '<div class="card"><h2>Don’t</h2><ul class="rules"><li><b>Don’t start strong new actives now</b> (retinoids, acids): they often irritate or “purge” for 2–4 weeks. Start them after Jan 3 if you want long-term results.</li><li>Don’t pick at spots.</li><li>Do use lip balm and change your pillowcase twice a week.</li></ul></div>'+
+  '<div class="card"><h2>Face exercises: the evidence</h2>'+EVID.map(x=>'<div class="ev"><header><h4>'+esc(x[0])+'</h4><span class="tag '+x[1]+'">'+esc(x[2])+'</span></header><p>'+esc(x[3])+'</p></div>').join('')+'</div>';
+}
+
+/* ---------- Progress ---------- */
+function rProg(){ const ti=todayIdx(); const upto=Math.min(N,Math.max(0,ti+1)); const P=[...Array(N)].map((_,j)=>pct(j));
+  let streak=0; for(let j=Math.min(N-1,ti);j>=0;j--){ if(P[j]>=80) streak++; else if(j===ti) continue; else break }
+  const avg=upto?Math.round(P.slice(0,upto).reduce((a,b)=>a+b,0)/upto):0; const perfect=P.filter(x=>x===100).length;
+  const keys=[['spf','SPF'],['workout','Workout'],['protein','Protein'],['nosoda','No soda'],['steps','Steps'],['sleep','Sleep 8+ h'],['water','Water 8+'],['posture','Posture']];
+  $('#s-prog').innerHTML='<header><div><h1>Progress</h1><p>'+(upto?upto+' of '+N+' days so far':'Starts Dec 17')+'</p></div>'+syncHTML()+'</header>'+
+  '<div class="stat"><div><b>'+avg+'%</b><span>average day</span></div><div><b>'+streak+'</b><span>day streak (80%+)</span></div><div><b>'+perfect+'</b><span>perfect days</span></div></div>'+
+  '<div class="card"><h2>All 18 days<small>tap a day to open it</small></h2><div class="grid">'+P.map((p,j)=>'<button class="cell'+(j===ti?' today':'')+'" data-go="'+j+'" aria-label="Day '+(j+1)+', '+p+' percent"><em style="height:'+p+'%"></em><span>'+dayDate(j).getDate()+'</span></button>').join('')+'</div></div>'+
+  '<div class="card"><h2>Habits so far</h2>'+keys.map(([k,n])=>{ let c=0; for(let j=0;j<upto;j++){ const d=S.days[ymd(dayDate(j))]; if(d&&d.c[k]) c++ } const r=upto?Math.round(c/upto*100):0; return '<div class="hrow"><span>'+n+'</span><span class="bar"><i style="width:'+r+'%"></i></span><em>'+c+'/'+upto+'</em></div>' }).join('')+'</div>'+
+  '<div class="card"><h2>Progress photos</h2><p class="mut" style="margin:0">Take a photo in the same spot and light on Day 1 (Dec 17), Day 9 (Dec 25) and Day 18 (Jan 3). Small changes are easier to see side by side than in the mirror.</p></div>';
+}
+$('#s-prog').addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(g){ sel=+g.dataset.go; tab('today') } });
+
+/* ---------- tabs ---------- */
+let cur='today'; const R={today:rToday,plan:rPlan,work:rWork,face:rFace,prog:rProg}, SEC={today:'s-today',plan:'s-plan',work:'s-work',face:'s-face',prog:'s-prog'};
+function tab(t){ cur=t; document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t)); document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===SEC[t])); R[t](); scrollTo(0,0) }
+document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+addEventListener('claude:export',e=>{ try{ e.detail.setRows('#s-today',[...Array(N)].map((_,j)=>({Day:j+1,Date:ymd(dayDate(j)),Workout:WPLAN[j],'Done %':pct(j)}))) }catch(_){} });
+rToday();
+
+/* ---------- account sync ---------- */
+(async()=>{ try{
+  const C=window.claude; if(!C||!C.use) return;
+  const [d,u]=await Promise.all([C.use('db'),C.use('user')]); if(!d||!u) return;
+  const id=await u.id(); if(!id) return; db=d; uid=id;
+  db.collection('data/users/'+uid).onSnapshot(snap=>{
+    let changed=false;
+    snap.docs.forEach(doc=>{ const k=(doc.id||'').slice(1); if(!/^\d{4}-\d\d-\d\d$/.test(k)||pend[k]||busy[k]) return; const v=doc.data(); const loc=S.days[k];
+      if(!loc||!loc.u||(v.u||0)>=(loc.u||0)){ S.days[k]={c:{...(v.c||{})},w:v.w||0,x:{...(v.x||{})},u:v.u||0}; changed=true } });
+    // first sync: push device-only days the account doesn't have yet
+    if(!snap.metadata||!snap.metadata.fromCache){ const have=new Set(snap.docs.map(x=>(x.id||'').slice(1))); Object.keys(S.days).forEach(k=>{ if(!have.has(k)&&(Object.values(S.days[k].c||{}).some(Boolean)||S.days[k].w)) persist(k) }) }
+    if(changed){ try{ localStorage.setItem(LS,JSON.stringify(S)) }catch(e){} R[cur]() }
+    syncState(true);
+  },()=>syncState(false));
+}catch(e){} })();
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
