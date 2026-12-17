@@ -502,6 +502,7 @@ function rProg(){ const ti=todayIdx(); const upto=Math.min(N,Math.max(0,ti+1)); 
   '<div class="stat"><div><b>'+avg+'%</b><span>average day</span></div><div><b>'+streak+'</b><span>day streak (80%+)</span></div><div><b>'+perfect+'</b><span>perfect days</span></div></div>'+
   '<div class="card"><h2>All 18 days<small>tap a day to open it</small></h2><div class="grid">'+P.map((p,j)=>'<button class="cell'+(j===ti?' today':'')+'" data-go="'+j+'" aria-label="Day '+(j+1)+', '+p+' percent"><em style="height:'+p+'%"></em><span>'+dayDate(j).getDate()+'</span></button>').join('')+'</div></div>'+
   '<div class="card"><h2>Habits so far</h2>'+keys.map(([k,n])=>{ let c=0; for(let j=0;j<upto;j++){ const d=S.days[ymd(dayDate(j))]; if(d&&d.c[k]) c++ } const r=upto?Math.round(c/upto*100):0; return '<div class="hrow"><span>'+n+'</span><span class="bar"><i style="width:'+r+'%"></i></span><em>'+c+'/'+upto+'</em></div>' }).join('')+'</div>'+
+  '<div class="card"><h2>App version<small>'+(window.GLOW_VER||'')+'</small></h2><p class="mut" style="margin:0 0 10px">The app updates by itself when you open it. If something looks old, tap below.</p><button class="btn acc" onclick="checkUpdate(this)">Check for updates</button></div>'+
   '<div class="card"><h2>Progress photos</h2><p class="mut" style="margin:0">Take a photo in the same spot and light on Day 1 (Dec 17), Day 9 (Dec 25) and Day 18 (Jan 3). Small changes are easier to see side by side than in the mirror.</p></div>';
 }
 $('#s-prog').addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(g){ sel=+g.dataset.go; tab('today') } });
@@ -530,6 +531,17 @@ rToday();
 }catch(e){} })();
 }
 </script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>
+window.GLOW_VER='Dec 17 · v2';
+if('serviceWorker' in navigator){
+  // when a newer version of the app installs, reload once so it shows straight away
+  let had=!!navigator.serviceWorker.controller, done=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(had&&!done){ done=true; location.reload() } had=true });
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{ r.update().catch(()=>{}); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') r.update().catch(()=>{}) }) }).catch(()=>{}));
+}
+async function checkUpdate(btn){ btn.textContent='Checking…';
+  try{ const r=await navigator.serviceWorker?.getRegistration(); if(r) await r.update(); const ks=await caches.keys(); await Promise.all(ks.map(k=>caches.delete(k))) }catch(e){}
+  location.reload() }
+</script>
 </body>
 </html>
