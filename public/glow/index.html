@@ -132,6 +132,67 @@ ul.rules li{margin:5px 0}
 section{display:none;animation:in .3s ease}
 section.on{display:block}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.gh{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--acc2);margin:16px 0 2px}
+.card>.gh:nth-child(2),.card>h2+p+.gh{margin-top:6px}
+.exr{padding:12px 0;border-bottom:1px solid var(--line)}
+.exr:last-child{border-bottom:0}
+.exh{display:flex;gap:12px;align-items:center;width:100%;background:none;border:0;padding:0;text-align:left;min-height:40px}
+.exh .t{flex:1}.exh .t b{display:block;font-weight:600;font-size:15px}.exh .t span{display:block;color:var(--mut);font-size:13px}
+.num{width:30px;height:30px;border-radius:10px;background:var(--card2);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.chev{width:18px;height:18px;color:var(--mut);flex:none;transition:transform .2s}
+.open .chev{transform:rotate(180deg)}
+.exd{display:none;margin:8px 0 0 42px;font-size:14px;color:var(--mut)}
+.open .exd{display:block}
+.exd ol{margin:0;padding-left:18px}.exd li{margin:3px 0}
+.exd .tg{margin:0 0 6px;color:var(--ink);font-weight:600;font-size:13px}
+.miss{margin:8px 0 0;font-size:13px}
+.warn{margin-top:8px;padding:8px 10px;border-radius:12px;background:rgba(240,90,90,.13);color:light-dark(#b03030,#ffb0b0);font-size:13px}
+.sets2{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0 42px;align-items:center}
+.sets2 button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:none;font-size:12px;font-weight:700;color:var(--mut)}
+.sets2 button.on{background:var(--acc);border-color:var(--acc);color:#1a0d05}
+.sets2 small{margin-left:auto;color:var(--mut);font-size:12px}
+.fxh{display:flex;align-items:center;gap:12px}
+.ckb{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:none;flex:none;display:grid;place-items:center;padding:0;transition:background .2s,border-color .2s}
+.ckb.done{background:var(--ok);border-color:var(--ok)}
+.ckb.done::after{content:"";width:10px;height:6px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:translateY(-1px) rotate(-45deg)}
+.fx.off{opacity:.55}
+.fx .exd{margin-left:42px}
+.blk{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.blk:last-child{border-bottom:0}
+.blk .t{flex:1}.blk .t b{display:block;font-weight:600}.blk .t span{color:var(--mut);font-size:13px}
+.blk em{font-style:normal;font-weight:700;font-size:14px}
+.blk.done em{color:var(--ok)}
+#restbar{position:fixed;left:50%;bottom:calc(var(--sab) + 80px);transform:translate(-50%,20px);z-index:6;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:99px;background:var(--ink);color:var(--bg);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#restbar.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#restbar b{font-size:20px;font-variant-numeric:tabular-nums}
+#restbar span{font-size:13px;opacity:.75}
+#restbar button{border:0;border-radius:99px;padding:8px 14px;background:var(--acc);color:#1a0d05;font-weight:700;font-size:14px}
+.pbar{height:14px;border-radius:9px;background:var(--card2);overflow:hidden;margin:4px 0 10px}
+.pbar i{display:block;height:100%;background:var(--ok);border-radius:9px;transition:width .3s}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border-radius:99px;background:var(--card2);font-size:13px;font-weight:600;border:0}
+.chip button{border:0;background:none;width:24px;height:24px;border-radius:50%;color:var(--mut);font-size:15px;line-height:1;padding:0}
+.qrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qrow .btn{padding:10px 14px}
+.inp{width:84px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;font-weight:700}
+.seg.sm{margin:0;padding:3px}.seg.sm button{min-height:34px;padding:5px 12px;font-size:13px}
+.meal{padding:12px 0;border-bottom:1px solid var(--line)}
+.meal:last-child{border-bottom:0}
+.meal header{margin:0 0 4px;gap:10px}
+.meal h4{margin:0;font-size:16px;font-weight:700}
+.meal ul{margin:4px 0 10px;padding-left:18px;color:var(--mut);font-size:14px}
+.pg{font-size:13px;font-weight:800;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok);white-space:nowrap}
+details.cat{border-bottom:1px solid var(--line)}
+details.cat:last-child{border-bottom:0}
+details.cat summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:12px 0;font-weight:700}
+details.cat summary::-webkit-details-marker{display:none}
+details.cat summary .chev{margin-left:auto}
+details.cat[open] summary .chev{transform:rotate(180deg)}
+.food{padding:7px 0 7px 2px;font-size:14px}
+.food b{display:block;font-weight:600}
+.food span{color:var(--mut)}
+nav.tabs button{font-size:10.5px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -141,6 +202,7 @@ section.on{display:block}
   <section id="s-plan"></section>
   <section id="s-work"></section>
   <section id="s-face"></section>
+  <section id="s-food"></section>
   <section id="s-prog"></section>
 </div>
 <nav class="tabs" aria-label="Sections"><div>
@@ -148,9 +210,11 @@ section.on{display:block}
   <button data-tab="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Plan</button>
   <button data-tab="work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>Workout</button>
   <button data-tab="face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9 10h.01M15 10h.01M8.5 14.5c2 2 5 2 7 0"/></svg>Face</button>
+  <button data-tab="food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20c-4.5 0-7.5-3.5-7.5-8 0-3 2-5.5 4.5-5.5 1.3 0 2.2.6 3 .6s1.7-.6 3-.6c2.5 0 4.5 2.5 4.5 5.5 0 4.5-3 8-7.5 8z"/><path d="M12 6.6c0-2 1-3.4 3-4"/></svg>Food</button>
   <button data-tab="prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8"/></svg>Progress</button>
 </div></nav>
 <div id="toast" role="status"></div>
+<div id="restbar" role="timer" aria-live="off"><span>Rest</span><b id="rbt">1:00</b><button data-skip>Skip</button></div>
 <script>
 {
 /* ---------- plan data ---------- */
@@ -160,15 +224,110 @@ const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const dayDate=i=>new Date(START[0],START[1],START[2]+i);
 const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const todayIdx=()=>{ const t=new Date(); const d=Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-dayDate(0))/864e5); return d };
-// workout for each of the 18 days (A/C upper, B/D lower, R rest = walk + stretch)
-const WPLAN=['A','B','R','C','D','R','A','B','R','C','D','R','A','B','R','C','D','R'];
+// weekly split by weekday (Sun..Sat): 1 pull strength, 2 legs, 3 pull power, 4 full body (optional), R rest
+const WEEK=['R','1','2','R','3','R','4'];
+const WPLAN=[...Array(N)].map((_,j)=>WEEK[dayDate(j).getDay()]);
+const LIGHT=j=>{ const g=dayDate(j).getDay(); return g===0||g===3 };
+const restName=j=>dayDate(j).getDay()===3?'Rest day: walk, or easy climbing on big holds':'Rest day: walk + stretch';
+const wLabel=j=>WPLAN[j]==='R'?restName(j):'Day '+WPLAN[j]+' · '+WORK[WPLAN[j]].name;
+const E=(n,d,s,r,c,w)=>({n,d,s,r,c,w});
+const HANGW='Stop at once if you feel sharp pain at the base of a finger or a “pop”: that can be a pulley (A2) injury. See a physio.';
 const WORK={
-  A:{name:'Upper body + posture',ex:[['Push-ups','3 × as many as you can',3],['Pike push-ups','3 × 8',3],['Rows (dumbbell or towel-on-door)','3 × 12',3],['Band pull-aparts or reverse snow angels','3 × 15',3],['Plank','3 × 45 sec',3]]},
-  B:{name:'Lower body + core',ex:[['Squats or goblet squats','4 × 12',4],['Lunges','3 × 10 per leg',3],['Glute bridges','3 × 15',3],['Leg raises','3 × 12',3],['Side plank','3 × 30 sec each side',3]]},
-  C:{name:'Upper body + posture',ex:[['Push-ups (slow, 3 sec down)','3 × as many as you can',3],['Pike push-ups','3 × 8',3],['Rows','3 × 12',3],['Reverse snow angels','3 × 15',3],['Plank','3 × 45 sec',3]]},
-  D:{name:'Lower body + core',ex:[['Squats (pause at the bottom)','4 × 12',4],['Reverse lunges','3 × 10 per leg',3],['Single-leg glute bridges','3 × 10 per leg',3],['Leg raises','3 × 12',3],['Side plank','3 × 30 sec each side',3]]},
-  R:{name:'Rest day',ex:[['Walk','30–45 min, 8,000+ steps',1],['Stretch','10 min: hips, chest, hamstrings',1]]}
+  '1':{name:'Pulling strength + fingers',time:'about 60 min',ex:[
+    'Finger block · first, while fresh',
+    E('Feet-assisted dead hang (open hand)','6 × 10 s · rest 50 s',6,50,['Put a box under the bar so your feet take about 40% of your weight in week 1.','Hands shoulder-width, thumbs around the bar, open hand. Never a full crimp.','Pull your shoulders slightly down and back. Don’t hang loose with shoulders by your ears.','Take a little weight off your feet each week. Full hang by about week 4–6, only if fingers feel normal the next morning.'],HANGW),
+    E('Finger rolls (barbell or dumbbell)','3 × 12 · rest 60 s',3,60,['Sit with forearms on your thighs, palms up.','Let the bar roll down to your fingertips.','Curl it back up into a fist. About 2 seconds each way.','Start light: about 10–15 kg on a barbell.']),
+    E('Wrist curls','3 × 15 · rest 45 s',3,45,['Forearms on a bench, palms up, wrists just past the edge.','Curl with the wrist only. Lower over 2 seconds.']),
+    E('Reverse wrist curls','3 × 15 · rest 45 s',3,45,['Palms down, about half your wrist-curl weight.','Lift the back of your hand, lower slowly. Balances the forearm and protects against climber’s elbow.']),
+    'Pulling block',
+    E('Scapular pull-ups','3 × 8 · 2 s hold · rest 60 s',3,60,['Dead hang with straight arms.','Pull your shoulder blades down and together to lift 3–5 cm, without bending your elbows.','Hold 2 seconds, lower slowly.','Mistake: bending your arms.']),
+    E('Pull-ups','4 × 4–6 · rest 2–3 min',4,150,['Start from active shoulders.','Pull your chest toward the bar, chin over.','Lower over 3 seconds.','When 4 × 6 is clean, add 2.5 kg (belt or a dumbbell between your feet).','Mistakes: kipping, half reps, shrugging at the top.']),
+    E('Lock-off holds','3 rounds · rest 2 min',3,120,['Pull up and hold chin over the bar for 5 s.','Lower to elbows at 90° and hold 5 s.','Lower to elbows at 120° and hold 5 s, then lower slowly. That is 1 round.','Shoulders down, core squeezed.'],'Don’t drop out of the hold. Lower under control.'),
+    E('Barbell bent-over row','3 × 8 · rest 90 s',3,90,['Hinge to about 45° with a flat back.','Pull the bar to your lower ribs, squeezing your shoulder blades.','Lower over 2 seconds.','Mistake: jerking with your lower back.']),
+    E('Hollow body hold','3 × 20–30 s · rest 45 s',3,45,['Lie on your back, press your lower back into the floor.','Lift arms overhead and legs 15–30 cm off the floor.','If your lower back lifts, bend your knees.'])]},
+  '2':{name:'Legs + core',time:'about 50 min',ex:[
+    E('Goblet squat','4 × 8 · rest 2 min',4,120,['Hold the dumbbell at your chest, elbows inside your knees.','Sit down between your hips until thighs are at least parallel.','Chest tall, push through your whole foot.']),
+    E('Romanian deadlift (barbell)','4 × 8 · rest 2 min',4,120,['Soft knees. Push your hips back, bar sliding down your thighs.','Stop at a hamstring stretch, about mid-shin.','Squeeze your glutes to stand.'],'Keep your back flat. If it rounds, that is the bottom of your rep.'),
+    E('Dumbbell reverse lunge','3 × 10 per leg · rest 90 s',3,90,['Step back and lower your back knee to just above the floor.','Front shin stays vertical.','Drive up through your front heel.']),
+    E('Hanging knee raises → toes-to-bar','3 × 8–10 · rest 90 s',3,90,['Start from active shoulders.','Curl your pelvis up as your knees come to your chest. No swinging.','Lower over 2 seconds.']),
+    E('Farmer’s carry (heavy dumbbells)','4 × 30–40 m · rest 90 s',4,90,['Stand tall, shoulders down.','Short, quick steps, gripping as hard as you can.']),
+    E('Side plank','3 × 30 s per side · rest 30 s',3,30,['Forearm under your shoulder.','Body in a straight line, hips up.'])]},
+  '3':{name:'Pulling power + fingers',time:'about 60 min',ex:[
+    'Finger block · first, while fresh',
+    E('Hang repeaters (open hand)','3 sets · rest 3 min',3,180,['1 set = hang 7 s, rest 3 s, six times.','Feet-assisted if needed. Open hand only.','Shoulders engaged the whole time.'],HANGW),
+    E('Finger rolls','2 × 12 · rest 60 s',2,60,['Same as Day 1: roll to the fingertips, curl back into a fist.']),
+    E('Wrist curls','2 × 12 · rest 45 s',2,45,['Forearms on a bench, palms up. Lower over 2 seconds.']),
+    'Power, then antagonists',
+    E('Explosive pull-ups','5 × 3 · rest 2 min',5,120,['Pull as fast as you can, aiming your chest at the bar.','Lower slowly over 3 seconds.','End the set when your speed drops.']),
+    E('Single-arm dumbbell row','3 × 10 per side · rest 60 s',3,60,['One knee and hand on the bench.','Pull the dumbbell toward your hip, not your chest.']),
+    E('Tuck front lever hold','4 × 6–10 s · rest 90 s',4,90,['Hang, pull your knees to your chest.','Lean back until your torso is level with the floor.','Straight arms. Push the bar toward your hips.'],'Stop if your elbows ache. Hips a little high is fine at first.'),
+    E('Push-ups','3 × 10–15 · rest 60 s',3,60,['Body in a straight line.','Elbows about 45° from your body.','Antagonist work that protects your shoulders.']),
+    E('Dumbbell overhead press','3 × 8–10 · rest 90 s',3,90,['Ribs down, glutes tight.','Press until your biceps are by your ears.']),
+    E('Side-lying external rotation','2 × 15 per side · rest 45 s',2,45,['Light 2–5 kg dumbbell.','Lie on your side, elbow pinned to your side at 90°.','Rotate your forearm up toward the ceiling, lower over 2 seconds.']),
+    E('Pronation / supination','2 × 12 each way · rest 45 s',2,45,['Hold a dumbbell at one end like a hammer, elbow at 90° on your thigh.','Rotate palm-down, then palm-up, slowly.'])]},
+  '4':{name:'Full body + grip (optional, or climb)',time:'about 50 min',ex:[
+    E('Barbell deadlift','3 × 5 · rest 2–3 min',3,150,['Bar over mid-foot. Take the slack out of the bar.','Flat back, push the floor away.','Lock out with your glutes, not by leaning back.'],'If your back rounds, end the set.'),
+    E('Chin-ups (palms facing you)','3 × your max minus 2 · rest 2 min',3,120,['Full hang to chin over the bar.','Lower over 2–3 seconds.']),
+    E('Total hang time: 2 min','tick each hang · rest 60 s',4,60,['Open hand, feet-assisted if needed.','Add up to 2 minutes of hanging in as few sets as possible.','End each set about 2 seconds before failure.'],HANGW),
+    E('Dumbbell bench press or dips','3 × 8–10 · rest 90 s',3,90,['Shoulder blades pinned back.','Lower under control, press up.']),
+    E('Windshield wipers or hollow rocks','3 × 8 per side or 3 × 15 · rest 60 s',3,60,['Wipers: hang, legs up, sweep side to side under control.','Hollow rocks: hold the hollow position and rock.'])]},
+  R:{name:'Rest day',time:'',ex:[E('Walk','30–45 min, 8,000+ steps',1,0,['Easy pace.']),E('Stretch','10 min: hips, chest, forearms, hamstrings',1,0,['Hold each stretch 30 seconds.'])]}
 };
+const WARM=['5 min easy cardio','Arm circles 2 × 10 each way','Band or light dumbbell pull-aparts 2 × 10','Wrist circles and finger open-close 2 × 10','Feet-on-floor hangs 2 × 10 s'];
+
+// face & neck routine
+const FG=[['neck','Neck','Sternocleidomastoid, platysma, deep neck flexors'],['chin','Under-chin & tongue','Suprahyoid muscles, tongue'],['cheek','Cheeks & midface','Zygomaticus major/minor, buccinator'],['eye','Eye area','Orbicularis oculi, frontalis']];
+const F=(id,g,n,t,d,s,m,w)=>({id,g,n,t,d,s,m,w});
+const NECKW='Stop if you feel dizzy, get a headache, or feel tingling or numbness in your arms.';
+const JAWW='If your jaw clicks or aches (TMJ), skip this one and keep your teeth apart.';
+const FX=[
+  F(1,'neck','Chin tucks','Deep neck flexors · fixes forward head posture','3 × 10 · 5 s hold · rest 30 s',['Stand with your back and head against a wall, eyes level.','Slide your head straight back, making a “double chin”. Don’t nod down.','Feel a gentle stretch at the base of your skull.','Hold 5 seconds, then relax halfway.'],'Tilting your chin down instead of gliding back; shrugging; holding your breath.'),
+  F(2,'neck','Supine chin-tuck neck curls','Deep neck flexors + SCM','3 × 8–12 · 2 s hold · rest 60 s',['Lie on your back, knees bent.','Chin tuck first, tongue on the roof of your mouth.','Keep the tuck and lift your head 2–3 cm. Lead with the chin.','Hold 2 seconds, lower over 3 seconds. Later: 5-second holds.'],'Jutting your chin to the ceiling (strains the neck); lifting too high. End the set when the tuck breaks.',NECKW),
+  F(3,'neck','Four-way neck holds against your hand','SCM, scalenes, upper traps, neck extensors','3 × 10 s in each of 4 directions · rest 20 s',['Sit tall, head neutral and tucked.','Front: palm on forehead, push into it at 20–30% effort. Nothing moves.','Back: hands clasped behind your head, push back.','Sides: palm above your ear, push sideways. Both sides.','By week 3, raise effort to about 50%.'],'Pushing so hard your head moves; holding your breath; head pushed forward.',NECKW),
+  F(4,'neck','Face-down neck extension','Deep neck extensors, upper traps','3 × 12 · 2 s hold · rest 60 s',['Lie face down on a bench, head just past the end.','Tuck your chin and let your head lower.','Lift until your head lines up with your spine, no higher.','Hold 2 seconds, lower over 3. Head weight only for 4 weeks.'],'Craning up to look at the wall; going past neutral; momentum.',NECKW),
+  F(5,'neck','Platysma stretch + activation','Platysma · neck line','Stretch 2 × 20 s per side · 10 × 3 s grimace holds',['Sit tall, tilt your head back to look at the ceiling.','Push your lower jaw forward until you feel a stretch from chin to collarbone.','Turn your head about 30° right and hold, then left.','Finish by pulling the corners of your mouth down hard for 3 s so the neck cords show.'],'Dropping your head back quickly; doing it with neck pain; arching your lower back.'),
+  F(6,'chin','Tongue posture + suction hold','Genioglossus, suprahyoids · all-day habit','5 × 60 s practice · then all day',['Lips closed, teeth touching lightly or 1 mm apart.','Say “ng” (as in “sing”): that’s where the back of your tongue goes.','Press your whole tongue flat on the roof of your mouth, tip just behind the front teeth.','Swallow once to create suction. Breathe through your nose.'],'Only the tip touching; clenching your teeth; pushing on your teeth. It’s a gentle hold.'),
+  F(7,'chin','Hard-swallow hold','Suprahyoids (mylohyoid, geniohyoid, digastric)','3 × 8 · 5 s hold · rest 30 s',['Tongue posture on, a little water in your mouth.','Swallow firmly, pressing your tongue up hard.','At the top, keep everything squeezed for 5 seconds.'],'Clenching your jaw; tensing your shoulders.',JAWW),
+  F(8,'chin','Chin tuck against resistance (CTAR)','Suprahyoids · well studied in swallowing research','3 × 10 squeezes (2 s) + 3 × 30 s holds · rest 30 s',['Sit with a small soft ball (10–12 cm) or rolled towel between chin and breastbone.','Press your chin down into it, squeezing.','Reps: squeeze 2 s, release. Holds: squeeze and keep it.'],'Leaning your whole torso forward; clenching your teeth; a ball so small your neck bends sharply.'),
+  F(9,'chin','Tongue press-ups','Tongue muscles, genioglossus','3 × 10 · 3 s hold · rest 30 s',['Press your whole tongue up against the roof of your mouth at about 70% effort.','Hold 3 seconds, relax 2 seconds.'],'Using only the tip; pushing forward on your teeth.',JAWW),
+  F(10,'cheek','Cheek lift against light resistance','Zygomaticus major/minor','3 × 12 · 3 s hold · rest 30 s',['Fingertips lightly on your upper cheeks, below the cheekbones.','Closed-mouth smile, corners up and back toward your ears.','Press down lightly to resist; hold 3 seconds.'],'Squinting (keep your eyes relaxed); stretching lips thin; dragging skin.'),
+  F(11,'cheek','Fish face hold','Buccinator','3 sets of 5 × 10 s · rest 20 s',['Suck your cheeks in between your teeth, fish lips.','Forehead and eyes relaxed.','Hold 10 seconds, relax fully.'],'Biting your cheeks; scrunching your forehead. Hollow cheeks come mostly from body-fat level.'),
+  F(12,'cheek','Cheek puff transfer','Buccinator, orbicularis oris','3 × 10 rounds',['Lips closed, mouth full of air.','Move the air: left cheek, right cheek, upper lip, lower lip = 1 round.','About 1 second per spot.'],'Letting air leak; tensing your jaw.'),
+  F(13,'eye','Lower-eyelid squint','Lower orbicularis oculi','3 × 10 · 3 s hold · rest 20 s',['Look straight ahead, face relaxed.','Raise only your lower lids, like squinting into the sun. Brows stay put.','Hold 3 seconds, relax.'],'Scrunching your whole face; frowning; letting cheek muscles do the work.'),
+  F(14,'eye','Brow lift against resistance','Frontalis','2 × 10 · 2 s hold',['Index fingers flat along your eyebrows.','Press down lightly and lift your brows against it.','Hold 2 seconds, lower slowly.'],'High reps every day: repeated brow raising helps carve forehead lines. 20 reps is enough.'),
+  F(15,'eye','Lymphatic drainage massage','Lymph flow · puffiness under eyes and jaw','5 passes per area · then 30–60 s cold',['Clean hands, a little moisturizer, pressure about the weight of a coin.','Neck first: stroke from below the ear down to the collarbone, 5 × each side.','Under eyes: ring fingers from the inner corner out to the temple, 5 ×.','Cheeks: from beside the nose out to the ear, 5 ×.','Jaw: chin along the jawline to below the ear, then down the neck, 5 ×.','Finish with 30–60 s ice roller or a cold-water splash.'],'Pressing hard; dragging skin; massaging over active acne; skipping the neck step.')
+];
+const BLK=j=>({am:LIGHT(j)?[15]:[13,14,15],aft:[1,2,3,4,5],pm:LIGHT(j)?[6,7,8,9]:[6,7,8,9,10,11,12]});
+const BLKS=[['am','fam','Morning','8 min'],['aft','fneck','Afternoon / desk break','6 min'],['pm','fpm','Evening','8 min']];
+
+// vegan food
+const M=(id,n,p,i)=>({id,n,p,i});
+const MEALS={
+  b:[M('b1','Protein oats',38,['50 g oats','250 ml soy milk','1 scoop pea protein, stirred in after cooking','1 tbsp ground flax','½ cup berries','Cinnamon']),
+     M('b2','Tofu scramble on toast',35,['200 g firm tofu, crumbled','1 tbsp nutritional yeast','¼ tsp turmeric + pinch of black salt (kala namak)','Handful of spinach, ½ bell pepper','2 slices whole-grain toast']),
+     M('b3','Soy yogurt parfait',26,['250 g plain soy yogurt','3 tbsp hemp hearts','30 g low-sugar muesli','1 tbsp chia','1 kiwi','Stir in ½ scoop protein for about 37 g']),
+     M('b4','Green protein smoothie',38,['300 ml soy milk','1 scoop pea protein','1 frozen banana','1 large handful spinach','1 tbsp peanut butter','1 tbsp ground flax'])],
+  l:[M('l1','Lentil quinoa bowl',31,['1 cup cooked lentils','1 cup cooked quinoa','Roasted peppers and zucchini','¼ avocado','Dressing: 2 tbsp tahini, lemon, garlic']),
+     M('l2','Tempeh wrap',30,['100 g tempeh, pan-fried with 1 tsp low-sodium soy sauce and smoked paprika','1 large whole-wheat tortilla','¼ cup hummus','Spinach, cucumber, peppers']),
+     M('l3','Chickpea “tuna” sandwich + edamame',34,['1 cup chickpeas mashed with 1 tbsp tahini, lemon, mustard, dill, diced celery','2 slices whole-grain bread','½ cup edamame on the side']),
+     M('l4','Black bean burrito bowl',31,['1 cup black beans','100 g tofu crumbled with cumin and chili','¾ cup brown rice','Salsa, lettuce, corn, ¼ avocado'])],
+  d:[M('d1','Tofu + edamame stir-fry',40,['200 g extra-firm tofu','½ cup shelled edamame','Broccoli and peppers','Ginger, garlic, 1 tbsp low-sodium soy sauce','1 cup cooked brown rice']),
+     M('d2','Red lentil pasta bolognese',33,['85 g dry red-lentil pasta','Sauce: ½ cup cooked lentils, tomato passata, onion, garlic, oregano','1 tbsp nutritional yeast on top','Side salad']),
+     M('d3','Chickpea, tofu + spinach curry',37,['1½ cups chickpeas','100 g tofu cubes','1 can chopped tomatoes + ¼ cup light coconut milk','2 handfuls spinach, curry spices','¾ cup basmati rice']),
+     M('d4','Seitan + sweet potato tray bake',35,['120 g seitan','1 medium sweet potato, cubed','2 cups broccoli or Brussels sprouts','Olive oil, smoked paprika','1 tbsp tahini drizzle'])],
+  s:[M('s1','Edamame',18,['1 cup shelled edamame','Chili flakes and lemon']),
+     M('s2','Protein shake',32,['1 scoop pea protein','300 ml soy milk','Best within about 2 hours after training']),
+     M('s3','Roasted chickpeas + pumpkin seeds',15,['½ cup roasted chickpeas','30 g pumpkin seeds']),
+     M('s4','Smoked tofu snack plate',18,['100 g smoked tofu, sliced','Carrot and cucumber sticks','2 tbsp hummus'])]
+};
+const MSEG=[['b','Breakfast'],['l','Lunch'],['d','Dinner'],['s','Snacks']];
+const EAT=[
+  ['High-protein staples',[['Tempeh','About 19 g per 100 g. Fermented, so less bloating than many beans. Complete protein.'],['Firm / extra-firm tofu','About 12–15 g per 100 g. Complete protein, high in leucine for muscle repair.'],['Seitan','About 25 g per 100 g. Low in lysine, so eat beans or lentils the same day. Not if gluten-sensitive.'],['Lentils','About 18 g per cooked cup, plus iron, zinc and fiber that steadies blood sugar.'],['Edamame','About 18 g per shelled cup. Complete protein, folate, vitamin K.'],['Chickpeas & black beans','About 15 g per cup, plus potassium that balances sodium and reduces water retention.'],['Soy milk & soy yogurt','About 7–8 g per cup of milk; usually fortified with B12 and calcium.'],['Pea protein powder','About 20–25 g per scoop. Choose one without added sugar.']]],
+  ['Healthy fats for skin & hormones',[['Ground flaxseed','ALA omega-3 for the skin barrier. Must be ground.'],['Chia seeds','Omega-3 and fiber; keeps you full.'],['Hemp hearts','About 10 g protein per 3 tbsp, good omega balance.'],['Walnuts','Omega-3 and anti-inflammatory polyphenols.'],['Avocado','Vitamin E and healthy fats for skin moisture; potassium against bloat.'],['Extra-virgin olive oil','Polyphenols. Use for most cooking and dressings.'],['Pumpkin seeds','Zinc for skin healing and hormone function; often low in vegans.'],['Algae oil supplement','The only vegan source of EPA/DHA, linked to calmer skin.']]],
+  ['Complex carbs for climbing energy',[['Oats','Slow-release energy; beta-glucan fiber steadies blood sugar.'],['Quinoa','Carbs plus complete protein.'],['Brown or basmati rice','Easy pre-session fuel; basmati has a lower glycemic index.'],['Sweet potatoes','Beta-carotene for skin tone; potassium.'],['Potatoes (boiled or baked)','Very filling, high in potassium, good recovery carbs.'],['Whole-grain or red-lentil pasta','Lentil pasta has about 19 g protein per 85 g dry.'],['Bananas','Fast fuel 30–60 min before climbing.'],['Buckwheat','Gluten-free, magnesium for recovery and sleep.']]],
+  ['Glow foods (micronutrients)',[['Bell peppers, citrus, kiwi','Vitamin C for collagen; boosts iron absorption when eaten in the same meal.'],['Spinach & kale','Iron, folate, vitamin K.'],['Tomatoes (cooked / paste)','Lycopene: modest protection against sun damage.'],['Carrots','Beta-carotene for a healthy skin tone.'],['Berries','Antioxidants that protect collagen. Frozen is fine.'],['Brazil nuts (1–2 a day only)','Selenium. More than that risks too much.'],['Fortified nutritional yeast','B12 and a cheesy flavor.'],['Cucumber, watermelon, green tea','Water and potassium against puffiness; tea adds antioxidants.']]]
+];
+const AVOID=[['Instant ramen','About 1,500–1,800 mg sodium a pack: puffy face and eyes next morning.'],['Processed vegan meats','Sausages, nuggets, deli slices: often 500–900 mg sodium a serving.'],['Too much soy sauce','About 900 mg sodium per tbsp. Use low-sodium, 1 tsp at a time.'],['Chips and salted snacks','Salt plus refined starch: water retention and energy crashes.'],['Vegan cookies, candy, ice cream','Vegan isn’t healthy. High sugar is linked to acne and crashes.'],['White bread, bagels, sugary cereal','High glycemic load, linked in studies to more breakouts.'],['Soda, energy drinks, sweet café drinks','30–60 g sugar each; late caffeine hurts sleep.'],['Fries and deep-fried food','Heavy, salty, high-calorie. Normal seed oils aren’t shown to cause acne; fried, ultra-processed food is the issue.'],['Frozen vegan pizza, canned soup','Often over 1,000 mg sodium a serving.'],['Alcohol','Dehydrates, worsens sleep, causes puffiness and redness.'],['Lots of coconut or palm oil','In vegan cheese and pastries: saturated fat, almost no protein.']];
 const PHASES=[
   {n:'Week 1 · Set up',a:0,b:6,l:['Buy SPF 30+, a gentle cleanser and a moisturizer','Start the 4-day workout split','Build the water and sleep habits','Book a haircut for Dec 30 or 31']},
   {n:'Week 2 · Stay consistent',a:7,b:13,l:['Holiday meals are fine: get back on plan at the next meal','Keep sugary drinks out','Don’t skip the morning SPF']},
@@ -178,30 +337,39 @@ const PHASES=[
 const BASE=[
   ['m','sleep','Woke up after 8+ hours','Same bedtime every night'],
   ['m','spf','Morning skincare + SPF 30+','Cleanse · moisturize · sunscreen'],
-  ['m','posture','Posture drill (2 min)','15 chin tucks · 15 wall angels'],
-  ['d','protein','Protein at every meal','Eggs, yogurt, chicken, fish, beans, tofu'],
-  ['d','veg','Fruit or veg twice','Half the plate, two meals'],
-  ['d','nosoda','No soda or sugary drinks','Water, milk or unsweetened tea instead'],
+  ['m','supp','Vegan supplements','B12 (must) · D3 · algae omega-3'],
+  ['m','fam','Morning face routine','Eyes + lymphatic massage · see Face'],
+  ['d','protein','Hit your protein goal',''],
+  ['d','veg','Glow foods at two meals','Peppers, greens, berries, tomatoes, citrus'],
+  ['d','nosoda','No junk today','No soda, ramen, fried food or candy'],
   ['d','steps','8,000+ steps','A walk counts'],
   ['d','workout','Today’s workout',''],
-  ['d','tongue','Tongue up, lips closed, nose breathing','A posture habit, not a jaw changer'],
+  ['d','fneck','Neck routine (6 min)','Exercises 1–5 · see Face'],
+  ['d','tongue','Tongue up, lips closed, nose breathing','All-day posture habit'],
+  ['n','fpm','Evening face routine','Under-chin + cheeks · see Face'],
   ['n','pm','Night skincare','Cleanse · moisturize · spot treatment if needed'],
   ['n','phone','Phone down 30 min before bed','Helps you fall asleep faster']
 ];
 const EXTRA={0:[['d','buy','Buy SPF, cleanser and moisturizer','Drugstore brands are fine']],1:[['d','book','Book a haircut for Dec 30 or 31','3–5 days before the end looks best']],3:[['n','pillow','Change pillowcase','Do it twice a week']],7:[['n','pillow','Change pillowcase','Do it twice a week']],10:[['n','pillow','Change pillowcase','Do it twice a week']],13:[['d','haircut','Haircut (today or tomorrow)','Bring a photo of what you want']],14:[['d','haircut','Haircut if not done yet','']],16:[['d','salt','Lower salt today','Less puffiness tomorrow']],17:[['m','ice','Ice roller or cold water, 2–3 min','Temporary de-puffing'],['d','salt','Lower salt today','']]};
 const TIPS=['Posture is the fastest visible upgrade: ribs down, shoulders back, chin slightly tucked.','Salt holds water. Less salty snacks means less face puffiness by morning.','SPF is the single most important skincare step, even in winter.','Sleep is when skin repairs. Same bedtime beats sleeping in.','Don’t start strong new actives (retinoids, acids) now: they can irritate for 2–4 weeks.','Protein keeps you full and helps muscles respond to the workouts.','Clothes that fit your shoulders and waist matter more than brand.','Don’t pick at spots: it makes marks that last longer than the spot.','Holiday meals are fine. One meal off-plan changes nothing; get back on at the next one.','Teens need 8–10 hours of sleep. Under-eye bags are mostly a sleep problem.','Mewing won’t reshape bone, but tongue-up nose-breathing keeps your chin and neck posture good.','Cold water or an ice roller in the morning reduces puffiness for a few hours.','Brush twice, floss once. A clean smile is a big part of looking put-together.','Tidy stray brow hairs only. Over-plucking takes months to grow back.','Walk after dinner: it adds steps and helps digestion.','Keep hydrating: 8–10 glasses today.','Get your best sleep tonight and tomorrow night.','Final day: no new products, cold water splash, good posture. You did the work.'];
-const itemsFor=i=>{ const L=BASE.map(x=>x.slice()); (EXTRA[i]||[]).forEach(x=>L.push(x)); const w=WORK[WPLAN[i]]; const wi=L.find(x=>x[1]==='workout'); wi[2]=WPLAN[i]==='R'?'Rest day: walk + stretch':'Workout '+WPLAN[i]+': '+w.name; wi[3]=WPLAN[i]==='R'?'30–45 min walk and 10 min stretching':w.ex.length+' exercises · about 35 min'; return L };
+const goal=()=>S.kg?Math.round(S.kg*1.6):0;
+const itemsFor=i=>{ const L=BASE.map(x=>x.slice()); (EXTRA[i]||[]).forEach(x=>L.push(x)); const w=WORK[WPLAN[i]]; const wi=L.find(x=>x[1]==='workout'); wi[2]=WPLAN[i]==='R'?restName(i):'Day '+WPLAN[i]+': '+w.name; wi[3]=WPLAN[i]==='R'?'30–45 min walk and 10 min stretching':(WPLAN[i]==='4'?'Or a climbing session · ':'')+w.time+' · see Workout';
+  const d=S.days[ymd(dayDate(i))], g=goal(), pi=L.find(x=>x[1]==='protein'); pi[3]=g?'Goal '+g+' g · '+((d&&d.p)||0)+' g logged in Food':'Set your weight in Food to get a goal';
+  if(LIGHT(i)){ L.find(x=>x[1]==='fam')[3]='Light day: lymphatic massage only'; L.find(x=>x[1]==='fpm')[3]='Light day: under-chin + tongue only' }
+  return L };
 
 /* ---------- state + saving ---------- */
 const LS='glowup-v1';
 let S={}; try{ S=JSON.parse(localStorage.getItem(LS)||'{}')||{} }catch(e){ S={} }
 S.days=S.days||{};
 let db=null, uid=null, pend={}, wt={};
-const dayS=k=>S.days[k]||(S.days[k]={c:{},w:0,x:{}});
+const dayS=k=>norm(S.days[k]||(S.days[k]={c:{},w:0,x:{}}));
+const norm=d=>{ d.c=d.c||{}; d.x=d.x||{}; d.f=d.f||{}; d.m=Array.isArray(d.m)?d.m:[]; d.p=d.m.reduce((a,o)=>a+(+o.g||0),0); return d };
 function persist(k){ try{ localStorage.setItem(LS,JSON.stringify(S)) }catch(e){} if(!db||!uid) return; pend[k]=1; clearTimeout(wt[k]); wt[k]=setTimeout(()=>flush(k),500) }
 let busy={};
 async function flush(k){ if(busy[k]){ wt[k]=setTimeout(()=>flush(k),400); return } busy[k]=true; delete pend[k];
-  try{ const u=Date.now(); S.days[k].u=u; await db.collection('data/users/'+uid).doc('d'+k).set({c:S.days[k].c,w:S.days[k].w,x:S.days[k].x||{},u}); syncState(true) }catch(e){ syncState(false) } busy[k]=false }
+  try{ const u=Date.now(); S.days[k].u=u; const D=norm(S.days[k]); await db.collection('data/users/'+uid).doc('d'+k).set({c:D.c,w:D.w,x:D.x,f:D.f,m:D.m,p:D.p,u}); syncState(true) }catch(e){ syncState(false) } busy[k]=false }
+function savePrefs(){ S.pu=Date.now(); try{ localStorage.setItem(LS,JSON.stringify(S)) }catch(e){} if(db&&uid) db.collection('data/users/'+uid).doc('prefs').set({kg:S.kg||0,unit:S.unit||'kg',u:S.pu}).catch(()=>{}) }
 function syncState(ok){ document.querySelectorAll('.sync').forEach(el=>{ el.classList.toggle('ok',!!ok); el.lastChild.textContent=ok?' Saved to your account':' Saved on this device' }) }
 
 /* ---------- helpers ---------- */
@@ -220,7 +388,7 @@ function rToday(){
   const head=ti<0?'Starts '+WD[dayDate(0).getDay()]+', '+MON[dayDate(0).getMonth()]+' '+dayDate(0).getDate():ti>=N?'Plan finished':'Day '+(ti+1)+' of '+N;
   $('#s-today').innerHTML='<header><div><h1>Glow Up</h1><p>'+head+(ti>=0&&ti<N?' · '+left+' day'+(left!==1?'s':'')+' left':'')+'</p></div>'+syncHTML()+'</header>'+
   '<div class="days" id="strip">'+[...Array(N)].map((_,j)=>{ const dd=dayDate(j); return '<button class="day'+(j===i?' on':'')+(j>ti?' fut':'')+'" data-d="'+j+'" aria-label="Day '+(j+1)+'">'+WD[dd.getDay()]+'<b>'+dd.getDate()+'</b><i><em style="width:'+pct(j)+'%"></em></i></button>' }).join('')+'</div>'+
-  '<div class="card hero"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="11"/><circle cx="60" cy="60" r="50" fill="none" stroke="var(--acc)" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-p/100))+'" style="transition:stroke-dashoffset .5s"/></svg><b>'+p+'%<span>day '+(i+1)+'</span></b></div><div><h3>'+(i===ti?'Today':WD[dayDate(i).getDay()]+', '+MON[dayDate(i).getMonth()]+' '+dayDate(i).getDate())+'</h3><p>'+esc(ph.n)+'</p><p style="margin-top:8px;color:var(--ink)">'+(WPLAN[i]==='R'?'Rest day: walk + stretch':'Workout '+WPLAN[i]+' · '+WORK[WPLAN[i]].name)+'</p></div></div>'+
+  '<div class="card hero"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="11"/><circle cx="60" cy="60" r="50" fill="none" stroke="var(--acc)" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-p/100))+'" style="transition:stroke-dashoffset .5s"/></svg><b>'+p+'%<span>day '+(i+1)+'</span></b></div><div><h3>'+(i===ti?'Today':WD[dayDate(i).getDay()]+', '+MON[dayDate(i).getMonth()]+' '+dayDate(i).getDate())+'</h3><p>'+esc(ph.n)+'</p><p style="margin-top:8px;color:var(--ink)">'+wLabel(i)+'</p></div></div>'+
   '<div class="card"><h2>Water<small>'+d.w+' of 10 glasses</small></h2><div class="water"><button class="rb" data-w="-1" aria-label="One less glass">−</button><div class="drops">'+[...Array(10)].map((_,j)=>'<i class="'+(j<d.w?'on':'')+'"></i>').join('')+'</div><button class="rb acc" data-w="1" aria-label="One more glass">+</button></div></div>'+
   [['m','Morning'],['d','During the day'],['n','Night']].map(([g,n])=>'<div class="card"><h2>'+n+'<small>'+it.filter(x=>x[0]===g&&d.c[x[1]]).length+'/'+it.filter(x=>x[0]===g).length+'</small></h2>'+it.filter(x=>x[0]===g).map(x=>'<button class="it'+(d.c[x[1]]?' done':'')+'" data-c="'+x[1]+'"><span class="ck"></span><span class="t"><b>'+esc(x[2])+'</b>'+(x[3]?'<span>'+esc(x[3])+'</span>':'')+'</span></button>').join('')+'</div>').join('')+
   '<div class="card tip"><span class="ic">!</span><div><b>Tip of the day</b><div class="mut">'+esc(TIPS[i])+'</div></div></div>';
@@ -238,50 +406,98 @@ function rPlan(){ const ti=todayIdx();
   $('#s-plan').innerHTML='<header><div><h1>The plan</h1><p>Dec 17 → Jan 3 · 18 days</p></div></header>'+
   '<div class="card"><h2>What can change in 18 days</h2><p class="mut" style="margin:0">Less puffiness, calmer skin, better posture, sharper grooming and a slightly tighter body. Bone structure and jawline shape won’t change in 2.5 weeks.</p></div>'+
   '<div class="card"><h2>Phases</h2>'+PHASES.map(p=>'<div class="phase'+(ti>=p.a&&ti<=p.b?' cur':'')+'"><span class="dot"></span><div><b>'+esc(p.n)+'</b><span class="mut">'+MON[dayDate(p.a).getMonth()]+' '+dayDate(p.a).getDate()+' – '+MON[dayDate(p.b).getMonth()]+' '+dayDate(p.b).getDate()+'</span><ul>'+p.l.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></div>').join('')+'</div>'+
-  '<div class="card"><h2>Diet rules</h2><ul class="rules"><li><b>Protein at every meal</b>, about 1.6 g per kg of body weight a day.</li><li><b>Half your plate fruit or veg</b>, twice a day.</li><li><b>Water:</b> 8–10 glasses (2–3 L).</li><li><b>No soda or sugary drinks.</b> The easiest visible win.</li><li><b>Less salty processed food</b> (chips, instant noodles, fast food): salt shows up as face puffiness.</li><li><b>No crash dieting or skipped meals.</b> It dulls skin, weakens hair and isn’t safe while you’re still growing.</li><li><b>Optional, if you get acne:</b> try less milk and sugary food. The evidence is moderate.</li></ul></div>'+
+  '<div class="card"><h2>Diet rules · 100% vegan</h2><ul class="rules"><li><b>Protein:</b> about 1.6 g per kg of body weight a day, 25–40 g per meal. Log it in the Food tab.</li><li><b>Glow foods at two meals:</b> peppers, greens, berries, tomatoes, citrus.</li><li><b>Water:</b> 2.5–3 L (8–10 glasses), more on training days.</li><li><b>Sodium under about 2,000 mg:</b> watch ramen, soy sauce, vegan meats and chips.</li><li><b>Every day:</b> B12 (mandatory on a vegan diet), D3, algae omega-3. Iodized salt for iodine.</li><li><b>No crash dieting or skipped meals.</b> It dulls skin and costs climbing strength.</li></ul></div>'+
   '<div class="card"><h2>Grooming checklist</h2><ul class="rules"><li><b>Haircut</b> Dec 30 or 31, with a photo of what you want.</li><li><b>Brows:</b> tidy stray hairs only.</li><li><b>Teeth:</b> brush twice, floss once. Ask a dentist before whitening strips, especially under 18.</li><li><b>Clothes</b> that fit your shoulders and waist.</li><li><b>Sleep 8–10 hours</b>, same time every night.</li></ul></div>'+
-  '<div class="card"><h2>Workout calendar</h2><div class="grid">'+WPLAN.map((w,j)=>'<button class="cell'+(j===ti?' today':'')+'" data-go="'+j+'" aria-label="Day '+(j+1)+'"><span>'+(w==='R'?'·':w)+'</span></button>').join('')+'</div><p class="note">A and C: upper body + posture. B and D: lower body + core. · = rest day (walk + stretch).</p></div>';
+  '<div class="card"><h2>Workout calendar</h2><div class="grid">'+WPLAN.map((w,j)=>'<button class="cell'+(j===ti?' today':'')+'" data-go="'+j+'" aria-label="Day '+(j+1)+'"><span>'+(w==='R'?'·':w)+'</span></button>').join('')+'</div><p class="note">1: pulling strength + fingers · 2: legs + core · 3: pulling power + fingers · 4: full body (optional, or climb) · · = rest. Wednesday rest can be easy climbing.</p></div>';
 }
 $('#s-plan').addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(g){ sel=+g.dataset.go; tab('today') } });
 
 /* ---------- Workout ---------- */
-let wSel=null, rest={left:0,iv:null};
-function rWork(){ const ti=Math.min(N-1,Math.max(0,todayIdx())); if(!wSel) wSel=WPLAN[ti]==='R'?'A':WPLAN[ti]; const k=ymd(dayDate(ti)), d=dayS(k); d.x=d.x||{}; const w=WORK[wSel];
-  $('#s-work').innerHTML='<header><div><h1>Workout</h1><p>Today: '+(WPLAN[ti]==='R'?'rest day (walk + stretch)':'Workout '+WPLAN[ti])+'</p></div></header>'+
-  '<div class="seg">'+['A','B','C','D'].map(x=>'<button data-ws="'+x+'" class="'+(x===wSel?'on':'')+'">'+x+'</button>').join('')+'</div>'+
-  '<div class="card"><h2>'+esc(w.name)+'<small>tap a circle per set</small></h2>'+w.ex.map((x,j)=>{ const key=wSel+j; const done=d.x[key]||0; return '<div class="ex"><span class="n">'+(j+1)+'</span><span class="t"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></span><span class="sets">'+[...Array(x[2])].map((_,s)=>'<button class="'+(s<done?'on':'')+'" data-set="'+key+'" data-s="'+(s+1)+'" aria-label="Set '+(s+1)+'">'+(s+1)+'</button>').join('')+'</span></div>' }).join('')+'</div>'+
-  '<div class="card"><h2>Rest timer</h2><div class="timer"><b id="rt">'+(rest.left?fmt(rest.left):'1:00')+'</b><button class="btn" data-rt="60">60s</button><button class="btn" data-rt="90">90s</button><button class="btn acc" data-rt="0">'+(rest.left?'Stop':'Start')+'</button></div></div>'+
-  '<div class="card"><h2>Posture drill · every day</h2><div class="step"><span class="n">1</span><div><b>Chin tucks × 15</b><p>Slide your head straight back, making a double chin. Hold 2 seconds.</p></div></div><div class="step"><span class="n">2</span><div><b>Wall angels × 15</b><p>Back flat on a wall, arms in a W, slide up to a Y and back down slowly.</p></div></div><div class="step"><span class="n">3</span><div><b>Stand tall</b><p>Ribs down, shoulders back and down. Check it every time you sit down.</p></div></div></div>'+
-  '<div class="card"><h2>Every day</h2><p class="mut" style="margin:0">8,000–10,000 steps. On rest days, a 30–45 minute walk plus 10 minutes of stretching.</p></div>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+const clampT=()=>Math.min(N-1,Math.max(0,todayIdx()));
+const fmtR=s=>s>=60?(s%60?Math.floor(s/60)+':'+pad(s%60)+' min':(s/60)+' min'):s+' s';
+let wSel=null; const open={}, rest={left:0,iv:null};
+function rWork(){ const ti=clampT(), tw=WPLAN[ti]; if(!wSel) wSel=tw==='R'?'1':tw; const k=ymd(dayDate(ti)), d=dayS(k), w=WORK[wSel]; let n=0;
+  $('#s-work').innerHTML='<header><div><h1>Workout</h1><p>Today: '+esc(wLabel(ti))+'</p></div></header>'+
+  '<div class="seg">'+['1','2','3','4'].map(x=>'<button data-ws="'+x+'" class="'+(x===wSel?'on':'')+'">Day '+x+(x===tw?' •':'')+'</button>').join('')+'</div>'+
+  '<div class="card"><h2>'+esc(w.name)+'<small>'+esc(w.time)+'</small></h2><p class="mut" style="margin:-4px 0 0">Tap a name for form cues. Tap a circle after each set and the rest timer starts.</p>'+
+  w.ex.map((x,j)=>{ if(typeof x==='string') return '<div class="gh">'+esc(x)+'</div>'; const key=wSel+'-'+j, done=d.x[key]||0;
+    return '<div class="exr'+(open['w'+key]?' open':'')+'"><button class="exh" data-op="w'+key+'" aria-expanded="'+!!open['w'+key]+'"><span class="num">'+(++n)+'</span><span class="t"><b>'+esc(x.n)+'</b><span>'+esc(x.d)+'</span></span>'+CHEV+'</button>'+
+    '<div class="exd"><ol>'+x.c.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ol>'+(x.w?'<div class="warn">'+esc(x.w)+'</div>':'')+'</div>'+
+    '<div class="sets2">'+[...Array(x.s)].map((_,q)=>'<button data-set="'+key+'" data-s="'+(q+1)+'" data-r="'+x.r+'" class="'+(q<done?'on':'')+'" aria-label="'+esc(x.n)+' set '+(q+1)+'">'+(q+1)+'</button>').join('')+'<small>'+(x.r?'rest '+fmtR(x.r):'')+'</small></div></div>' }).join('')+'</div>'+
+  '<div class="card"><h2>Rest timer</h2><div class="timer"><b id="rt">'+(rest.left?fmt(rest.left):'1:00')+'</b><button class="btn" data-rt="60">60s</button><button class="btn" data-rt="90">90s</button><button class="btn" data-rt="120">2m</button><button class="btn acc" data-rt="0">'+(rest.left?'Stop':'Start')+'</button></div></div>'+
+  '<div class="card"><h2>Warm-up · every session<small>10 min</small></h2>'+WARM.map((x,j)=>'<div class="step"><span class="n">'+(j+1)+'</span><div><b>'+esc(x)+'</b></div></div>').join('')+'</div>'+
+  '<div class="card"><h2>Weekly schedule</h2><ul class="rules"><li><b>Mon</b> Day 1 · <b>Tue</b> Day 2 · <b>Wed</b> rest or easy climbing · <b>Thu</b> Day 3 · <b>Fri</b> rest · <b>Sat</b> Day 4 or climb · <b>Sun</b> rest</li><li><b>3 days a week?</b> Do Days 1, 2, 3 on Mon/Wed/Fri.</li><li><b>Effort:</b> weeks 1–2 leave 3–4 reps in reserve, then about 2. Add reps first, then load.</li><li>Never do the finger block the day before a hard climbing session.</li></ul></div>'+
+  '<div class="card"><h2>Finger & tendon safety</h2><ul class="rules"><li>Tendons adapt slower than muscle: add <b>no more than about 10% hang load a week</b>, and only if fingers feel normal the next morning.</li><li><b>Stop at once</b> for sharp pain at the base of the ring or middle finger, or a “pop” (possible A2 pulley injury). See a physio.</li><li>Open hand on the bar, never a full crimp. Shoulders engaged, never hanging loose.</li></ul></div>';
 }
 const fmt=s=>Math.floor(s/60)+':'+pad(s%60);
-function startRest(s){ clearInterval(rest.iv); rest.left=s; rest.iv=setInterval(()=>{ rest.left--; const el=$('#rt'); if(el) el.textContent=fmt(Math.max(0,rest.left)); if(rest.left<=0){ clearInterval(rest.iv); rest.left=0; toast('Rest over: next set'); try{ navigator.vibrate&&navigator.vibrate(200) }catch(e){} if(cur==='work') rWork() } },1000); rWork() }
+function showRest(){ const on=rest.left>0; $('#restbar').classList.toggle('on',on); $('#rbt').textContent=fmt(Math.max(0,rest.left)); const el=$('#rt'); if(el) el.textContent=fmt(Math.max(0,rest.left)) }
+function stopRest(){ clearInterval(rest.iv); rest.left=0; showRest(); if(cur==='work') rWork() }
+function startRest(s){ clearInterval(rest.iv); rest.left=s; showRest(); if(cur==='work') rWork(); rest.iv=setInterval(()=>{ rest.left--; showRest(); if(rest.left<=0){ clearInterval(rest.iv); rest.left=0; showRest(); toast('Rest over: next set'); try{ navigator.vibrate&&navigator.vibrate([200,100,200]) }catch(e){} if(cur==='work') rWork() } },1000) }
+$('#restbar').addEventListener('click',e=>{ if(e.target.closest('[data-skip]')) stopRest() });
+function toggleOpen(e){ const o=e.target.closest('[data-op]'); if(!o) return false; const id=o.dataset.op; open[id]=!open[id]; const r=o.closest('.exr'); r.classList.toggle('open',open[id]); o.setAttribute('aria-expanded',!!open[id]); return true }
 $('#s-work').addEventListener('click',e=>{ const ws=e.target.closest('[data-ws]'); if(ws){ wSel=ws.dataset.ws; rWork(); return }
-  const st=e.target.closest('[data-set]'); if(st){ const ti=Math.min(N-1,Math.max(0,todayIdx())), k=ymd(dayDate(ti)), d=dayS(k); d.x=d.x||{}; const n=+st.dataset.s; d.x[st.dataset.set]=(d.x[st.dataset.set]===n)?n-1:n;
-    const w=WORK[wSel]; const all=w.ex.every((x,j)=>(d.x[wSel+j]||0)>=x[2]); if(all&&wSel===WPLAN[ti]&&!d.c.workout){ d.c.workout=1; toast('Workout done ✓') } persist(k); rWork(); return }
-  const rt=e.target.closest('[data-rt]'); if(rt){ const v=+rt.dataset.rt; if(v) startRest(v); else if(rest.left){ clearInterval(rest.iv); rest.left=0; rWork() } else startRest(60) } });
+  if(toggleOpen(e)) return;
+  const st=e.target.closest('[data-set]'); if(st){ const ti=clampT(), k=ymd(dayDate(ti)), d=dayS(k); const n=+st.dataset.s, was=d.x[st.dataset.set]||0; d.x[st.dataset.set]=(was===n)?n-1:n;
+    const w=WORK[wSel]; const all=w.ex.every((x,j)=>typeof x==='string'||(d.x[wSel+'-'+j]||0)>=x.s); if(all&&wSel===WPLAN[ti]&&!d.c.workout){ d.c.workout=1; toast('Workout done ✓') }
+    persist(k); const ex=w.ex[+st.dataset.set.split('-')[1]]; if(d.x[st.dataset.set]>was&&+st.dataset.r&&d.x[st.dataset.set]<ex.s) startRest(+st.dataset.r); else rWork(); return }
+  const rt=e.target.closest('[data-rt]'); if(rt){ const v=+rt.dataset.rt; if(v) startRest(v); else if(rest.left) stopRest(); else startRest(60) } });
 
 /* ---------- Face ---------- */
 const EVID=[
   ['Mewing (tongue on the roof of the mouth)','opt','Posture habit only','No good studies show it reshapes the jaw in teens or adults. Keeping your tongue up, lips closed and breathing through your nose is a fine habit that helps you hold a better chin and neck posture. It won’t change bone in 2.5 weeks.'],
   ['Ice roller, cold water, light facial massage (gua sha)','do','Worth doing','Reduces puffiness for a few hours. 2–3 minutes in the morning, especially on the final days.'],
-  ['Facial yoga / face exercises','opt','Optional','One small 2018 study (JAMA Dermatology, middle-aged women, 30 min a day) found slightly fuller cheeks, but only after 20 weeks. Harmless, but don’t expect a visible change by Jan 3.'],
+  ['Facial yoga / face exercises','opt','Optional','One small 2018 study (JAMA Dermatology, middle-aged women, 30 min a day) found slightly fuller cheeks, but only after 20 weeks. Harmless, so the routine above is fine to do; just don’t expect a big visible change by Jan 3.'],
   ['Jaw exercisers / very hard gum','skip','Skip','No evidence of visible change, and a real risk of jaw (TMJ) pain.'],
   ['“Aero”','huh','Not a recognized method','Not a standard name for a facial technique. If it’s from an app or video, check the source before trying it.']
 ];
-function rFace(){
-  $('#s-face').innerHTML='<header><div><h1>Face</h1><p>Skincare and what actually works</p></div></header>'+
-  '<div class="card"><h2>Morning</h2>'+[['Gentle cleanser','Or just water if your skin is dry.'],['Moisturizer','Any simple, fragrance-free one.'],['SPF 30+','The most important step, even in winter.']].map((x,j)=>'<div class="step"><span class="n">'+(j+1)+'</span><div><b>'+x[0]+'</b><p>'+x[1]+'</p></div></div>').join('')+'</div>'+
-  '<div class="card"><h2>Night</h2>'+[['Gentle cleanser','Wash off the day and the sunscreen.'],['Moisturizer','Same one as the morning is fine.'],['If you have acne','Benzoyl peroxide 2.5–5% on the problem areas.']].map((x,j)=>'<div class="step"><span class="n">'+(j+1)+'</span><div><b>'+x[0]+'</b><p>'+x[1]+'</p></div></div>').join('')+'</div>'+
+function rFace(){ const ti=clampT(), k=ymd(dayDate(ti)), d=dayS(k), B=BLK(ti), inT=id=>B.am.includes(id)||B.aft.includes(id)||B.pm.includes(id);
+  $('#s-face').innerHTML='<header><div><h1>Face & neck</h1><p>'+(LIGHT(ti)?'Light day: neck, tongue and massage only':'Full routine today · about 20 min')+'</p></div>'+syncHTML()+'</header>'+
+  '<div class="card"><h2>Today’s routine</h2>'+BLKS.map(([b,key,nm,t])=>{ const ids=B[b], dn=ids.filter(id=>d.f[id]).length; return '<div class="blk'+(dn===ids.length?' done':'')+'"><span class="t"><b>'+nm+' · '+t+'</b><span>Exercises '+ids.join(', ')+'</span></span><em>'+dn+'/'+ids.length+'</em></div>' }).join('')+'<p class="note">All day: tongue posture (exercise 6) and head stacked over your shoulders.</p></div>'+
+  '<div class="card"><h2>What this can and can’t do</h2><p class="mut" style="margin:0">Neck training and posture work clearly build muscle and change how your jawline looks. Facial exercise has only one small study behind it (JAMA Dermatology, 2018, 20 weeks). Tongue and under-chin work trains the muscles above the hyoid but won’t move the bone. Lower-cheek hollows and a sharp under-chin come mostly from body-fat level, low salt and good sleep.</p></div>'+
+  FG.map(([g,nm,mus])=>'<div class="card"><h2>'+nm+'</h2><p class="mut" style="margin:-6px 0 2px;font-size:13px">'+mus+'</p>'+FX.filter(x=>x.g===g).map(x=>{ const op=open['f'+x.id], on=inT(x.id);
+    return '<div class="exr fx'+(on?'':' off')+(op?' open':'')+'"><div class="fxh"><button class="ckb'+(d.f[x.id]?' done':'')+'" data-fx="'+x.id+'" aria-label="Mark '+esc(x.n)+' done"></button><button class="exh" data-op="f'+x.id+'" aria-expanded="'+!!op+'"><span class="t"><b>'+x.id+'. '+esc(x.n)+'</b><span>'+esc(x.d)+(on?'':' · not today')+'</span></span>'+CHEV+'</button></div>'+
+    '<div class="exd"><p class="tg">'+esc(x.t)+'</p><ol>'+x.s.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ol><p class="miss"><b>Avoid:</b> '+esc(x.m)+'</p>'+(x.w?'<div class="warn">'+esc(x.w)+'</div>':'')+'</div></div>' }).join('')+'</div>').join('')+
+  '<div class="card"><h2>Safety</h2><ul class="rules"><li>Move slowly, never jerk.</li><li><b>Neck:</b> stop if you feel dizzy, get a headache, or tingling or numbness in your arms.</li><li><b>Jaw:</b> if it clicks or aches, skip exercises 7 and 9 and keep your teeth apart.</li></ul></div>'+
+  '<div class="card"><h2>Skincare · morning</h2>'+[['Gentle cleanser','Or just water if your skin is dry.'],['Moisturizer','Any simple, fragrance-free one.'],['SPF 30+','The most important step, even in winter.']].map((x,j)=>'<div class="step"><span class="n">'+(j+1)+'</span><div><b>'+x[0]+'</b><p>'+x[1]+'</p></div></div>').join('')+'</div>'+
+  '<div class="card"><h2>Skincare · night</h2>'+[['Gentle cleanser','Wash off the day and the sunscreen.'],['Moisturizer','Same one as the morning is fine.'],['If you have acne','Benzoyl peroxide 2.5–5% on the problem areas.']].map((x,j)=>'<div class="step"><span class="n">'+(j+1)+'</span><div><b>'+x[0]+'</b><p>'+x[1]+'</p></div></div>').join('')+'</div>'+
   '<div class="card"><h2>Don’t</h2><ul class="rules"><li><b>Don’t start strong new actives now</b> (retinoids, acids): they often irritate or “purge” for 2–4 weeks. Start them after Jan 3 if you want long-term results.</li><li>Don’t pick at spots.</li><li>Do use lip balm and change your pillowcase twice a week.</li></ul></div>'+
   '<div class="card"><h2>Face exercises: the evidence</h2>'+EVID.map(x=>'<div class="ev"><header><h4>'+esc(x[0])+'</h4><span class="tag '+x[1]+'">'+esc(x[2])+'</span></header><p>'+esc(x[3])+'</p></div>').join('')+'</div>';
 }
+
+$('#s-face').addEventListener('click',e=>{ if(toggleOpen(e)) return;
+  const f=e.target.closest('[data-fx]'); if(f){ const ti=clampT(), k=ymd(dayDate(ti)), d=dayS(k), id=+f.dataset.fx, B=BLK(ti); d.f[id]=d.f[id]?0:1;
+    BLKS.forEach(([b,key,nm])=>{ if(B[b].includes(id)&&B[b].every(x=>d.f[x])&&!d.c[key]){ d.c[key]=1; toast(nm.split(' ')[0]+' routine done ✓') } });
+    persist(k); rFace() } });
+
+/* ---------- Food ---------- */
+let mSel='b';
+function rFood(){ const ti=clampT(), k=ymd(dayDate(ti)), d=dayS(k), g=goal(), p=d.p, unit=S.unit||'kg', wv=S.kg?(unit==='lb'?Math.round(S.kg/0.4536):Math.round(S.kg*10)/10):'';
+  $('#s-food').innerHTML='<header><div><h1>Food</h1><p>100% vegan · protein, skin and energy</p></div>'+syncHTML()+'</header>'+
+  '<div class="card"><h2>Protein today<small>'+p+(g?' / '+g:'')+' g</small></h2><div class="pbar"><i style="width:'+(g?Math.min(100,Math.round(p/g*100)):0)+'%"></i></div>'+
+  (d.m.length?'<div class="chips">'+d.m.map((o,j)=>'<span class="chip">'+esc(o.n)+' · '+o.g+' g<button data-rm="'+j+'" aria-label="Remove '+esc(o.n)+'">×</button></span>').join('')+'</div>':'<p class="mut" style="margin:0 0 10px">Log meals below, or add grams here.</p>')+
+  '<div class="qrow"><button class="btn" data-add="5">+5 g</button><button class="btn" data-add="10">+10 g</button><button class="btn" data-add="20">+20 g</button></div>'+
+  '<div class="qrow" style="margin-top:12px"><label for="kg" class="mut" style="flex:1">Your weight '+(g?'· goal = 1.6 g/kg':'(for your goal)')+'</label><input id="kg" class="inp" type="number" inputmode="decimal" min="20" max="400" step="0.1" value="'+wv+'" placeholder="'+unit+'"><div class="seg sm">'+['kg','lb'].map(u=>'<button data-unit="'+u+'" class="'+(u===unit?'on':'')+'">'+u+'</button>').join('')+'</div></div></div>'+
+  '<div class="card"><h2>Daily targets</h2><ul class="rules"><li><b>Protein:</b> about 1.6 g per kg (0.7 g per lb), split over 4 meals of 25–40 g.</li><li><b>Water:</b> 2.5–3 L, more on training days.</li><li><b>Sodium:</b> under about 2,000 mg for less puffiness.</li><li><b>B12:</b> mandatory on a vegan diet. <b>D3</b> (lichen), <b>algae omega-3</b>, <b>iodine</b> (iodized salt or a supplement).</li><li><b>Creatine (optional):</b> 3–5 g a day. Helps strength; the water goes into muscle, not your face.</li></ul></div>'+
+  '<div class="seg">'+MSEG.map(([x,nm])=>'<button data-ms="'+x+'" class="'+(x===mSel?'on':'')+'">'+nm+'</button>').join('')+'</div>'+
+  '<div class="card">'+MEALS[mSel].map(m=>{ const n=d.m.filter(o=>o.n===m.n).length; return '<div class="meal"><header><h4>'+esc(m.n)+'</h4><span class="pg">≈ '+m.p+' g</span></header><ul>'+m.i.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><button class="btn'+(n?'':' acc')+'" data-log="'+m.id+'">'+(n?'Logged'+(n>1?' ×'+n:'')+' ✓ · log again':'+ Log '+m.p+' g')+'</button></div>' }).join('')+'<p class="note">Protein is approximate and varies by brand. Example day: protein oats + tempeh wrap + edamame + tofu stir-fry ≈ 126 g.</p></div>'+
+  '<div class="card"><h2>Foods to eat</h2>'+EAT.map(([nm,L])=>'<details class="cat"><summary>'+esc(nm)+'<span class="mut" style="font-weight:500">'+L.length+'</span>'+CHEV+'</summary>'+L.map(([a,b])=>'<div class="food"><b>'+esc(a)+'</b><span>'+esc(b)+'</span></div>').join('')+'</details>').join('')+'</div>'+
+  '<div class="card"><h2>Foods to avoid</h2>'+AVOID.map(([a,b])=>'<div class="food"><b>'+esc(a)+'</b><span>'+esc(b)+'</span></div>').join('')+'</div>';
+}
+function setProtein(d,k){ norm(d); const g=goal(); if(g) d.c.protein=d.p>=g?1:0; persist(k) }
+$('#s-food').addEventListener('click',e=>{ const ti=clampT(), k=ymd(dayDate(ti)), d=dayS(k);
+  const ms=e.target.closest('[data-ms]'); if(ms){ mSel=ms.dataset.ms; rFood(); return }
+  const u=e.target.closest('[data-unit]'); if(u){ S.unit=u.dataset.unit; savePrefs(); rFood(); return }
+  const lg=e.target.closest('[data-log]'); if(lg){ const m=Object.values(MEALS).flat().find(x=>x.id===lg.dataset.log); const had=d.c.protein; d.m.push({n:m.n,g:m.p}); setProtein(d,k); rFood(); toast(!had&&d.c.protein?'Protein goal hit ✓':'+'+m.p+' g protein'); return }
+  const ad=e.target.closest('[data-add]'); if(ad){ const v=+ad.dataset.add, had=d.c.protein; d.m.push({n:'Extra',g:v}); setProtein(d,k); rFood(); if(!had&&d.c.protein) toast('Protein goal hit ✓'); return }
+  const rm=e.target.closest('[data-rm]'); if(rm){ d.m.splice(+rm.dataset.rm,1); setProtein(d,k); rFood(); return } });
+$('#s-food').addEventListener('change',e=>{ if(e.target.id!=='kg') return; const v=parseFloat(e.target.value); if(!(v>0)) { S.kg=0 } else S.kg=(S.unit==='lb')?v*0.4536:v; savePrefs(); const ti=clampT(), k=ymd(dayDate(ti)), d=dayS(k); setProtein(d,k); rFood() });
 
 /* ---------- Progress ---------- */
 function rProg(){ const ti=todayIdx(); const upto=Math.min(N,Math.max(0,ti+1)); const P=[...Array(N)].map((_,j)=>pct(j));
   let streak=0; for(let j=Math.min(N-1,ti);j>=0;j--){ if(P[j]>=80) streak++; else if(j===ti) continue; else break }
   const avg=upto?Math.round(P.slice(0,upto).reduce((a,b)=>a+b,0)/upto):0; const perfect=P.filter(x=>x===100).length;
-  const keys=[['spf','SPF'],['workout','Workout'],['protein','Protein'],['nosoda','No soda'],['steps','Steps'],['sleep','Sleep 8+ h'],['water','Water 8+'],['posture','Posture']];
+  const keys=[['spf','SPF'],['workout','Workout'],['protein','Protein goal'],['nosoda','No junk'],['sleep','Sleep 8+ h'],['water','Water 8+'],['fneck','Neck routine'],['fpm','Face routine']];
   $('#s-prog').innerHTML='<header><div><h1>Progress</h1><p>'+(upto?upto+' of '+N+' days so far':'Starts Dec 17')+'</p></div>'+syncHTML()+'</header>'+
   '<div class="stat"><div><b>'+avg+'%</b><span>average day</span></div><div><b>'+streak+'</b><span>day streak (80%+)</span></div><div><b>'+perfect+'</b><span>perfect days</span></div></div>'+
   '<div class="card"><h2>All 18 days<small>tap a day to open it</small></h2><div class="grid">'+P.map((p,j)=>'<button class="cell'+(j===ti?' today':'')+'" data-go="'+j+'" aria-label="Day '+(j+1)+', '+p+' percent"><em style="height:'+p+'%"></em><span>'+dayDate(j).getDate()+'</span></button>').join('')+'</div></div>'+
@@ -291,7 +507,7 @@ function rProg(){ const ti=todayIdx(); const upto=Math.min(N,Math.max(0,ti+1)); 
 $('#s-prog').addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(g){ sel=+g.dataset.go; tab('today') } });
 
 /* ---------- tabs ---------- */
-let cur='today'; const R={today:rToday,plan:rPlan,work:rWork,face:rFace,prog:rProg}, SEC={today:'s-today',plan:'s-plan',work:'s-work',face:'s-face',prog:'s-prog'};
+let cur='today'; const R={today:rToday,plan:rPlan,work:rWork,face:rFace,food:rFood,prog:rProg}, SEC={today:'s-today',plan:'s-plan',work:'s-work',face:'s-face',food:'s-food',prog:'s-prog'};
 function tab(t){ cur=t; document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t)); document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===SEC[t])); R[t](); scrollTo(0,0) }
 document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
 addEventListener('claude:export',e=>{ try{ e.detail.setRows('#s-today',[...Array(N)].map((_,j)=>({Day:j+1,Date:ymd(dayDate(j)),Workout:WPLAN[j],'Done %':pct(j)}))) }catch(_){} });
@@ -304,10 +520,10 @@ rToday();
   const id=await u.id(); if(!id) return; db=d; uid=id;
   db.collection('data/users/'+uid).onSnapshot(snap=>{
     let changed=false;
-    snap.docs.forEach(doc=>{ const k=(doc.id||'').slice(1); if(!/^\d{4}-\d\d-\d\d$/.test(k)||pend[k]||busy[k]) return; const v=doc.data(); const loc=S.days[k];
-      if(!loc||!loc.u||(v.u||0)>=(loc.u||0)){ S.days[k]={c:{...(v.c||{})},w:v.w||0,x:{...(v.x||{})},u:v.u||0}; changed=true } });
+    snap.docs.forEach(doc=>{ if(doc.id==='prefs'){ const v=doc.data(); if((v.u||0)>(S.pu||0)){ S.kg=v.kg||0; S.unit=v.unit||'kg'; S.pu=v.u; changed=true } return } const k=(doc.id||'').slice(1); if(!/^\d{4}-\d\d-\d\d$/.test(k)||pend[k]||busy[k]) return; const v=doc.data(); const loc=S.days[k];
+      if(!loc||!loc.u||(v.u||0)>=(loc.u||0)){ S.days[k]=norm({c:{...(v.c||{})},w:v.w||0,x:{...(v.x||{})},f:{...(v.f||{})},m:(v.m||[]).map(o=>({n:String(o.n||''),g:+o.g||0})),u:v.u||0}); changed=true } });
     // first sync: push device-only days the account doesn't have yet
-    if(!snap.metadata||!snap.metadata.fromCache){ const have=new Set(snap.docs.map(x=>(x.id||'').slice(1))); Object.keys(S.days).forEach(k=>{ if(!have.has(k)&&(Object.values(S.days[k].c||{}).some(Boolean)||S.days[k].w)) persist(k) }) }
+    if(!snap.metadata||!snap.metadata.fromCache){ const have=new Set(snap.docs.map(x=>(x.id||'').slice(1))); if(S.kg&&!snap.docs.some(x=>x.id==='prefs')) savePrefs(); Object.keys(S.days).forEach(k=>{ if(!have.has(k)&&(Object.values(S.days[k].c||{}).some(Boolean)||S.days[k].w)) persist(k) }) }
     if(changed){ try{ localStorage.setItem(LS,JSON.stringify(S)) }catch(e){} R[cur]() }
     syncState(true);
   },()=>syncState(false));
