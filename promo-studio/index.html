@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promo Studio</title>
+<meta name="description" content="Turn a song into Instagram Reels and TikTok promo videos: transcribe the lyrics, find the hook and the beat, pull matching stock footage from Pexels, cut it on the beat with animated lyric captions, and export a vertical video.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a1220;--panel:#241a2c;--line:#3a2c44;--ink:#fff3f0;--mute:#c9b5c4;--acc:#ff5a4e;--acc2:#ffc2d1;--ok:#7be0b0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,Inter,sans-serif;font-weight:900;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.4vw,52px)}
+h2{font-size:24px;display:flex;gap:12px;align-items:baseline}
+h2 span{font:600 15px Inter,sans-serif;color:var(--acc2)}
+p{margin:.4em 0}
+a{color:var(--acc2)}
+small,.mute{color:var(--mute);font-size:14px}
+header{padding:28px max(4vw,16px) 8px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+header p{max-width:60ch;color:var(--mute);margin:0}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);gap:24px;padding:16px max(4vw,16px) 48px;max-width:1300px;margin:0 auto}
+@media(max-width:880px){main{grid-template-columns:minmax(0,1fr)}#stage{order:-1;position:static!important}.phone{max-width:300px;margin:0 auto}}
+section{background:var(--panel);border-radius:18px;padding:20px;margin-bottom:18px}
+#stage{position:sticky;top:12px;align-self:start}
+.phone{background:#0c0810;border-radius:34px;padding:12px;box-shadow:0 24px 60px #0008}
+#cv{display:block;width:100%;height:auto;border-radius:24px;background:#000}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.grow{flex:1 1 200px}
+label{font-size:14px;color:var(--mute);display:block;margin-bottom:4px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:#1a1220;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
+textarea{min-height:110px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:#33243d;color:var(--ink);cursor:pointer}
+button:hover{background:#3f2d4b}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.go{background:var(--acc);border-color:var(--acc);color:#1a0806}
+a.btn{display:inline-flex;align-items:center;font:600 15px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;background:var(--acc);color:#1a0806;text-decoration:none}
+button.go:hover{background:#ff7469}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button[aria-pressed=true]{background:var(--acc2);color:#2a1020;border-color:var(--acc2)}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;cursor:pointer}
+.drop.on{border-color:var(--acc);background:#2e1f33}
+.drop input{display:none}
+#wave{width:100%;height:96px;display:block;border-radius:10px;background:#1a1220;cursor:pointer;margin-top:12px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:8px}
+.facts b{font:800 22px Archivo,sans-serif;display:block}
+.bar{height:8px;background:#1a1220;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc)}
+#lines{display:grid;gap:6px;margin-top:12px;max-height:420px;overflow:auto}
+.ln{display:grid;grid-template-columns:86px minmax(0,1fr) 44px;gap:6px;align-items:center}
+.ln.in input:nth-child(2){border-color:var(--acc2)}
+.ln button{padding:0;width:44px}
+.ln.now input{background:#3a2131}
+#results,#clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:10px}
+.th{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#120c16;border:2px solid transparent;padding:0}
+.th img,.th video{width:100%;height:100%;object-fit:cover;display:block}
+.th.added{border-color:var(--acc)}
+.th em{position:absolute;left:0;right:0;bottom:0;font:500 12px/1.3 Inter,sans-serif;font-style:normal;background:#000a;color:#fff;padding:4px 6px;text-align:left}
+.th .x{position:absolute;top:4px;right:4px;width:32px;height:32px;min-height:32px;padding:0;border-radius:50%;background:#000b;font-size:16px}
+#prog{margin:12px 0 6px}
+#out{display:grid;gap:12px;margin-top:12px}
+#out video{width:100%;max-height:360px;border-radius:12px;background:#000}
+.post{display:grid;gap:6px;margin-top:10px}
+.post textarea{min-height:130px}
+.tog{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink);margin:0}
+.tog input{width:22px;min-height:22px;accent-color:var(--acc)}
+details summary{cursor:pointer;color:var(--acc2);font-weight:600;padding:8px 0}
+#tapbox{display:none;background:#33243d;border-radius:14px;padding:14px;margin-top:10px}
+#tapbox.on{display:block}
+#tapnext{width:100%;min-height:72px;font-size:20px}
+.note{border-left:3px solid var(--acc2);padding-left:10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Promo Studio</h1>
+  </div>
+  <p>Drop in a song. It writes out the lyrics, finds the hook and the beat, pulls matching stock footage and cuts it on the beat with animated lyrics, ready for Reels and TikTok.</p>
+</header>
+
+<main>
+<div id="steps">
+
+<section id="s-song">
+  <h2>Song <span>Step 1</span></h2>
+  <label class="drop" id="drop" for="file">
+    <input type="file" id="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.flac,.ogg">
+    <strong>Drop your song here</strong> or click to choose a file (MP3, WAV, M4A…)<br>
+    <small>It stays on your computer: nothing is uploaded.</small>
+  </label>
+  <div class="row"><button id="demo">No song handy? Try a demo beat</button></div>
+  <div id="songinfo" hidden>
+    <div class="facts">
+      <div><small>Song</small><b id="f-name">—</b></div>
+      <div><small>Length</small><b id="f-len">—</b></div>
+      <div><small>Tempo</small><b id="f-bpm">—</b></div>
+      <div><small>Clip starts at</small><b id="f-hook">—</b></div>
+    </div>
+    <canvas id="wave" aria-label="Song waveform: click to move the clip"></canvas>
+    <small>The highlighted part goes in the video. Click the waveform to move it; it snaps to the start of a bar.</small>
+    <div class="row">
+      <div class="chips" id="lenchips" role="group" aria-label="Clip length"></div>
+      <button id="autohook">Find the hook again</button>
+    </div>
+  </div>
+  <div class="row">
+    <div class="grow"><label for="artist">Artist name</label><input id="artist" placeholder="Your artist name"></div>
+    <div class="grow"><label for="title">Song title</label><input id="title" placeholder="Song title"></div>
+  </div>
+</section>
+
+<section id="s-lyrics">
+  <h2>Lyrics <span>Step 2</span></h2>
+  <p class="mute">Whisper listens to the song right here in your browser. The first run downloads the speech model (about 80–250 MB), and after that it's cached. Sung vocals over loud music trip it up, so check the lines and fix any words it got wrong.</p>
+  <div class="row">
+    <div class="grow"><label for="model">Model</label>
+      <select id="model">
+        <option value="Xenova/whisper-tiny">Fast (tiny, misses more words)</option>
+        <option value="Xenova/whisper-base" selected>Balanced (base)</option>
+        <option value="Xenova/whisper-small">Most accurate (small, slow)</option>
+      </select></div>
+    <div class="grow"><label for="lang">Language</label>
+      <select id="lang">
+        <option value="">Detect</option><option value="english">English</option><option value="spanish">Spanish</option><option value="portuguese">Portuguese</option><option value="french">French</option><option value="german">German</option><option value="italian">Italian</option><option value="japanese">Japanese</option><option value="korean">Korean</option>
+      </select></div>
+    <div class="grow"><label for="scope">Listen to</label>
+      <select id="scope"><option value="hook">Just the clip (quick)</option><option value="all">The whole song</option></select></div>
+  </div>
+  <div class="row"><button class="go" id="transcribe" disabled>Transcribe lyrics</button><small id="tstat"></small></div>
+  <div class="bar" id="tbar" hidden><i></i></div>
+  <div id="lines"></div>
+  <div class="row">
+    <button id="addline">Add a line</button>
+    <button id="tap" disabled>Sync lines by tapping</button>
+    <button id="clearlines">Clear lines</button>
+  </div>
+  <div id="tapbox">
+    <p>The song plays from a little before your first line. Tap the button (or press the space bar) the moment each line starts.</p>
+    <button class="go" id="tapnext">Tap: line 1 starts now</button>
+    <div class="row"><button id="tapstop">Stop</button></div>
+  </div>
+  <details>
+    <summary>Paste your own lyrics instead</summary>
+    <textarea id="paste" placeholder="One line per row. These lines will be spread across the clip on the beat. Then use Sync lines by tapping to make them exact."></textarea>
+    <div class="row"><button id="spread">Use these lyrics</button></div>
+  </details>
+</section>
+
+<section id="s-foot">
+  <h2>Footage <span>Step 3</span></h2>
+  <p class="mute">Clips come from <a href="https://www.pexels.com/videos/" target="_blank" rel="noopener">Pexels</a>, which you can use free in promos, with no attribution needed. Get a free API key at <a href="https://www.pexels.com/api/" target="_blank" rel="noopener">pexels.com/api</a> and paste it here. It's only saved in this browser.</p>
+  <div class="row">
+    <div class="grow"><label for="pkey">Pexels API key</label><input id="pkey" type="password" autocomplete="off" placeholder="Paste your Pexels key"></div>
+    <div class="grow"><label for="mood">Look and feel</label><input id="mood" placeholder="e.g. night city, neon, rain"></div>
+  </div>
+  <div class="row"><button class="go" id="auto" disabled>Find clips that match the lyrics</button><small id="fstat"></small></div>
+  <div class="row">
+    <div class="grow"><label for="q">Search footage yourself</label><input id="q" placeholder="e.g. ocean waves"></div>
+    <button id="search" style="align-self:end">Search</button>
+  </div>
+  <div id="results"></div>
+  <div class="row">
+    <label class="drop grow" for="own" style="margin:0;padding:14px">
+      <input type="file" id="own" accept="video/*,image/*" multiple>
+      <strong>Add your own clips or photos</strong>: music video takes, live shows, cover art
+    </label>
+  </div>
+  <h2 style="font-size:19px;margin-top:8px">In the video <span id="clipcount"></span></h2>
+  <div id="clips"></div>
+  <small id="noclips">No clips yet, so the video uses an animated visualizer in your colours.</small>
+</section>
+
+<section id="s-style">
+  <h2>Style <span>Step 4</span></h2>
+  <label>Format</label><div class="chips" id="fmtchips"></div>
+  <label style="margin-top:12px">Cuts</label><div class="chips" id="cutchips"></div>
+  <label style="margin-top:12px">Lyrics on screen</label><div class="chips" id="capchips"></div>
+  <div class="row">
+    <label class="tog"><input type="checkbox" id="punch" checked> Zoom on the beat</label>
+    <label class="tog"><input type="checkbox" id="upper" checked> Capital letters</label>
+    <label class="tog"><input type="checkbox" id="endcard" checked> End card</label>
+    <label class="tog"><input type="checkbox" id="names" checked> Artist and title at the top</label>
+  </div>
+  <div class="row"><div class="grow"><label for="cta">End card call to action</label><input id="cta" value="Out now"></div></div>
+</section>
+
+<section id="s-post">
+  <h2>Post <span>Step 5</span></h2>
+  <p class="mute">Captions written from your lyrics and song details. Edit them, then copy.</p>
+  <div class="post"><label for="cap-tt">TikTok</label><textarea id="cap-tt"></textarea><button data-copy="cap-tt">Copy TikTok caption</button></div>
+  <div class="post"><label for="cap-ig">Instagram</label><textarea id="cap-ig"></textarea><button data-copy="cap-ig">Copy Instagram caption</button></div>
+  <div id="out"></div>
+</section>
+
+</div>
+
+<aside id="stage">
+  <div class="phone"><canvas id="cv" width="1080" height="1920"></canvas></div>
+  <div class="row" style="margin-top:14px"><div class="bar grow" id="pbar"><i></i></div><small id="ptime">0:00 / 0:15</small></div>
+  <div class="row">
+    <button id="play" disabled>Preview</button>
+    <button class="go grow" id="export" disabled>Export video</button>
+  </div>
+  <small id="xstat" class="note">Export records in real time, so keep this tab in front while it runs. Chrome and Safari save MP4, which Instagram and TikTok both take. Firefox saves WebM.</small>
+</aside>
+</main>
+
+<script type="module">
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = t => { t = Math.max(0, t); const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(1); };
+const fmt0 = t => { t = Math.max(0, Math.round(t)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+const store = { get(k, d) { try { const v = localStorage.getItem('promo.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+                set(k, v) { try { localStorage.setItem('promo.' + k, JSON.stringify(v)); } catch {} } };
+
+const FORMATS = { '9:16': [1080, 1920, 'Reels / TikTok 9:16'], '4:5': [1080, 1350, 'Feed 4:5'], '1:1': [1080, 1080, 'Square 1:1'] };
+const CUTS = { 1: 'Every beat', 2: 'Every 2 beats', 4: 'Every bar', 8: 'Every 2 bars' };
+const CAPS = { pop: 'Pop-in words', karaoke: 'Karaoke', minimal: 'Subtitle', none: 'None' };
+const LENS = [15, 30, 45, 60];
+
+const S = {
+  buf: null, name: '', mono: null, rms: null, fps: 0, beats: [], period: 0, bar: 0, bpm: 0,
+  hookStart: 0, clipLen: store.get('len', 15), lines: [], clips: [], lineSeq: 1, clipSeq: 1,
+  format: store.get('format', '9:16'), every: store.get('every', 2), cap: store.get('cap', 'pop'),
+};
+const AC = window.AudioContext || window.webkitAudioContext;
+const actx = new AC();
+
+/* ---------- settings persistence ---------- */
+for (const id of ['artist', 'title', 'pkey', 'mood', 'cta', 'model', 'lang', 'scope']) {
+  const v = store.get('f.' + id, null); if (v != null) $(id).value = v;
+  $(id).addEventListener('input', () => { store.set('f.' + id, $(id).value); if (['artist', 'title', 'cta'].includes(id)) { captions(); still(); } if (id === 'pkey') keyState(); });
+}
+for (const id of ['punch', 'upper', 'endcard', 'names']) {
+  const v = store.get('f.' + id, null); if (v != null) $(id).checked = v;
+  $(id).addEventListener('change', () => { store.set('f.' + id, $(id).checked); still(); });
+}
+
+function chips(el, opts, get, set) {
+  const draw = () => { el.innerHTML = Object.entries(opts).map(([k, v]) => `<button type="button" data-k="${esc(k)}" aria-pressed="${String(get()) === k}">${esc(v)}</button>`).join(''); };
+  el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; set(b.dataset.k); draw(); });
+  draw();
+}
+chips($('fmtchips'), Object.fromEntries(Object.entries(FORMATS).map(([k, v]) => [k, v[2]])), () => S.format, k => { S.format = k; store.set('format', k); sizeCanvas(); still(); });
+chips($('cutchips'), CUTS, () => S.every, k => { S.every = +k; store.set('every', +k); still(); });
+chips($('capchips'), CAPS, () => S.cap, k => { S.cap = k; store.set('cap', k); still(); });
+chips($('lenchips'), Object.fromEntries(LENS.map(l => [l, l + ' sec'])), () => S.clipLen, k => { S.clipLen = +k; store.set('len', +k); clampHook(); songFacts(); drawWave(); captions(); still(); });
+
+/* ---------- canvas ---------- */
+const cv = $('cv'), cx = cv.getContext('2d');
+function sizeCanvas() { const [w, h] = FORMATS[S.format]; cv.width = w; cv.height = h; }
+sizeCanvas();
+
+/* ---------- loading a song ---------- */
+const drop = $('drop');
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('on'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('on'));
+drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('on'); const f = e.dataTransfer.files[0]; if (f) loadFile(f); });
+$('file').addEventListener('change', e => { const f = e.target.files[0]; if (f) loadFile(f); });
+
+async function loadFile(f) {
+  stop();
+  $('f-name').textContent = 'Reading…'; $('songinfo').hidden = false;
+  try {
+    const buf = await actx.decodeAudioData(await f.arrayBuffer());
+    const base = f.name.replace(/\.[^.]+$/, '');
+    if (!$('title').value) { $('title').value = base.replace(/^\d+[\s._-]+/, '').replace(/[_]+/g, ' '); store.set('f.title', $('title').value); }
+    setSong(buf, base);
+  } catch (err) {
+    $('f-name').textContent = 'Couldn’t read that file. Try an MP3 or WAV.';
+  }
+}
+
+function setSong(buf, name) {
+  S.buf = buf; S.name = name; S.lines = []; renderLines();
+  analyse(); autoHook();
+  $('songinfo').hidden = false;
+  for (const id of ['transcribe', 'play', 'export', 'tap']) $(id).disabled = false;
+  songFacts(); drawWave(); captions(); still();
+}
+
+function analyse() {
+  const b = S.buf, hop = 512, n = Math.floor(b.length / hop), chs = [];
+  for (let c = 0; c < b.numberOfChannels; c++) chs.push(b.getChannelData(c));
+  const mono = new Float32Array(b.length);
+  for (const ch of chs) for (let i = 0; i < b.length; i++) mono[i] += ch[i] / chs.length;
+  const rms = new Float32Array(n);
+  for (let i = 0; i < n; i++) { let s = 0; const o = i * hop; for (let j = 0; j < hop; j += 2) { const v = mono[o + j]; s += v * v; } rms[i] = Math.sqrt(s / (hop / 2)); }
+  const fps = b.sampleRate / hop, on = new Float32Array(n);
+  for (let i = 3; i < n; i++) { const d = rms[i] - (rms[i - 1] + rms[i - 2] + rms[i - 3]) / 3; on[i] = d > 0 ? d : 0; }
+  // tempo: autocorrelation of the onset curve, leaning towards common pop tempos
+  let a0 = Math.floor(fps * 20), a1 = a0 + Math.floor(fps * 60);
+  if (a1 > n) { a0 = 0; a1 = n; }
+  let best = -1, lagBest = fps * 0.5, bpm = 120;
+  for (let t = 70; t <= 180; t += 0.25) {
+    const lag = fps * 60 / t; let s = 0, cnt = 0;
+    for (let i = a0; i < a1 - lag - 1; i++) { const L = i + lag, f = L | 0, r = L - f; s += on[i] * (on[f] * (1 - r) + on[f + 1] * r); cnt++; }
+    if (!cnt) continue;
+    s = s / cnt * Math.exp(-0.5 * (Math.log2(t / 115) / 0.9) ** 2);
+    if (s > best) { best = s; lagBest = lag; bpm = t; }
+  }
+  // phase: where the beat grid lands on the most onsets
+  let bp = 0, bs = -1;
+  for (let p = 0; p < lagBest; p += 0.25) { let s = 0; for (let t = p; t < n; t += lagBest) s += on[Math.round(t)] || 0; if (s > bs) { bs = s; bp = p; } }
+  const beats = []; for (let t = bp; t < n; t += lagBest) beats.push(t / fps);
+  // which of the 4 beats starts the bar: the one carrying the most energy
+  let bar = 0, barS = -1;
+  for (let o = 0; o < 4; o++) { let s = 0; for (let k = o; k < beats.length; k += 4) s += on[Math.round(beats[k] * fps)] + rms[Math.round(beats[k] * fps)] * 0.5; if (s > barS) { barS = s; bar = o; } }
+  const quiet = best <= 0;
+  Object.assign(S, { mono, rms, fps, beats: quiet ? [] : beats, period: lagBest / fps, bar, bpm: quiet ? 0 : bpm });
+}
+
+function autoHook() {
+  const { rms, fps } = S, n = rms.length, W = Math.floor(S.clipLen * fps);
+  const pre = new Float64Array(n + 1); for (let i = 0; i < n; i++) pre[i + 1] = pre[i] + rms[i];
+  const dur = S.buf.duration;
+  const starts = S.beats.length ? S.beats.filter((b, i) => (i - S.bar) % 4 === 0) : Array.from({ length: Math.floor(dur) }, (_, i) => i);
+  let best = -1, at = 0;
+  for (const s of starts) {
+    if (s + S.clipLen > dur) break;
+    const i = Math.floor(s * fps); let e = pre[Math.min(n, i + W)] - pre[i];
+    if (s < dur * 0.12) e *= 0.85; // intros rarely make the best hook
+    // a hook that starts loud beats one that fades in
+    e += (pre[Math.min(n, i + Math.floor(fps * 2))] - pre[i]) * 1.5;
+    if (e > best) { best = e; at = s; }
+  }
+  S.hookStart = at; clampHook();
+}
+function clampHook() { if (S.buf) S.hookStart = Math.max(0, Math.min(S.hookStart, S.buf.duration - S.clipLen)); }
+
+function songFacts() {
+  if (!S.buf) return;
+  $('f-name').textContent = S.name;
+  $('f-len').textContent = fmt0(S.buf.duration);
+  $('f-bpm').textContent = S.bpm ? Math.round(S.bpm) + ' BPM' : 'No clear beat';
+  $('f-hook').textContent = fmt(S.hookStart);
+  $('ptime').textContent = '0:00 / ' + fmt0(S.clipLen);
+}
+
+$('autohook').addEventListener('click', () => { if (!S.buf) return; autoHook(); songFacts(); drawWave(); captions(); still(); });
+
+/* ---------- waveform ---------- */
+const wave = $('wave');
+function drawWave(play) {
+  if (!S.buf) return;
+  const dpr = devicePixelRatio || 1, w = wave.clientWidth * dpr, h = wave.clientHeight * dpr;
+  if (!w) return;
+  wave.width = w; wave.height = h;
+  const g = wave.getContext('2d'), dur = S.buf.duration, rms = S.rms, per = rms.length / w;
+  let mx = 0; for (const v of rms) if (v > mx) mx = v;
+  const x0 = S.hookStart / dur * w, x1 = (S.hookStart + S.clipLen) / dur * w;
+  g.fillStyle = '#3a2131'; g.fillRect(x0, 0, x1 - x0, h);
+  for (let x = 0; x < w; x++) {
+    let m = 0; for (let i = Math.floor(x * per); i < Math.floor((x + 1) * per); i++) m = Math.max(m, rms[i]);
+    const bh = Math.max(1, m / (mx || 1) * h * 0.9);
+    g.fillStyle = x >= x0 && x <= x1 ? '#ff5a4e' : '#6b5470';
+    g.fillRect(x, (h - bh) / 2, 1, bh);
+  }
+  g.fillStyle = '#ffc2d1';
+  for (const l of S.lines) { const x = l.start / dur * w; g.fillRect(x, 0, 1.5 * dpr, 6 * dpr); }
+  if (play != null) { g.fillStyle = '#fff'; g.fillRect((S.hookStart + play) / dur * w, 0, 2 * dpr, h); }
+}
+const waveRO = new ResizeObserver(() => drawWave()); waveRO.observe(wave);
+wave.addEventListener('click', e => {
+  if (!S.buf) return;
+  const r = wave.getBoundingClientRect(), t = (e.clientX - r.left) / r.width * S.buf.duration;
+  let s = t;
+  if (S.beats.length) { let bd = 1e9; S.beats.forEach((b, i) => { if ((i - S.bar) % 4 === 0 && Math.abs(b - t) < bd) { bd = Math.abs(b - t); s = b; } }); }
+  S.hookStart = s; clampHook(); songFacts(); drawWave(); renderLines(); captions(); still();
+});
+
+/* ---------- lyrics ---------- */
+function mkLine(start, end, text) { const l = { id: S.lineSeq++, start, end, text, words: [] }; spreadWords(l); return l; }
+function spreadWords(l) {
+  const ws = l.text.trim().split(/\s+/).filter(Boolean), tot = ws.reduce((a, w) => a + w.length + 1, 0);
+  let t = l.start; const d = Math.max(0.2, l.end - l.start);
+  l.words = ws.map(w => { const s = t; t += (w.length + 1) / tot * d; return { w, s, e: t }; });
+}
+function sortLines() {
+  S.lines.sort((a, b) => a.start - b.start);
+  S.lines.forEach((l, i) => { const nx = S.lines[i + 1]; if (nx && l.end > nx.start) l.end = nx.start; if (l.end <= l.start) l.end = l.start + 2; spreadWords(l); });
+}
+function lineAt(t) { let f = null; for (const l of S.lines) { if (l.start <= t + 0.001) f = l; else break; } return f && t <= f.end + 0.5 ? f : null; }
+function hookLines() { return S.lines.filter(l => l.end > S.hookStart && l.start < S.hookStart + S.clipLen); }
+
+const linesEl = $('lines');
+function renderLines() {
+  const h0 = S.hookStart, h1 = h0 + S.clipLen;
+  linesEl.innerHTML = S.lines.map(l => `<div class="ln${l.end > h0 && l.start < h1 ? ' in' : ''}" data-id="${l.id}">
+    <input aria-label="Line start time" value="${fmt(l.start)}" data-f="t">
+    <input aria-label="Lyric line" value="${esc(l.text)}" data-f="x">
+    <button type="button" aria-label="Remove line" data-f="rm">✕</button></div>`).join('');
+  $('tap').disabled = !S.buf || !S.lines.length;
+}
+linesEl.addEventListener('change', e => {
+  const row = e.target.closest('.ln'); if (!row) return;
+  const l = S.lines.find(x => x.id === +row.dataset.id); if (!l) return;
+  if (e.target.dataset.f === 't') {
+    const m = e.target.value.trim().match(/^(?:(\d+):)?(\d+(?:\.\d+)?)$/);
+    if (m) { const len = l.end - l.start; l.start = (+(m[1] || 0)) * 60 + +m[2]; l.end = l.start + len; sortLines(); }
+    renderLines(); drawWave();
+  } else if (e.target.dataset.f === 'x') { l.text = e.target.value; spreadWords(l); }
+  captions(); still();
+});
+linesEl.addEventListener('click', e => {
+  if (e.target.dataset.f !== 'rm') return;
+  const id = +e.target.closest('.ln').dataset.id; S.lines = S.lines.filter(l => l.id !== id);
+  renderLines(); drawWave(); captions(); still();
+});
+$('addline').addEventListener('click', () => {
+  const last = hookLines().at(-1), t = last ? last.end : S.hookStart;
+  S.lines.push(mkLine(t, t + 2.5, 'New line')); sortLines(); renderLines(); drawWave();
+});
+$('clearlines').addEventListener('click', () => { S.lines = []; renderLines(); drawWave(); captions(); still(); });
+
+$('spread').addEventListener('click', () => {
+  const txt = $('paste').value.split('\n').map(s => s.trim()).filter(Boolean);
+  if (!txt.length || !S.buf) return;
+  const h0 = S.hookStart, T = S.clipLen - (($('endcard').checked && S.clipLen >= 10) ? 2.2 : 0);
+  let marks = S.beats.filter(b => b >= h0 - 0.01 && b < h0 + T);
+  const per = marks.length ? Math.max(1, Math.floor(marks.length / txt.length)) : 0;
+  const keep = S.lines.filter(l => l.end <= h0 || l.start >= h0 + S.clipLen);
+  const fresh = txt.map((x, i) => {
+    const s = per ? marks[Math.min(marks.length - 1, i * per)] : h0 + i * T / txt.length;
+    const e = per && marks[(i + 1) * per] != null ? marks[(i + 1) * per] : h0 + (i + 1) * T / txt.length;
+    return mkLine(s, Math.min(e, h0 + T), x);
+  });
+  S.lines = keep.concat(fresh); sortLines(); renderLines(); drawWave(); captions(); still();
+});
+
+/* tap sync */
+let tapRun = null;
+$('tap').addEventListener('click', async () => {
+  if (!S.lines.length || !S.buf) return;
+  stop(); await actx.resume();
+  const first = hookLines()[0] || S.lines[0], idx = S.lines.indexOf(first);
+  const from = Math.max(0, first.start - 3);
+  const src = actx.createBufferSource(); src.buffer = S.buf; src.connect(actx.destination);
+  const t0 = actx.currentTime + 0.05; src.start(t0, from);
+  tapRun = { src, t0, from, i: idx };
+  $('tapbox').classList.add('on'); tapLabel(); $('tapnext').focus();
+});
+function tapLabel() { const l = S.lines[tapRun.i]; $('tapnext').textContent = l ? `Tap: “${l.text.slice(0, 40)}” starts now` : 'Done'; }
+function tapStop() { if (!tapRun) return; try { tapRun.src.stop(); } catch {} tapRun = null; $('tapbox').classList.remove('on'); sortLines(); renderLines(); drawWave(); captions(); still(); }
+function tapHit() {
+  if (!tapRun) return;
+  const now = tapRun.from + actx.currentTime - tapRun.t0, l = S.lines[tapRun.i];
+  if (!l) return tapStop();
+  const prev = S.lines[tapRun.i - 1]; if (prev && prev.end > now) prev.end = now; if (prev) spreadWords(prev);
+  const len = l.end - l.start; l.start = now; l.end = now + Math.min(len, 6);
+  const nx = S.lines[tapRun.i + 1]; if (nx && nx.start < l.end) nx.start = l.end;
+  spreadWords(l); tapRun.i++;
+  if (tapRun.i >= S.lines.length) { setTimeout(tapStop, 1500); $('tapnext').textContent = 'Done'; } else tapLabel();
+}
+$('tapnext').addEventListener('click', tapHit);
+$('tapstop').addEventListener('click', tapStop);
+addEventListener('keydown', e => { if (tapRun && e.code === 'Space') { e.preventDefault(); tapHit(); } });
+
+/* transcription: Whisper in a module worker so the page stays responsive */
+const workerSrc = `
+import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2';
+env.allowLocalModels = false;
+let asr = null, cur = '';
+self.onmessage = async e => {
+  const { audio, model, language } = e.data;
+  try {
+    if (!asr || cur !== model) {
+      self.postMessage({ type: 'status', text: 'Downloading the speech model…' });
+      asr = await pipeline('automatic-speech-recognition', model, { progress_callback: p => self.postMessage({ type: 'progress', p }) });
+      cur = model;
+    }
+    self.postMessage({ type: 'status', text: 'Listening to the song…' });
+    const opt = { chunk_length_s: 30, stride_length_s: 5, return_timestamps: true, task: 'transcribe' };
+    if (language) opt.language = language;
+    const out = await asr(audio, opt);
+    self.postMessage({ type: 'done', out });
+  } catch (err) { self.postMessage({ type: 'error', text: String((err && err.message) || err) }); }
+};`;
+let worker = null;
+function getWorker() { if (!worker) worker = new Worker(URL.createObjectURL(new Blob([workerSrc], { type: 'text/javascript' })), { type: 'module' }); return worker; }
+
+async function to16k(from, len) {
+  const sr = 16000, oc = new OfflineAudioContext(1, Math.ceil(len * sr), sr);
+  const src = oc.createBufferSource(); src.buffer = S.buf; src.connect(oc.destination); src.start(0, from, len);
+  return (await oc.startRendering()).getChannelData(0);
+}
+
+$('transcribe').addEventListener('click', async () => {
+  if (!S.buf) return;
+  const btn = $('transcribe'), st = $('tstat'), bar = $('tbar'), fill = bar.firstElementChild;
+  btn.disabled = true; bar.hidden = false; fill.style.width = '0%';
+  const all = $('scope').value === 'all';
+  const from = all ? 0 : Math.max(0, S.hookStart - 1.5), len = all ? S.buf.duration : Math.min(S.buf.duration - from, S.clipLen + 3);
+  st.textContent = 'Preparing audio…';
+  const audio = await to16k(from, len);
+  const files = {}; const t0 = Date.now(); let timer = null;
+  const w = getWorker();
+  w.onmessage = e => {
+    const m = e.data;
+    if (m.type === 'progress' && m.p.status === 'progress' && m.p.total) {
+      files[m.p.file] = [m.p.loaded, m.p.total];
+      const [a, b] = Object.values(files).reduce((s, v) => [s[0] + v[0], s[1] + v[1]], [0, 0]);
+      fill.style.width = (a / b * 100).toFixed(1) + '%';
+      st.textContent = `Downloading the speech model: ${(a / 1e6).toFixed(0)} of ${(b / 1e6).toFixed(0)} MB`;
+    } else if (m.type === 'status') {
+      st.textContent = m.text;
+      if (m.text.startsWith('Listening')) {
+        fill.style.width = '100%';
+        timer = setInterval(() => { st.textContent = `Listening to the song… ${Math.round((Date.now() - t0) / 1000)} s (a whole song can take a few minutes)`; }, 1000);
+      }
+    } else if (m.type === 'done') {
+      clearInterval(timer); bar.hidden = true; btn.disabled = false;
+      const got = useTranscript(m.out, from, len);
+      st.textContent = got ? `Found ${got} lines. Check the words, then fix any times with tapping.` : 'No singing found in that part. Try the whole song, a bigger model, or paste your lyrics.';
+    } else if (m.type === 'error') {
+      clearInterval(timer); bar.hidden = true; btn.disabled = false;
+      st.textContent = 'Transcription failed: ' + m.text;
+    }
+  };
+  w.postMessage({ audio, model: $('model').value, language: $('lang').value });
+});
+
+function useTranscript(out, from, len) {
+  const chunks = (out.chunks || []).filter(c => {
+    const t = (c.text || '').trim();
+    return t && !/^[\[(♪].*[\])♪]?$/.test(t) && !/^(thank you\.?|thanks for watching!?|you)$/i.test(t);
+  });
+  const fresh = [];
+  for (const c of chunks) {
+    let [a, b] = c.timestamp; if (b == null) b = Math.min(len, a + 4);
+    const text = c.text.trim().replace(/\s+/g, ' ');
+    const ws = text.split(' ');
+    // split long whisper segments into two lines that fit on screen
+    if (ws.length > 9) {
+      const mid = Math.ceil(ws.length / 2), cut = a + (b - a) * ws.slice(0, mid).join(' ').length / text.length;
+      fresh.push(mkLine(from + a, from + cut, ws.slice(0, mid).join(' ')), mkLine(from + cut, from + b, ws.slice(mid).join(' ')));
+    } else fresh.push(mkLine(from + a, from + b, text));
+  }
+  const keep = S.lines.filter(l => l.end <= from || l.start >= from + len);
+  S.lines = keep.concat(fresh); sortLines(); renderLines(); drawWave(); captions(); still();
+  return fresh.length;
+}
+
+/* ---------- footage ---------- */
+const STOP = new Set('the a an and or but so of to in on at for with from by as is am are was were be been being it its it’s i’m im i me my mine you your yours yourself we us our they them their he him his she her this that these those there here what when where who why how all any some no not just only very can could will would should shall may might must do does did done have has had get got gonna wanna gotta let lets let’s like know yeah yea oh ooh ah uh hey baby na la da one two up down out off over into back now then than too more most much ever never always every each again still even make made take took give gave come came go going gone say said tell told feel felt want need see saw look looking think thought way thing things cause cuz till until about around through because ain’t don’t can’t won’t didn’t isn’t wasn’t i’ll you’re we’re they’re that’s what’s ya'.split(' '));
+const VIS = { love: 'couple in love', heart: 'heart hands', fire: 'fire flames', burn: 'fire flames', burning: 'fire flames', rain: 'rain on window', cry: 'rain on window', crying: 'rain on window', tears: 'rain on window', night: 'city at night', tonight: 'city at night', midnight: 'city at night', city: 'city lights', lights: 'city lights', drive: 'night drive', driving: 'night drive', car: 'night drive', ride: 'night drive', road: 'empty road', lost: 'empty road', money: 'money cash', cash: 'money cash', rich: 'money cash', gold: 'gold', dance: 'people dancing', dancing: 'people dancing', party: 'party crowd', club: 'nightclub', sky: 'sky clouds', stars: 'starry night sky', star: 'starry night sky', moon: 'full moon', sun: 'sunset', summer: 'summer beach', ocean: 'ocean waves', sea: 'ocean waves', waves: 'ocean waves', water: 'underwater', drown: 'underwater', drowning: 'underwater', fly: 'flying above clouds', flying: 'flying above clouds', high: 'flying above clouds', run: 'running', running: 'running', home: 'cozy home', dream: 'dreamy lights', dreams: 'dreamy lights', dreaming: 'dreamy lights', alone: 'alone silhouette', lonely: 'alone silhouette', light: 'light leaks', dark: 'dark smoke', darkness: 'dark smoke', smoke: 'smoke', crown: 'crown', king: 'crown', queen: 'crown', street: 'street at night', streets: 'street at night', phone: 'phone screen', time: 'clock', clock: 'clock', heaven: 'clouds sun rays', angel: 'clouds sun rays', devil: 'red light', blood: 'red light', wild: 'wild horses', free: 'freedom field', freedom: 'freedom field', kiss: 'couple kiss', girl: 'woman portrait', boy: 'man portrait', eyes: 'eyes close up', flowers: 'flowers', rose: 'red rose', roses: 'red roses', snow: 'snow falling', cold: 'snow falling', ice: 'ice', winter: 'snow falling', storm: 'storm lightning', thunder: 'storm lightning', lightning: 'storm lightning', mountain: 'mountains', mountains: 'mountains', forest: 'forest', train: 'train', plane: 'airplane', hands: 'hands', crowd: 'concert crowd', stage: 'concert stage', music: 'concert crowd', song: 'concert crowd', guitar: 'guitar', piano: 'piano', paradise: 'tropical beach', beach: 'beach', island: 'tropical island', ghost: 'fog', fog: 'fog', neon: 'neon lights', falling: 'falling', fall: 'falling leaves', sunrise: 'sunrise', sunset: 'sunset', morning: 'sunrise', window: 'rain on window', bed: 'bedroom', wine: 'red wine', champagne: 'champagne', diamond: 'diamonds', diamonds: 'diamonds', speed: 'speed lights', fast: 'speed lights', slow: 'slow motion', hold: 'holding hands', touch: 'holding hands', world: 'earth from space', earth: 'earth from space', god: 'sun rays', pray: 'sun rays', soul: 'sun rays', memories: 'old film', remember: 'old film', goodbye: 'train station', leave: 'train station' };
+const moodTerms = () => $('mood').value.split(',').map(s => s.trim()).filter(Boolean);
+function queryFor(text) {
+  const ws = text.toLowerCase().replace(/[^a-z’'\s-]/g, ' ').split(/\s+/).filter(Boolean);
+  for (const w of ws) if (VIS[w]) return VIS[w];
+  const c = ws.filter(w => w.length >= 4 && !STOP.has(w)).sort((a, b) => b.length - a.length)[0];
+  const m = moodTerms()[0];
+  return c ? (m ? c + ' ' + m.split(' ')[0] : c) : (m || 'concert crowd');
+}
+function keyState() { const k = !!$('pkey').value.trim(); $('auto').disabled = !k; $('search').disabled = !k; }
+keyState();
+
+async function pexels(q, n = 8) {
+  const orient = S.format === '9:16' ? 'portrait' : S.format === '1:1' ? 'square' : 'portrait';
+  const r = await fetch(`https://api.pexels.com/videos/search?query=${encodeURIComponent(q)}&orientation=${orient}&per_page=${n}&size=medium`, { headers: { Authorization: $('pkey').value.trim() } });
+  if (r.status === 401 || r.status === 403) throw new Error('Pexels didn’t accept that API key.');
+  if (r.status === 429) throw new Error('Pexels rate limit reached; try again in a little while.');
+  if (!r.ok) throw new Error('Pexels search failed (' + r.status + ').');
+  return (await r.json()).videos || [];
+}
+function pickFile(v) {
+  const fs = (v.video_files || []).filter(f => f.file_type === 'video/mp4' && f.link && f.width && f.height);
+  const ok = fs.filter(f => Math.min(f.width, f.height) >= 720).sort((a, b) => a.width * a.height - b.width * b.height);
+  return ok[0] || fs.sort((a, b) => b.width * b.height - a.width * a.height)[0];
+}
+
+const results = $('results'); let lastResults = [];
+function renderResults() {
+  const have = new Set(S.clips.map(c => c.pid).filter(Boolean));
+  results.innerHTML = lastResults.map((v, i) => `<button type="button" class="th${have.has(v.id) ? ' added' : ''}" data-i="${i}" aria-label="${have.has(v.id) ? 'Remove' : 'Add'} clip by ${esc(v.user?.name || 'Pexels')}"><img src="${esc(v.image)}" alt="" loading="lazy"><em>${esc(v.duration)}s · ${esc(v.user?.name || '')}</em></button>`).join('');
+}
+results.addEventListener('click', e => {
+  const b = e.target.closest('.th'); if (!b) return;
+  const v = lastResults[+b.dataset.i], ex = S.clips.find(c => c.pid === v.id);
+  if (ex) removeClip(ex.id); else addPexels(v, $('q').value.trim(), null);
+  renderResults();
+});
+async function doSearch() {
+  const q = $('q').value.trim(); if (!q) return;
+  $('fstat').textContent = 'Searching…';
+  try { lastResults = await pexels(q, 15); $('fstat').textContent = lastResults.length ? 'Tap a clip to add it.' : 'Nothing found for that.'; renderResults(); }
+  catch (err) { $('fstat').textContent = err.message; }
+}
+$('search').addEventListener('click', doSearch);
+$('q').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+
+$('auto').addEventListener('click', async () => {
+  const btn = $('auto'); btn.disabled = true;
+  const st = $('fstat');
+  try {
+    const want = Math.max(4, Math.min(10, plan().length));
+    const jobs = []; const seen = new Set();
+    for (const l of hookLines()) { const q = queryFor(l.text); if (!seen.has(q)) { seen.add(q); jobs.push({ q, line: l.id }); } }
+    const extra = moodTerms().length ? moodTerms() : ['concert crowd', 'city at night', 'neon lights', 'light leaks', 'people dancing'];
+    for (let i = 0; jobs.length < want && i < extra.length * 2; i++) { const q = extra[i % extra.length]; jobs.push({ q, line: null }); }
+    const used = new Set(S.clips.map(c => c.pid));
+    let added = 0;
+    for (const [i, j] of jobs.slice(0, want).entries()) {
+      st.textContent = `Searching “${j.q}” (${i + 1} of ${Math.min(want, jobs.length)})…`;
+      const vs = await pexels(j.q, 8);
+      const v = vs.find(x => !used.has(x.id) && x.duration >= 4);
+      if (v) { used.add(v.id); addPexels(v, j.q, j.line); added++; }
+    }
+    st.textContent = added ? `Added ${added} clips. Remove any you don’t like, or search for more.` : 'Pexels found nothing for those words. Try a look and feel, or search yourself.';
+  } catch (err) { st.textContent = err.message; }
+  btn.disabled = false;
+});
+
+/* clip list */
+let dlQueue = Promise.resolve();
+function addPexels(v, q, lineId) {
+  const f = pickFile(v); if (!f) return;
+  const c = { id: S.clipSeq++, pid: v.id, kind: 'video', thumb: v.image, credit: { name: v.user?.name || 'Pexels', url: v.url }, query: q, lineId, ready: false, status: 'Waiting…' };
+  S.clips.push(c); renderClips();
+  dlQueue = dlQueue.then(() => download(c, f.link)).catch(() => {});
+}
+async function download(c, url) {
+  if (!S.clips.includes(c)) return;
+  try {
+    const r = await fetch(url); if (!r.ok) throw new Error(r.status);
+    const total = +r.headers.get('content-length') || 0, rd = r.body.getReader(), parts = []; let got = 0;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; c.status = total ? `Downloading ${Math.round(got / total * 100)}%` : `Downloading ${(got / 1e6).toFixed(1)} MB`; tick(c); }
+    await attach(c, new Blob(parts, { type: 'video/mp4' }));
+  } catch { c.status = 'Download failed'; tick(c); }
+}
+function attach(c, blob) {
+  return new Promise(res => {
+    c.url = URL.createObjectURL(blob);
+    if (c.kind === 'image') {
+      const im = new Image(); im.onload = () => { c.el = im; c.dur = 999; c.ready = true; c.status = ''; renderClips(); still(); res(); };
+      im.onerror = () => { c.status = 'Couldn’t open'; tick(c); res(); }; im.src = c.url; return;
+    }
+    const v = document.createElement('video');
+    v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = c.url;
+    v.onloadeddata = () => { c.el = v; c.dur = v.duration || 10; c.ready = true; c.status = ''; renderClips(); still(); res(); };
+    v.onerror = () => { c.status = 'Couldn’t play this file'; tick(c); res(); };
+  });
+}
+$('own').addEventListener('change', async e => {
+  for (const f of e.target.files) {
+    const kind = f.type.startsWith('image') ? 'image' : 'video';
+    const c = { id: S.clipSeq++, kind, thumb: '', credit: null, name: f.name, query: '', lineId: null, ready: false, status: 'Opening…' };
+    S.clips.push(c); renderClips(); await attach(c, f);
+  }
+  e.target.value = '';
+});
+function removeClip(id) {
+  const c = S.clips.find(x => x.id === id); if (!c) return;
+  S.clips = S.clips.filter(x => x !== c); if (c.url) URL.revokeObjectURL(c.url);
+  renderClips(); renderResults(); still();
+}
+const clipsEl = $('clips');
+function renderClips() {
+  clipsEl.innerHTML = S.clips.map(c => `<div class="th" data-id="${c.id}">${c.kind === 'image' && c.url ? `<img src="${c.url}" alt="">` : c.thumb ? `<img src="${esc(c.thumb)}" alt="">` : c.url ? `<video src="${c.url}" muted playsinline></video>` : ''}
+    <em data-s>${esc(c.status || c.query || c.name || '')}</em><button type="button" class="x" aria-label="Remove clip" data-rm="${c.id}">✕</button></div>`).join('');
+  $('clipcount').textContent = S.clips.length ? S.clips.length + ' clips' : '';
+  $('noclips').hidden = S.clips.length > 0;
+  captions();
+}
+function tick(c) { const el = clipsEl.querySelector(`[data-id="${c.id}"] [data-s]`); if (el) el.textContent = c.status; }
+clipsEl.addEventListener('click', e => { const id = e.target.dataset.rm; if (id) removeClip(+id); });
+
+/* ---------- edit plan ---------- */
+const rnd = s => { const x = Math.sin(s * 9301 + 49297) * 233280; return x - Math.floor(x); };
+function plan() {
+  const T = S.clipLen, h = S.hookStart, cuts = [0];
+  if (S.beats.length > 4) {
+    for (let i = 0; i < S.beats.length; i++) {
+      const b = S.beats[i] - h; if (b <= 0.3 || b >= T - 0.4) continue;
+      if (((i - S.bar) % S.every + S.every) % S.every === 0 && b - cuts.at(-1) > 0.3) cuts.push(b);
+    }
+  } else for (let c = S.every; c < T - 0.4; c += S.every) cuts.push(c);
+  const pool = S.clips.filter(c => c.ready);
+  let prev = null, rr = 0;
+  return cuts.map((a, i) => {
+    const b = cuts[i + 1] ?? T, len = b - a; let clip = null;
+    if (pool.length) {
+      const li = lineAt(h + (a + b) / 2);
+      const tagged = li ? pool.filter(c => c.lineId === li.id && c !== prev?.clip) : [];
+      clip = tagged.length ? tagged[i % tagged.length] : null;
+      if (!clip) { clip = pool[rr++ % pool.length]; if (prev && clip === prev.clip && pool.length > 1) clip = pool[rr++ % pool.length]; }
+    }
+    let off = 0;
+    if (clip && clip.kind === 'video') {
+      const room = Math.max(0, clip.dur - len - 0.15);
+      off = prev && prev.clip === clip ? prev.off + prev.b - prev.a : rnd(clip.id * 31 + i) * room;
+      if (off > room) off = 0;
+    }
+    const seg = { a, b, clip, off };
+    prev = seg; return seg;
+  });
+}
+const segAt = (segs, t) => { let k = 0; while (k < segs.length - 1 && segs[k + 1].a <= t) k++; return k; };
+
+/* ---------- drawing ---------- */
+function accent() { return '#ff5a4e'; }
+function cover(el, z, panX = 0, panY = 0) {
+  const W = cv.width, H = cv.height, iw = el.videoWidth || el.naturalWidth, ih = el.videoHeight || el.naturalHeight;
+  if (!iw || !ih) return;
+  const s = Math.max(W / iw, H / ih) * z, dw = iw * s, dh = ih * s;
+  cx.drawImage(el, (W - dw) / 2 + panX * (dw - W) / 2, (H - dh) / 2 + panY * (dh - H) / 2, dw, dh);
+}
+function energyAt(t) { if (!S.rms) return 0; const i = Math.floor(t * S.fps); return S.rms[Math.max(0, Math.min(S.rms.length - 1, i))] || 0; }
+let rmsMax = 0;
+function visualizer(t, abs) {
+  const W = cv.width, H = cv.height;
+  cx.fillStyle = '#2a1430'; cx.fillRect(0, 0, W, H);
+  if (!rmsMax && S.rms) for (const v of S.rms) rmsMax = Math.max(rmsMax, v);
+  const e = energyAt(abs) / (rmsMax || 1);
+  // a big soft sun that breathes with the music
+  const r = W * (0.32 + e * 0.12);
+  const g = cx.createRadialGradient(W / 2, H * 0.42, r * 0.1, W / 2, H * 0.42, r);
+  g.addColorStop(0, '#ff8a6b'); g.addColorStop(1, '#ff5a4e00');
+  cx.fillStyle = g; cx.beginPath(); cx.arc(W / 2, H * 0.42, r, 0, 7); cx.fill();
+  cx.fillStyle = '#ffc2d1';
+  const n = 48, bw = W / n;
+  for (let i = 0; i < n; i++) {
+    const v = energyAt(abs - Math.abs(i - n / 2) * 0.03) / (rmsMax || 1);
+    const bh = 20 + v * H * 0.28;
+    cx.globalAlpha = 0.85; cx.fillRect(i * bw + bw * 0.2, H * 0.72 - bh / 2, bw * 0.6, bh);
+  }
+  cx.globalAlpha = 1;
+}
+function wrap(words, maxW) {
+  const rows = [[]]; let w = 0; const sp = cx.measureText(' ').width;
+  for (const x of words) { const ww = cx.measureText(x.t).width; if (rows.at(-1).length && w + sp + ww > maxW) { rows.push([]); w = 0; } rows.at(-1).push({ ...x, ww }); w += (rows.at(-1).length > 1 ? sp : 0) + ww; }
+  return { rows, sp };
+}
+function drawCaption(abs, t) {
+  if (S.cap === 'none') return;
+  const l = lineAt(abs); if (!l || !l.words.length) return;
+  const W = cv.width, H = cv.height, up = $('upper').checked;
+  const words = l.words.map(w => ({ t: up ? w.w.toUpperCase() : w.w, s: w.s, e: w.e }));
+  if (S.cap === 'minimal') {
+    const fs = Math.round(W * 0.05); cx.font = `700 ${fs}px Inter, sans-serif`;
+    const { rows } = wrap(words, W * 0.8), lh = fs * 1.3, y0 = H * (S.format === '9:16' ? 0.7 : 0.76);
+    const a = Math.min(1, (abs - l.start) / 0.2, (l.end + 0.5 - abs) / 0.2);
+    cx.globalAlpha = Math.max(0, a);
+    const bw = Math.max(...rows.map(r => r.reduce((s, x) => s + x.ww, 0) + (r.length - 1) * cx.measureText(' ').width)) + fs * 1.2;
+    cx.fillStyle = '#000000b0'; rr((W - bw) / 2, y0 - fs * 0.9, bw, rows.length * lh + fs * 0.5, fs * 0.4); cx.fill();
+    cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'alphabetic';
+    rows.forEach((r, i) => cx.fillText(r.map(x => x.t).join(' '), W / 2, y0 + i * lh));
+    cx.globalAlpha = 1; cx.textAlign = 'left'; return;
+  }
+  const fs = Math.round(W * (words.length > 6 ? 0.068 : 0.085));
+  cx.font = `900 ${fs}px Archivo, Inter, sans-serif`;
+  const { rows, sp } = wrap(words, W * 0.84), lh = fs * 1.18;
+  const y0 = H * (S.format === '9:16' ? 0.6 : 0.62) - (rows.length - 1) * lh / 2;
+  cx.lineJoin = 'round'; cx.textBaseline = 'middle';
+  rows.forEach((r, ri) => {
+    const rw = r.reduce((s, x) => s + x.ww, 0) + (r.length - 1) * sp;
+    let x = (W - rw) / 2; const y = y0 + ri * lh;
+    for (const w of r) {
+      const on = abs >= w.s, now = abs >= w.s && abs < w.e;
+      if (S.cap === 'pop' && !on) { x += w.ww + sp; continue; }
+      const age = abs - w.s, sc = S.cap === 'pop' ? 1 + 0.22 * Math.max(0, 1 - age / 0.14) : 1;
+      cx.save(); cx.translate(x + w.ww / 2, y); cx.scale(sc, sc);
+      if (now && S.cap === 'pop') { cx.fillStyle = accent(); rr(-w.ww / 2 - fs * 0.16, -fs * 0.62, w.ww + fs * 0.32, fs * 1.2, fs * 0.2); cx.fill(); }
+      cx.lineWidth = fs * 0.16; cx.strokeStyle = '#000000d0'; cx.textAlign = 'center';
+      if (!(now && S.cap === 'pop')) cx.strokeText(w.t, 0, 0);
+      cx.fillStyle = S.cap === 'karaoke' ? (on ? '#ffc2d1' : '#ffffffaa') : '#fff';
+      cx.fillText(w.t, 0, 0); cx.restore();
+      x += w.ww + sp;
+    }
+  });
+  cx.textAlign = 'left'; cx.textBaseline = 'alphabetic';
+}
+function rr(x, y, w, h, r) { cx.beginPath(); cx.roundRect ? cx.roundRect(x, y, w, h, r) : cx.rect(x, y, w, h); }
+
+function frame(t, segs) {
+  const W = cv.width, H = cv.height, T = S.clipLen, abs = S.hookStart + t;
+  const k = segAt(segs, t), sg = segs[k], loc = (t - sg.a) / Math.max(0.1, sg.b - sg.a);
+  let punch = 0;
+  if ($('punch').checked && S.beats.length) {
+    const i = Math.floor((abs - S.beats[0]) / S.period), lb = S.beats[Math.max(0, Math.min(S.beats.length - 1, i))];
+    const dt = abs - lb; if (dt >= 0 && dt < 0.5) punch = 0.045 * Math.exp(-dt * 9) * (((i - S.bar) % 2 === 0) ? 1 : 0.5);
+  }
+  const c = sg.clip;
+  if (c && c.ready && c.el && (c.kind === 'image' || c.el.readyState >= 2)) {
+    cx.fillStyle = '#000'; cx.fillRect(0, 0, W, H);
+    if (c.kind === 'image') cover(c.el, 1.06 + 0.08 * loc + punch, (rnd(c.id + k) - 0.5) * loc, (rnd(c.id * 7 + k) - 0.5) * loc);
+    else cover(c.el, 1.03 + 0.05 * loc + punch);
+  } else if (!c) visualizer(t, abs);
+  // cut flash
+  const sinceCut = t - sg.a; if (k > 0 && sinceCut < 0.12) { cx.fillStyle = `rgba(255,255,255,${0.35 * (1 - sinceCut / 0.12)})`; cx.fillRect(0, 0, W, H); }
+  // shade top and bottom so text stays readable
+  let g = cx.createLinearGradient(0, 0, 0, H * 0.25); g.addColorStop(0, '#000a'); g.addColorStop(1, '#0000'); cx.fillStyle = g; cx.fillRect(0, 0, W, H * 0.25);
+  g = cx.createLinearGradient(0, H * 0.45, 0, H); g.addColorStop(0, '#0000'); g.addColorStop(1, '#000b'); cx.fillStyle = g; cx.fillRect(0, H * 0.45, W, H * 0.55);
+  const endAt = $('endcard').checked && T >= 10 ? T - 2.2 : T + 1;
+  if ($('names').checked && t < endAt) {
+    const artist = $('artist').value.trim(), title = $('title').value.trim();
+    const y = H * (S.format === '9:16' ? 0.115 : 0.08);
+    cx.textAlign = 'center'; cx.fillStyle = '#fff';
+    if (artist) { cx.font = `800 ${Math.round(W * 0.06)}px Archivo, Inter, sans-serif`; cx.fillText(artist, W / 2, y); }
+    if (title) { cx.font = `600 ${Math.round(W * 0.038)}px Inter, sans-serif`; cx.fillStyle = '#ffc2d1'; cx.fillText(title, W / 2, y + W * (artist ? 0.06 : 0)); }
+    cx.textAlign = 'left';
+  }
+  if (t < endAt) drawCaption(abs, t);
+  else endCard(t - endAt);
+}
+function endCard(u) {
+  const W = cv.width, H = cv.height, a = Math.min(1, u / 0.35);
+  cx.fillStyle = `rgba(26,18,32,${0.82 * a})`; cx.fillRect(0, 0, W, H);
+  cx.globalAlpha = a; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+  const title = $('title').value.trim() || 'New single', artist = $('artist').value.trim(), cta = $('cta').value.trim();
+  let fs = Math.round(W * 0.11); cx.font = `900 ${fs}px Archivo, Inter, sans-serif`;
+  while (cx.measureText(title).width > W * 0.86 && fs > 30) { fs -= 4; cx.font = `900 ${fs}px Archivo, Inter, sans-serif`; }
+  const y = H * 0.45 + (1 - a) * 30;
+  cx.fillStyle = '#fff'; cx.fillText(title, W / 2, y);
+  if (artist) { cx.font = `600 ${Math.round(W * 0.05)}px Inter, sans-serif`; cx.fillStyle = '#ffc2d1'; cx.fillText(artist, W / 2, y + fs * 0.85); }
+  if (cta) {
+    cx.font = `800 ${Math.round(W * 0.045)}px Inter, sans-serif`;
+    const tw = cx.measureText(cta).width + W * 0.1, ph = W * 0.1, py = y + fs * 0.85 + W * 0.12;
+    cx.fillStyle = accent(); rr((W - tw) / 2, py - ph / 2, tw, ph, ph / 2); cx.fill();
+    cx.fillStyle = '#1a0806'; cx.fillText(cta, W / 2, py);
+  }
+  cx.globalAlpha = 1; cx.textAlign = 'left'; cx.textBaseline = 'alphabetic';
+}
+
+function seek(v, t) {
+  return new Promise(res => {
+    if (Math.abs(v.currentTime - t) < 0.04 && v.readyState >= 2) return res();
+    let done = false; const fin = () => { if (done) return; done = true; v.removeEventListener('seeked', fin); res(); };
+    v.addEventListener('seeked', fin); v.currentTime = t; setTimeout(fin, 1500);
+  });
+}
+
+/* still preview: a moment in the clip where a lyric is showing */
+let stillTimer = 0;
+function still() {
+  if (run) return;
+  clearTimeout(stillTimer);
+  stillTimer = setTimeout(async () => {
+    if (run) return;
+    const segs = plan(), fl = hookLines()[0];
+    const t = fl ? Math.min(S.clipLen - 0.1, Math.max(0, fl.start - S.hookStart) + Math.min(1.2, (fl.end - fl.start) * 0.6)) : Math.min(1.5, S.clipLen / 3);
+    const sg = segs[segAt(segs, t)];
+    if (sg.clip && sg.clip.kind === 'video' && sg.clip.el) { sg.clip.el.pause(); await seek(sg.clip.el, sg.off + t - sg.a); }
+    if (!run) frame(t, segs);
+  }, 60);
+}
+
+/* ---------- playback and export ---------- */
+let run = null;
+async function play(record) {
+  if (!S.buf) return null;
+  stop(); await actx.resume();
+  try { await document.fonts.load('900 80px Archivo'); await document.fonts.load('700 40px Inter'); } catch {}
+  const segs = plan(), T = S.clipLen;
+  const s0 = segs[0];
+  for (const c of S.clips) if (c.el && c.kind === 'video') c.el.pause();
+  if (s0.clip?.kind === 'video') await seek(s0.clip.el, s0.off);
+  const src = actx.createBufferSource(), g = actx.createGain();
+  src.buffer = S.buf; src.connect(g); g.connect(actx.destination);
+  let dest = null; if (record) { dest = actx.createMediaStreamDestination(); g.connect(dest); }
+  const t0 = actx.currentTime + 0.12;
+  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(1, t0 + 0.08);
+  g.gain.setValueAtTime(1, t0 + T - 0.7); g.gain.linearRampToValueAtTime(0, t0 + T);
+  src.start(t0, S.hookStart, T);
+  const r = { src, segs, t0, cur: -1, dest, done: null };
+  run = r;
+  r.finished = new Promise(res => { r.done = res; });
+  $('play').textContent = 'Stop';
+  const loop = () => {
+    if (run !== r) return;
+    const t = Math.max(0, actx.currentTime - r.t0);
+    if (t >= T) { frame(T - 0.001, segs); finish(); return; }
+    const k = segAt(segs, t);
+    if (k !== r.cur) switchSeg(r, k);
+    frame(t, segs);
+    $('pbar').firstElementChild.style.width = (t / T * 100) + '%';
+    $('ptime').textContent = fmt0(t) + ' / ' + fmt0(T);
+    if (record) $('xstat').textContent = `Recording ${t.toFixed(1)} of ${T} seconds. Keep this tab in front.`;
+    drawWave(t);
+    r.raf = requestAnimationFrame(loop);
+  };
+  frame(0, segs);
+  loop();
+  return r;
+}
+function switchSeg(r, k) {
+  const prev = r.segs[r.cur], cur = r.segs[k], nxt = r.segs[k + 1];
+  if (prev?.clip?.el && prev.clip.kind === 'video' && prev.clip !== cur.clip) prev.clip.el.pause();
+  if (cur.clip?.kind === 'video') {
+    const v = cur.clip.el;
+    if (!(prev && prev.clip === cur.clip) && Math.abs(v.currentTime - cur.off) > 0.3) v.currentTime = cur.off;
+    v.play().catch(() => {});
+  }
+  if (nxt?.clip?.kind === 'video' && nxt.clip !== cur.clip) { nxt.clip.el.pause(); nxt.clip.el.currentTime = nxt.off; }
+  r.cur = k;
+}
+function finish() {
+  const r = run; if (!r) return;
+  run = null; cancelAnimationFrame(r.raf);
+  try { r.src.stop(); } catch {}
+  for (const c of S.clips) if (c.el && c.kind === 'video') c.el.pause();
+  $('play').textContent = 'Preview'; $('pbar').firstElementChild.style.width = '0%'; drawWave();
+  r.done();
+}
+function stop() { if (run) finish(); if (tapRun) tapStop(); }
+$('play').addEventListener('click', () => { if (run && !recording) { finish(); still(); } else if (!run) play(false); });
+
+let recording = false;
+function pickMime() {
+  const opts = ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4;codecs=avc1.4d002a,mp4a.40.2', 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+  return opts.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
+}
+$('export').addEventListener('click', async () => {
+  if (!S.buf || recording) return;
+  if (!window.MediaRecorder || !cv.captureStream) { $('xstat').textContent = 'This browser can’t record video. Use Chrome, Edge or Safari.'; return; }
+  recording = true; for (const id of ['export', 'play', 'transcribe']) $(id).disabled = true;
+  const mime = pickMime();
+  const r = await play(true);
+  const stream = cv.captureStream(30);
+  stream.addTrack(r.dest.stream.getAudioTracks()[0]);
+  const rec = new MediaRecorder(stream, { mimeType: mime || undefined, videoBitsPerSecond: 10e6, audioBitsPerSecond: 192e3 });
+  const parts = []; rec.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
+  const stopped = new Promise(res => { rec.onstop = res; });
+  rec.start(250);
+  await r.finished;
+  await new Promise(res => setTimeout(res, 250));
+  rec.stop(); await stopped;
+  stream.getTracks().forEach(t => t.stop());
+  const type = (rec.mimeType || mime || 'video/webm').split(';')[0];
+  const blob = new Blob(parts, { type }), url = URL.createObjectURL(blob), ext = type.includes('mp4') ? 'mp4' : 'webm';
+  const base = [($('artist').value.trim() || 'artist'), ($('title').value.trim() || 'song')].join(' - ').replace(/[\\/:*?"<>|]+/g, '');
+  const name = `${base} ${S.format.replace(':', 'x')} ${S.clipLen}s.${ext}`;
+  const card = document.createElement('div');
+  card.innerHTML = `<video controls playsinline src="${url}"></video><div class="row"><a class="btn go" download="${esc(name)}" href="${url}">Download ${esc(ext.toUpperCase())} (${(blob.size / 1e6).toFixed(1)} MB)</a><small>${esc(FORMATS[S.format][2])}, ${S.clipLen} seconds</small></div>`;
+  $('out').prepend(card);
+  $('xstat').textContent = ext === 'mp4' ? 'Done. Download it from Step 5, below the captions.' : 'Done. This browser saved WebM; TikTok takes it, but for Instagram export from Chrome or Safari to get MP4.';
+  recording = false; for (const id of ['export', 'play', 'transcribe']) $(id).disabled = false;
+  card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  still();
+});
+
+/* ---------- post captions ---------- */
+const tag = s => '#' + s.replace(/[^\p{L}\p{N}]+/gu, '').toLowerCase();
+function captions() {
+  const artist = $('artist').value.trim(), title = $('title').value.trim(), cta = $('cta').value.trim() || 'Out now';
+  const hl = hookLines();
+  // the line that repeats most across the song is usually the chorus
+  const cnt = {}; for (const l of S.lines) { const k = l.text.toLowerCase().trim(); cnt[k] = (cnt[k] || 0) + 1; }
+  const best = hl.slice().sort((a, b) => (cnt[b.text.toLowerCase().trim()] || 0) - (cnt[a.text.toLowerCase().trim()] || 0))[0];
+  const quote = best ? `“${best.text.trim()}”` : '';
+  const words = {}; for (const l of hl) for (const w of l.text.toLowerCase().replace(/[^a-z’'\s]/g, ' ').split(/\s+/)) if (w.length > 3 && !STOP.has(w)) words[w] = (words[w] || 0) + 1;
+  const kws = Object.entries(words).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => tag(x[0]));
+  const tags = [artist && tag(artist), title && tag(title), '#newmusic', ...kws].filter(Boolean);
+  const name = [title && `“${title}”`.replace(/“/g, '').replace(/”/g, ''), artist && `by ${artist}`].filter(Boolean).join(' ');
+  const credits = [...new Set(S.clips.filter(c => c.credit).map(c => c.credit.name))];
+  $('cap-tt').value = [quote, `${name ? name + ' · ' : ''}${cta.toLowerCase()} 🎧`, '', [...tags, '#fyp', '#newartist'].join(' ')].filter((x, i) => x || i === 2).join('\n').trim();
+  $('cap-ig').value = [quote, '', `${name || 'My new single'}: ${cta.toLowerCase()} everywhere. Link in bio.`, '', [...tags, '#reels', '#independentartist', '#musicreels'].join(' '), credits.length ? `\nFootage: ${credits.join(', ')} on Pexels` : ''].join('\n').trim();
+}
+document.addEventListener('click', async e => {
+  const id = e.target.dataset?.copy; if (!id) return;
+  try { await navigator.clipboard.writeText($(id).value); e.target.textContent = 'Copied'; } catch { $(id).select(); e.target.textContent = 'Press Ctrl+C / Cmd+C'; }
+  setTimeout(() => { e.target.textContent = id === 'cap-tt' ? 'Copy TikTok caption' : 'Copy Instagram caption'; }, 1600);
+});
+
+/* ---------- demo beat ---------- */
+$('demo').addEventListener('click', async () => {
+  const b = $('demo'); b.disabled = true; b.textContent = 'Making a beat…';
+  const sr = 44100, bpm = 120, spb = 60 / bpm, bars = 20, dur = bars * 4 * spb;
+  const oc = new OfflineAudioContext(2, Math.ceil(dur * sr), sr);
+  const noise = oc.createBuffer(1, sr, sr); { const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const out = oc.createGain(); out.gain.value = 0.7; out.connect(oc.destination);
+  const kick = t => { const o = oc.createOscillator(), g = oc.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.15); g.gain.setValueAtTime(1, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.35); o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.4); };
+  const hit = (t, len, f, v) => { const s = oc.createBufferSource(), fl = oc.createBiquadFilter(), g = oc.createGain(); s.buffer = noise; fl.type = 'highpass'; fl.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + len); s.connect(fl); fl.connect(g); g.connect(out); s.start(t); s.stop(t + len + 0.05); };
+  const note = (t, len, f, v, type = 'sawtooth') => { const o = oc.createOscillator(), fl = oc.createBiquadFilter(), g = oc.createGain(); o.type = type; o.frequency.value = f; fl.type = 'lowpass'; fl.frequency.value = 1200; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 0.02); g.gain.setValueAtTime(v, t + len * 0.8); g.gain.linearRampToValueAtTime(0, t + len); o.connect(fl); fl.connect(g); g.connect(out); o.start(t); o.stop(t + len + 0.05); };
+  const prog = [[110, 220, 261.6, 329.6], [87.3, 174.6, 261.6, 349.2], [130.8, 261.6, 329.6, 392], [98, 196, 293.7, 392]];
+  for (let bar = 0; bar < bars; bar++) {
+    const full = bar >= 4 && bar < 18, ch = prog[bar % 4];
+    for (let q = 0; q < 4; q++) {
+      const t = (bar * 4 + q) * spb;
+      if (full || bar >= 2) kick(t);
+      if (full && q % 2 === 1) hit(t, 0.18, 1500, 0.6);
+      hit(t + spb / 2, 0.05, 7000, full ? 0.25 : 0.12); if (full) hit(t, 0.04, 7000, 0.18);
+      note(t, spb * 0.9, ch[0] / 2, full ? 0.35 : 0.15, 'square');
+    }
+    for (const f of ch.slice(1)) note(bar * 4 * spb, 4 * spb, f, full ? 0.06 : 0.04);
+  }
+  const buf = await oc.startRendering();
+  if (!$('artist').value) $('artist').value = 'Demo Artist';
+  if (!$('title').value) $('title').value = 'Midnight Drive';
+  setSong(buf, 'Demo beat (120 BPM)');
+  S.hookStart = 16 * spb; clampHook();
+  const demo = ['Neon on the windshield', 'We don’t need a map tonight', 'City lights are calling', 'Drive until the morning light', 'Hold on, don’t let go', 'Midnight drive'];
+  $('paste').value = demo.join('\n'); $('spread').click();
+  $('paste').value = '';
+  songFacts(); drawWave(); renderLines(); captions(); still();
+  b.disabled = false; b.textContent = 'No song handy? Try a demo beat';
+  $('tstat').textContent = 'Demo lyrics added. With your own song, Transcribe lyrics writes these out for you.';
+});
+
+/* idle screen before a song is loaded */
+(async () => {
+  try { await document.fonts.load('900 80px Archivo'); } catch {}
+  if (S.buf) return;
+  const W = cv.width, H = cv.height;
+  visualizer(0, 0);
+  cx.textAlign = 'center'; cx.fillStyle = '#fff';
+  cx.font = `900 ${Math.round(W * 0.09)}px Archivo, sans-serif`; cx.fillText('Your song', W / 2, H * 0.6);
+  cx.font = `600 ${Math.round(W * 0.042)}px Inter, sans-serif`; cx.fillStyle = '#ffc2d1'; cx.fillText('Drop a song to start', W / 2, H * 0.6 + W * 0.09);
+  cx.textAlign = 'left';
+})();
+renderClips(); captions();
+}
+</script>
+</body>
+</html>
