@@ -404,14 +404,19 @@ const itemsFor=i=>{ const L=BASE.map(x=>x.slice()); (EXTRA[i]||[]).forEach(x=>L.
 const LS='glowup-v1';
 let S={}; try{ S=JSON.parse(localStorage.getItem(LS)||'{}')||{} }catch(e){ S={} }
 S.days=S.days||{};
+setTimeout(()=>{ try{ Object.keys(S.days).forEach(k=>dayS(k)); localStorage.setItem(LS,JSON.stringify(S)) }catch(e){} },0);
 let db=null, uid=null, pend={}, wt={};
-const dayS=k=>norm(S.days[k]||(S.days[k]={c:{},w:0,x:{}}));
-const cleanE=o=>{ const e={n:String(o.n||'').slice(0,60),k:Math.max(0,Math.round(+o.k||0)),g:Math.max(0,Math.round((+o.g||0)*10)/10)}; if(+o.cb>0) e.cb=Math.round(+o.cb*10)/10; if(+o.ft>0) e.ft=Math.round(+o.ft*10)/10; if(o.nu&&typeof o.nu==='object'){ e.nu={}; ['fiber','sugar','sodium','potassium','calcium','iron','zinc','magnesium','vitA','vitC','vitD','b12','folate','omega3'].forEach(k=>e.nu[k]=Math.max(0,Math.round((+o.nu[k]||0)*100)/100)) } return e };
+const hsh=t=>{ let h=2166136261; for(let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619) } return (h>>>0).toString(36) };
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+// old entries get an id made from their content, so both versions give them the same id
+const ids=(k,d)=>{ d.m.forEach((o,i)=>{ if(!o.id) o.id='h'+hsh(k+'|'+i+'|'+o.n+'|'+o.k+'|'+o.g) }); d.del=Array.isArray(d.del)?d.del.slice(-300):[]; return d };
+const dayS=k=>ids(k,norm(S.days[k]||(S.days[k]={c:{},w:0,x:{}})));
+const cleanE=o=>{ const e={n:String(o.n||'').slice(0,60),...(o.id?{id:String(o.id).slice(0,24)}:{}),k:Math.max(0,Math.round(+o.k||0)),g:Math.max(0,Math.round((+o.g||0)*10)/10)}; if(+o.cb>0) e.cb=Math.round(+o.cb*10)/10; if(+o.ft>0) e.ft=Math.round(+o.ft*10)/10; if(o.nu&&typeof o.nu==='object'){ e.nu={}; ['fiber','sugar','sodium','potassium','calcium','iron','zinc','magnesium','vitA','vitC','vitD','b12','folate','omega3'].forEach(k=>e.nu[k]=Math.max(0,Math.round((+o.nu[k]||0)*100)/100)) } return e };
 const norm=d=>{ d.c=d.c||{}; d.x=d.x||{}; d.f=d.f||{}; d.m=Array.isArray(d.m)?d.m:[]; d.p=Math.round(d.m.reduce((a,o)=>a+(+o.g||0),0)*10)/10; d.k=Math.round(d.m.reduce((a,o)=>a+(+o.k||0),0)); return d };
 function persist(k){ try{ localStorage.setItem(LS,JSON.stringify(S)) }catch(e){} if(!db||!uid) return; pend[k]=1; clearTimeout(wt[k]); wt[k]=setTimeout(()=>flush(k),500) }
 let busy={};
 async function flush(k){ if(busy[k]){ wt[k]=setTimeout(()=>flush(k),400); return } busy[k]=true; delete pend[k];
-  try{ const u=Date.now(); S.days[k].u=u; const D=norm(S.days[k]); await db.collection('data/users/'+uid).doc('d'+k).set({c:D.c,w:D.w,x:D.x,f:D.f,m:D.m,p:D.p,k:D.k,u}); syncState(true) }catch(e){ syncState(false) } busy[k]=false }
+  try{ const u=Date.now(); S.days[k].u=u; const D=norm(S.days[k]); await db.collection('data/users/'+uid).doc('d'+k).set({c:D.c,w:D.w,x:D.x,f:D.f,m:D.m,p:D.p,k:D.k,del:D.del||[],u}); syncState(true) }catch(e){ syncState(false) } busy[k]=false }
 function savePrefs(){ S.pu=Date.now(); try{ localStorage.setItem(LS,JSON.stringify(S)) }catch(e){} if(db&&uid) db.collection('data/users/'+uid).doc('prefs').set({kg:S.kg||0,unit:S.unit||'kg',kcal:S.kcal||0,foods:S.foods||[],est:S.est||{},u:S.pu}).catch(()=>{}) }
 function syncState(ok){ document.querySelectorAll('.sync').forEach(el=>{ el.classList.toggle('ok',!!ok); el.lastChild.textContent=ok?' Saved to your account':' Saved on this device' }) }
 
@@ -714,6 +719,46 @@ function nutCard(d){ const T=targets(), tot=Object.fromEntries(Object.keys(NU).m
     '<p class="note">Counts '+withNu+' of '+d.m.length+' logged item'+(d.m.length!==1?'s':'')+' (ones estimated by description or photo). Supplements aren’t counted: B12 and D usually come from them on a vegan diet. Targets use your sex and age from Goals; vegans need about 1.8× the iron target from plants.</p>'
   :'<p class="mut" style="margin:0">Log food by description'+(AIIMG?' or photo':'')+' to see fiber, sodium, iron, calcium, B12, vitamin C and more here.</p>')+'</div>' }
 
+
+/* ---------- sync code: moves the food log between the two versions ---------- */
+const SY={open:false,out:'',msg:'',busy:false};
+const b64u={enc:b=>{ let s=''; const a=new Uint8Array(b); for(let i=0;i<a.length;i+=8192) s+=String.fromCharCode.apply(null,a.subarray(i,i+8192)); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'') },
+  dec:t=>{ t=t.replace(/-/g,'+').replace(/_/g,'/'); const s=atob(t); const a=new Uint8Array(s.length); for(let i=0;i<s.length;i++) a[i]=s.charCodeAt(i); return a }};
+async function pipe(bytes,stream){ return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer()) }
+async function makeCode(){ const days={};
+  Object.keys(S.days).forEach(k=>{ if(!/^\d{4}-\d\d-\d\d$/.test(k)) return; const d=dayS(k); if(d.m.length||d.del.length) days[k]={m:d.m.map(cleanE),del:d.del} });
+  const json=JSON.stringify({v:1,app:'glowup',t:Date.now(),days,foods:(S.foods||[]).map(cleanE),prefs:{kg:S.kg||0,unit:S.unit||'kg',kcal:S.kcal||0,est:S.est||{},pu:S.pu||0}});
+  const raw=new TextEncoder().encode(json);
+  if(window.CompressionStream){ try{ return 'GU1z.'+b64u.enc(await pipe(raw,new CompressionStream('deflate-raw'))) }catch(e){} }
+  return 'GU1j.'+b64u.enc(raw) }
+async function readCode(code){ code=String(code||'').replace(/\s+/g,''); const m=code.match(/GU1([zj])\.([A-Za-z0-9_-]+)/); if(!m) throw new Error('bad');
+  let bytes=b64u.dec(m[2]); if(m[1]==='z'){ if(!window.DecompressionStream) throw new Error('old'); bytes=await pipe(bytes,new DecompressionStream('deflate-raw')) }
+  const o=JSON.parse(new TextDecoder().decode(bytes)); if(!o||o.app!=='glowup'||typeof o.days!=='object') throw new Error('bad'); return o }
+function mergeIn(o){ let added=0, removed=0, days=0;
+  Object.keys(o.days).forEach(k=>{ if(!/^\d{4}-\d\d-\d\d$/.test(k)) return; const inc=o.days[k]||{}; const d=dayS(k);
+    const del=new Set([...d.del,...(Array.isArray(inc.del)?inc.del.map(String):[])]); const have=new Set(d.m.map(x=>x.id)); let ch=false;
+    (Array.isArray(inc.m)?inc.m:[]).forEach(x=>{ const e=cleanE(x); if(!x.id||del.has(e.id)||have.has(e.id)) return; d.m.push(e); have.add(e.id); added++; ch=true });
+    const before=d.m.length; d.m=d.m.filter(x=>!del.has(x.id)); if(d.m.length!==before){ removed+=before-d.m.length; ch=true }
+    if(del.size!==d.del.length){ d.del=[...del].slice(-300); ch=true }
+    if(ch){ days++; setProtein(d,k) } });
+  if(Array.isArray(o.foods)){ const seen=new Set((S.foods||[]).map(f=>f.n.toLowerCase())); const L=(S.foods||[]).slice(); o.foods.forEach(f=>{ const e=cleanE(f); if(e.n&&!seen.has(e.n.toLowerCase())){ L.push(e); seen.add(e.n.toLowerCase()) } }); S.foods=L.slice(0,40) }
+  const p=o.prefs||{}; if((+p.pu||0)>(S.pu||0)){ S.kg=+p.kg||0; S.unit=p.unit==='lb'?'lb':'kg'; S.kcal=+p.kcal||0; S.est=typeof p.est==='object'&&p.est?p.est:{} }
+  savePrefs(); return {added,removed,days} }
+function syncCard(){ const other=window.claude?'the home-screen app':'the Claude version';
+  return '<div class="card"><details class="cat" id="syncd"'+(SY.open?' open':'')+'><summary>Sync food log with '+other+CHEV+'</summary>'+
+  '<ol class="rules" style="padding-left:18px;margin:0 0 10px"><li>Tap <b>Copy sync code</b> here.</li><li>Open '+(other==='the Claude version'?'the <a href="'+CLAUDE_URL+'" target="_blank" rel="noopener">Claude version</a>':'the home-screen app')+', go to Food → Sync, paste it and tap <b>Merge</b>.</li><li>To bring its foods back here, copy its code and merge it here too.</li></ol>'+
+  '<div class="qrow"><button class="btn acc" data-sycopy'+(SY.busy?' disabled':'')+'>Copy sync code</button></div>'+
+  (SY.out?'<textarea id="syout" class="fin" rows="3" readonly style="margin-top:8px;font-size:12px">'+esc(SY.out)+'</textarea><p class="note">If it didn’t copy by itself, press and hold the box, then Select All and Copy.</p>':'')+
+  '<textarea id="syin" class="fin" rows="2" placeholder="Paste a sync code from the other version" style="margin-top:10px;font-size:13px"></textarea>'+
+  '<div class="qrow" style="margin-top:8px"><button class="btn" data-symerge'+(SY.busy?' disabled':'')+'>Merge</button></div>'+
+  (SY.msg?'<p class="note" style="color:var(--ink)">'+esc(SY.msg)+'</p>':'')+
+  '<p class="note">Merging adds foods the other version has and removes ones you deleted there. Nothing is ever overwritten, and your goals follow whichever version changed them last. Only your food log, saved foods and goals sync, not the daily checklist.</p></details></div>' }
+async function syCopy(){ SY.busy=true; SY.msg=''; refresh(); try{ SY.out=await makeCode(); let ok=false; try{ await navigator.clipboard.writeText(SY.out); ok=true }catch(e){} SY.msg=ok?'Copied. Now paste it in the other version.':'' ; if(ok) toast('Sync code copied') }catch(e){ SY.msg='Couldn’t make a code. Try again.' } SY.busy=false; SY.open=true; refresh(); if(!SY.msg){ const t=$('#syout'); if(t){ t.focus(); t.select() } } }
+async function syMerge(){ const t=$('#syin'); const v=t?t.value:''; if(!v.trim()){ toast('Paste a sync code first'); return } SY.busy=true; SY.open=true;
+  try{ const o=await readCode(v); const r=mergeIn(o); SY.msg=r.added||r.removed?'Merged: '+r.added+' food'+(r.added!==1?'s':'')+' added'+(r.removed?', '+r.removed+' removed':'')+' across '+r.days+' day'+(r.days!==1?'s':'')+'.':'Already in sync. Nothing new to add.'; toast('Food log merged') }
+  catch(e){ SY.msg=e&&e.message==='old'?'This phone can’t read that code. Update iOS, or copy the code from this version instead.':'That doesn’t look like a Glow Up sync code. Copy it again and paste the whole thing.' }
+  SY.busy=false; refresh() }
+
 /* ---------- Food ---------- */
 let mSel='b', fOff=0;
 const kgoal=()=>+S.kcal||0;
@@ -749,32 +794,35 @@ function rFood(){ const k=ymd(fDate()), d=dayS(k), g=goal(), kc=kgoal(), unit=S.
   '<div class="seg">'+MSEG.map(([x,nm])=>'<button data-ms="'+x+'" class="'+(x===mSel?'on':'')+'">'+nm+'</button>').join('')+'</div>'+
   '<div class="card">'+MEALS[mSel].map(m=>{ const n=d.m.filter(o=>o.n===m.n).length; return '<div class="meal"><header><h4>'+esc(m.n)+'</h4><span class="pg">≈ '+m.k+' kcal · '+m.p+' g</span></header><ul>'+m.i.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><button class="btn'+(n?'':' acc')+'" data-log="'+m.id+'">'+(n?'Logged'+(n>1?' ×'+n:'')+' ✓ · log again':'+ Log · '+m.k+' kcal · '+m.p+' g')+'</button></div>' }).join('')+'<p class="note">Calories and protein are approximate and vary by brand and portion. Check your labels for exact numbers.</p></div>'+
   '<div class="card"><h2>Foods to eat</h2>'+EAT.map(([nm,L])=>'<details class="cat"><summary>'+esc(nm)+'<span class="mut" style="font-weight:500">'+L.length+'</span>'+CHEV+'</summary>'+L.map(([a,b])=>'<div class="food"><b>'+esc(a)+'</b><span>'+esc(b)+'</span></div>').join('')+'</details>').join('')+'</div>'+
-  '<div class="card"><h2>Foods to avoid</h2>'+AVOID.map(([a,b])=>'<div class="food"><b>'+esc(a)+'</b><span>'+esc(b)+'</span></div>').join('')+'</div>';
+  '<div class="card"><h2>Foods to avoid</h2>'+AVOID.map(([a,b])=>'<div class="food"><b>'+esc(a)+'</b><span>'+esc(b)+'</span></div>').join('')+'</div>'+syncCard();
 }
 function setProtein(d,k){ norm(d); const g=goal(); if(g) d.c.protein=d.p>=g?1:0; persist(k) }
 function saveFood(o){ const e=cleanE(o); const L=(S.foods||[]).filter(x=>x.n.toLowerCase()!==e.n.toLowerCase()); L.unshift(e); S.foods=L.slice(0,24); savePrefs() }
 function logFood(o){ const k=ymd(fDate()), d=dayS(k), had=d.c.protein; d.m.push(cleanE(o)); setProtein(d,k); rFood(); const L=d.m[d.m.length-1]; toast(!had&&d.c.protein&&!fOff?'Protein goal hit ✓':'+'+nf(L.k)+' kcal · '+L.g+' g protein') }
 const keepOpen=()=>{ const o=[...document.querySelectorAll('#s-food details')].map(x=>x.open); return ()=>document.querySelectorAll('#s-food details').forEach((x,i)=>{ if(o[i]) x.open=true }) };
 $('#s-food').addEventListener('click',e=>{ const k=ymd(fDate()), d=dayS(k);
+  if(e.target.closest('[data-sycopy]')){ syCopy(); return }
+  if(e.target.closest('[data-symerge]')){ syMerge(); return }
+  if(e.target.closest('#syncd>summary')){ SY.open=!$('#syncd').open; return }
   if(e.target.closest('[data-est]')){ runEstimate(); return }
   if(e.target.closest('[data-stop]')){ if(EST.ctl) EST.ctl.abort(); return }
   if(e.target.closest('[data-unph]')){ if(EST.url) try{ URL.revokeObjectURL(EST.url) }catch(_){} EST.photo=null; EST.url=''; refresh(); return }
   const mu=e.target.closest('[data-mult]'); if(mu){ EST.mult=+mu.dataset.mult; refresh(); return }
   if(e.target.closest('[data-discard]')){ clearEst(); refresh(); return }
   if(e.target.closest('[data-logest]')&&EST.prev){ const p=EST.prev, m=EST.mult, nu={}; Object.keys(NU).forEach(k=>nu[k]=(p.nu[k]||0)*m);
-    const o={n:(p.name||'Meal').trim()||'Meal',k:p.nu.kcal*m,g:p.nu.protein*m,cb:p.nu.carbs*m,ft:p.nu.fat*m,nu}; saveFood(o); clearEst(); logFood(o); return }
+    const o={n:(p.name||'Meal').trim()||'Meal',k:p.nu.kcal*m,g:p.nu.protein*m,cb:p.nu.carbs*m,ft:p.nu.fat*m,nu}; saveFood(o); clearEst(); logFood({...o,id:rid()}); return }
   const fd=e.target.closest('[data-fd]'); if(fd){ fOff=Math.max(0,Math.min(60,fOff+ +fd.dataset.fd)); rFood(); return }
   const ms=e.target.closest('[data-ms]'); if(ms){ const r=keepOpen(); mSel=ms.dataset.ms; rFood(); r(); return }
   const u=e.target.closest('[data-unit]'); if(u){ const r=keepOpen(); S.unit=u.dataset.unit; savePrefs(); rFood(); r(); return }
   const es=e.target.closest('[data-es]'); if(es){ e.preventDefault(); const r=keepOpen(); S.est={...(S.est||{}),s:es.dataset.es}; savePrefs(); rFood(); r(); return }
   const us=e.target.closest('[data-use]'); if(us){ e.preventDefault(); const v=estimate(); if(v){ S.kcal=v; savePrefs(); rFood(); toast('Calorie goal: '+nf(v)+' kcal') } return }
-  const lg=e.target.closest('[data-log]'); if(lg){ const m=Object.values(MEALS).flat().find(x=>x.id===lg.dataset.log); logFood({n:m.n,k:m.k,g:m.p}); return }
-  const qf=e.target.closest('[data-qf]'); if(qf){ const f=(S.foods||[])[+qf.dataset.qf]; if(f) logFood(f); return }
+  const lg=e.target.closest('[data-log]'); if(lg){ const m=Object.values(MEALS).flat().find(x=>x.id===lg.dataset.log); logFood({n:m.n,k:m.k,g:m.p,id:rid()}); return }
+  const qf=e.target.closest('[data-qf]'); if(qf){ const f=(S.foods||[])[+qf.dataset.qf]; if(f) logFood({...f,id:rid()}); return }
   const df=e.target.closest('[data-df]'); if(df){ S.foods.splice(+df.dataset.df,1); savePrefs(); rFood(); return }
-  const rm=e.target.closest('[data-rm]'); if(rm){ d.m.splice(+rm.dataset.rm,1); setProtein(d,k); rFood(); return } });
+  const rm=e.target.closest('[data-rm]'); if(rm){ const gone=d.m.splice(+rm.dataset.rm,1)[0]; if(gone&&gone.id) d.del.push(gone.id); setProtein(d,k); rFood(); return } });
 $('#s-food').addEventListener('submit',e=>{ e.preventDefault(); const f=e.target, n=f.n.value.trim().slice(0,60); if(!n) return;
   const kc=Math.max(0,Math.round(+f.k.value||0)), g=Math.max(0,Math.round((+f.g.value||0)*10)/10); if(!kc&&!g){ toast('Add calories or protein'); return }
-  const o={n,k:kc,g,cb:+f.cb.value||0,ft:+f.ft.value||0}; saveFood(o); logFood(o) });
+  const o={n,k:kc,g,cb:+f.cb.value||0,ft:+f.ft.value||0}; saveFood(o); logFood({...o,id:rid()}) });
 // re-render after a field changes without losing the field the person moved to
 function refresh(){ const a=document.activeElement, r=keepOpen(); let sel=null;
   if(a&&a.closest&&a.closest('#s-food')) sel=a.id?'#'+a.id:a.dataset.e?'#s-food [data-e="'+a.dataset.e+'"]':a.name?'#addf [name="'+a.name+'"]':null;
@@ -783,7 +831,7 @@ function refresh(){ const a=document.activeElement, r=keepOpen(); let sel=null;
 $('#s-food').addEventListener('input',e=>{ const t=e.target; if(t.id==='desc') EST.desc=t.value; else if(t.id==='pvn'&&EST.prev) EST.prev.name=t.value });
 $('#s-food').addEventListener('change',e=>{ const t=e.target;
   if(t.id==='ph'){ const f=t.files&&t.files[0]; if(f){ if(EST.url) try{ URL.revokeObjectURL(EST.url) }catch(_){} EST.photo=f; try{ EST.url=URL.createObjectURL(f) }catch(_){ EST.url='' } refresh() } return }
-  if(t.id==='desc'||t.id==='pvn') return;
+  if(t.id==='desc'||t.id==='pvn'||t.id==='syin'||t.id==='syout') return;
   if(t.id==='kg'){ const v=parseFloat(t.value); S.kg=v>0?(S.unit==='lb'?v*0.4536:v):0; savePrefs(); const k=ymd(fDate()); setProtein(dayS(k),k); setTimeout(refresh,0); return }
   if(t.id==='kcal'){ const v=Math.round(+t.value||0); S.kcal=v>=800&&v<=6000?v:0; savePrefs(); setTimeout(refresh,0); return }
   if(t.dataset.e){ S.est={...(S.est||{}),[t.dataset.e]:t.value}; savePrefs(); setTimeout(refresh,0); return } });
@@ -817,7 +865,7 @@ rToday();
   db.collection('data/users/'+uid).onSnapshot(snap=>{
     let changed=false;
     snap.docs.forEach(doc=>{ if(doc.id==='prefs'){ const v=doc.data(); if((v.u||0)>(S.pu||0)){ S.kg=v.kg||0; S.unit=v.unit||'kg'; S.kcal=v.kcal||0; S.foods=Array.isArray(v.foods)?v.foods.map(cleanE):[]; S.est=v.est||{}; S.pu=v.u; changed=true } return } const k=(doc.id||'').slice(1); if(!/^\d{4}-\d\d-\d\d$/.test(k)||pend[k]||busy[k]) return; const v=doc.data(); const loc=S.days[k];
-      if(!loc||!loc.u||(v.u||0)>=(loc.u||0)){ S.days[k]=norm({c:{...(v.c||{})},w:v.w||0,x:{...(v.x||{})},f:{...(v.f||{})},m:(v.m||[]).map(cleanE),u:v.u||0}); changed=true } });
+      if(!loc||!loc.u||(v.u||0)>=(loc.u||0)){ S.days[k]=norm({c:{...(v.c||{})},w:v.w||0,x:{...(v.x||{})},f:{...(v.f||{})},m:(v.m||[]).map(cleanE),del:(Array.isArray(v.del)?v.del:[]).map(String).slice(-300),u:v.u||0}); ids(k,S.days[k]); changed=true } });
     // first sync: push device-only days the account doesn't have yet
     if(!snap.metadata||!snap.metadata.fromCache){ const have=new Set(snap.docs.map(x=>(x.id||'').slice(1))); if((S.kg||S.kcal||(S.foods||[]).length)&&!snap.docs.some(x=>x.id==='prefs')) savePrefs(); Object.keys(S.days).forEach(k=>{ if(!have.has(k)&&(Object.values(S.days[k].c||{}).some(Boolean)||S.days[k].w||(S.days[k].m||[]).length)) persist(k) }) }
     if(changed){ try{ localStorage.setItem(LS,JSON.stringify(S)) }catch(e){} R[cur]() }
@@ -827,7 +875,7 @@ rToday();
 }
 </script>
 <script>
-window.GLOW_VER='Dec 18 · v4';
+window.GLOW_VER='Dec 18 · v5';
 if('serviceWorker' in navigator){
   // when a newer version of the app installs, reload once so it shows straight away
   let had=!!navigator.serviceWorker.controller, done=false;
