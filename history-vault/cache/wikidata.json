@@ -1,0 +1,1042 @@
+{
+ "Laetoli": {
+  "q": "Q672146",
+  "imgs": [
+   {
+    "f": "Laetoli.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q2559572",
+    "p": "P131"
+   },
+   {
+    "q": "Q329261",
+    "p": "P131"
+   },
+   {
+    "q": "Q924",
+    "p": "P17"
+   }
+  ]
+ },
+ "Lucy (Australopithecus)": {
+  "q": null,
+  "imgs": [],
+  "rel": []
+ },
+ "Oldowan": {
+  "q": "Q746287",
+  "imgs": [
+   {
+    "f": "Oldowan tradition chopper.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q15",
+    "p": "P276"
+   },
+   {
+    "q": "Q46",
+    "p": "P276"
+   },
+   {
+    "q": "Q5401",
+    "p": "P276"
+   },
+   {
+    "q": "Q48214",
+    "p": "P276"
+   },
+   {
+    "q": "Q7463501",
+    "p": "P361"
+   },
+   {
+    "q": "Q217043",
+    "p": "P138"
+   }
+  ]
+ },
+ "Dmanisi hominins": {
+  "q": "Q218815",
+  "imgs": [
+   {
+    "f": "Homo Georgicus IMG 2921.JPG",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q261243",
+    "p": "P138"
+   },
+   {
+    "q": "Q230",
+    "p": "P138"
+   }
+  ]
+ },
+ "Acheulean": {
+  "q": "Q210774",
+  "imgs": [
+   {
+    "f": "Biface Extension.png",
+    "p": "P18"
+   },
+   {
+    "f": "Distribution of the Acheulean cultural tradition as it is currently understood.webp",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q7463501",
+    "p": "P361"
+   }
+  ]
+ },
+ "Turkana Boy": {
+  "q": "Q1418632",
+  "imgs": [
+   {
+    "f": "Niño de Turkana - Museo Nacional de Nairobi.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q101362",
+    "p": "P361"
+   },
+   {
+    "q": "Q182719",
+    "p": "P138"
+   }
+  ]
+ },
+ "Control of fire by early humans": {
+  "q": "Q912205",
+  "imgs": [],
+  "rel": [
+   {
+    "q": "Q101362",
+    "p": "P61"
+   },
+   {
+    "q": "Q284851",
+    "p": "P61"
+   }
+  ]
+ },
+ "Jebel Irhoud": {
+  "q": "Q846913",
+  "imgs": [
+   {
+    "f": "Jebel-Irhoud.png",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q1684915",
+    "p": "P61"
+   },
+   {
+    "q": "Q100575023",
+    "p": "P61"
+   },
+   {
+    "q": "Q1028",
+    "p": "P17"
+   }
+  ]
+ },
+ "Schöningen spears": {
+  "q": "Q320796",
+  "imgs": [
+   {
+    "f": "Schöningen Speer VII im Sediment 1997 © P. Pfarr NLD.jpg",
+    "p": "P18"
+   },
+   {
+    "f": "Schöningen Klemmschaft I © C. S. Fuchs NLD.jpg",
+    "p": "P18"
+   },
+   {
+    "f": "Schöniger Speer Berlin Ausstellung Bewegte Zeiten.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q628304",
+    "p": "P131"
+   },
+   {
+    "q": "Q183",
+    "p": "P17"
+   }
+  ]
+ },
+ "Blombos Cave": {
+  "q": "Q884971",
+  "imgs": [
+   {
+    "f": "Blombos.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q258",
+    "p": "P17"
+   }
+  ]
+ },
+ "Recent African origin of modern humans": {
+  "q": "Q7478419",
+  "imgs": [
+   {
+    "f": "World map of prehistoric human migrations.jpg",
+    "p": "P18"
+   },
+   {
+    "f": "Expansion of early modern humans from Africa.jpg",
+    "p": "P18"
+   },
+   {
+    "f": "Spreading homo sapiens la.svg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q3887504",
+    "p": "P361"
+   }
+  ]
+ },
+ "Shanidar Cave": {
+  "q": "Q909799",
+  "imgs": [
+   {
+    "f": "Erbil governorate shanidar cave.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q213189",
+    "p": "P131"
+   },
+   {
+    "q": "Q796",
+    "p": "P17"
+   }
+  ]
+ },
+ "Lake Mungo remains": {
+  "q": "Q1952802",
+  "imgs": [
+   {
+    "f": "Mungo Man.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q452812",
+    "p": "P276"
+   },
+   {
+    "q": "Q408",
+    "p": "P17"
+   },
+   {
+    "q": "Q15978631",
+    "p": "P361"
+   }
+  ]
+ },
+ "Neanderthal extinction": {
+  "q": "Q6984280",
+  "imgs": [],
+  "rel": []
+ },
+ "Chauvet Cave": {
+  "q": "Q374096",
+  "imgs": [
+   {
+    "f": "Rhinocéros grotte Chauvet.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q80171248",
+    "p": "P61"
+   },
+   {
+    "q": "Q89015834",
+    "p": "P61"
+   },
+   {
+    "q": "Q238386",
+    "p": "P131"
+   },
+   {
+    "q": "Q142",
+    "p": "P17"
+   },
+   {
+    "q": "Q80171248",
+    "p": "P138"
+   }
+  ]
+ },
+ "Settlement of the Americas": {
+  "q": null,
+  "imgs": [],
+  "rel": []
+ },
+ "Lascaux": {
+  "q": "Q172125",
+  "imgs": [
+   {
+    "f": "Lascaux painting.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q84258663",
+    "p": "P61"
+   },
+   {
+    "q": "Q495749",
+    "p": "P131"
+   },
+   {
+    "q": "Q142",
+    "p": "P17"
+   },
+   {
+    "q": "Q463159",
+    "p": "P361"
+   }
+  ]
+ },
+ "Domestication of the dog": {
+  "q": "Q39110",
+  "imgs": [],
+  "rel": []
+ },
+ "Neolithic Revolution": {
+  "q": "Q180548",
+  "imgs": [
+   {
+    "f": "Knapp of Howar 2.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q170526",
+    "p": "P276"
+   },
+   {
+    "q": "Q36422",
+    "p": "P361"
+   }
+  ]
+ },
+ "Göbekli Tepe": {
+  "q": "Q214944",
+  "imgs": [
+   {
+    "f": "Göbekli Tepe, Urfa.jpg",
+    "p": "P18"
+   },
+   {
+    "f": "The archaeological site of Göbekli Tepe - main excavation area.png",
+    "p": "P18"
+   },
+   {
+    "f": "Göbekli Tepe.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q16841546",
+    "p": "P131"
+   },
+   {
+    "q": "Q43",
+    "p": "P17"
+   },
+   {
+    "q": "Q112144214",
+    "p": "P361"
+   }
+  ]
+ },
+ "Tower of Jericho": {
+  "q": "Q60305",
+  "imgs": [
+   {
+    "f": "Tower of Jericho.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q36678",
+    "p": "P276"
+   },
+   {
+    "q": "Q42620",
+    "p": "P276"
+   },
+   {
+    "q": "Q5687",
+    "p": "P131"
+   },
+   {
+    "q": "Q36678",
+    "p": "P17"
+   }
+  ]
+ },
+ "Çatalhöyük": {
+  "q": "Q192522",
+  "imgs": [
+   {
+    "f": "CatalHoyukSouthArea.JPG",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q3055997",
+    "p": "P131"
+   },
+   {
+    "q": "Q43",
+    "p": "P17"
+   }
+  ]
+ },
+ "Naqada culture": {
+  "q": "Q753391",
+  "imgs": [
+   {
+    "f": "Woman-E 11887-IMG 9547-gradient.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q79",
+    "p": "P17"
+   }
+  ]
+ },
+ "Egyptian hieroglyphs": {
+  "q": "Q132659",
+  "imgs": [
+   {
+    "f": "Hieroglyphs from the tomb of Seti I.jpg",
+    "p": "P18"
+   },
+   {
+    "f": "Papyrus Ani curs hiero.jpg",
+    "p": "P18"
+   },
+   {
+    "f": "Minnakht 01.JPG",
+    "p": "P18"
+   },
+   {
+    "f": "Extract from the Tale of the Two Brothers.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q11768",
+    "p": "P276"
+   }
+  ]
+ },
+ "Narmer Palette": {
+  "q": "Q368138",
+  "imgs": [
+   {
+    "f": "NarmerPalette ROM.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q201219",
+    "p": "P276"
+   },
+   {
+    "q": "Q79",
+    "p": "P276"
+   },
+   {
+    "q": "Q79",
+    "p": "P17"
+   }
+  ]
+ },
+ "Pyramid of Djoser": {
+  "q": "Q192418",
+  "imgs": [
+   {
+    "f": "Sakkara 01.jpg",
+    "p": "P18"
+   },
+   {
+    "f": "Step Pyramid of Djoser, ca. 2700 BCE; Saqqara (1).jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q192134",
+    "p": "P276"
+   },
+   {
+    "q": "Q30832",
+    "p": "P131"
+   },
+   {
+    "q": "Q79",
+    "p": "P17"
+   },
+   {
+    "q": "Q10334749",
+    "p": "P361"
+   }
+  ]
+ },
+ "Great Pyramid of Giza": {
+  "q": "Q37200",
+  "imgs": [
+   {
+    "f": "Great Pyramid of Giza - Pyramid of Khufu.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q81788",
+    "p": "P276"
+   },
+   {
+    "q": "Q30832",
+    "p": "P131"
+   },
+   {
+    "q": "Q79",
+    "p": "P17"
+   },
+   {
+    "q": "Q12508",
+    "p": "P361"
+   },
+   {
+    "q": "Q489772",
+    "p": "P361"
+   }
+  ]
+ },
+ "Great Sphinx of Giza": {
+  "q": "Q130958",
+  "imgs": [
+   {
+    "f": "Great Sphinx of Giza May 2015.JPG",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q13217298",
+    "p": "P276"
+   },
+   {
+    "q": "Q81788",
+    "p": "P131"
+   },
+   {
+    "q": "Q79",
+    "p": "P17"
+   }
+  ]
+ },
+ "Pyramid Texts": {
+  "q": "Q645882",
+  "imgs": [
+   {
+    "f": "Pyramid Texts in Unas’ Pyramid 2017.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q447131",
+    "p": "P921"
+   }
+  ]
+ },
+ "First Intermediate Period of Egypt": {
+  "q": "Q232211",
+  "imgs": [
+   {
+    "f": "Tomb of Anchtifi 01.jpg",
+    "p": "P18"
+   },
+   {
+    "f": "Funerary stele of Maaty and Dedari.jpg",
+    "p": "P18"
+   },
+   {
+    "f": "Ancient Egypt map-en.svg",
+    "p": "P242"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q11768",
+    "p": "P17"
+   },
+   {
+    "q": "Q766876",
+    "p": "P361"
+   }
+  ]
+ },
+ "Mentuhotep II": {
+  "q": "Q296439",
+  "imgs": [
+   {
+    "f": "Montouhotep II.jpg",
+    "p": "P18"
+   },
+   {
+    "f": "Mentuhotep Seated edit.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": []
+ },
+ "Senusret III": {
+  "q": "Q19248",
+  "imgs": [
+   {
+    "f": "Head of King Senusret III in Gulbenkian Museum.JPG",
+    "p": "P18"
+   },
+   {
+    "f": "GD-EG-Louxor-116.JPG",
+    "p": "P18"
+   }
+  ],
+  "rel": []
+ },
+ "Hyksos": {
+  "q": "Q192319",
+  "imgs": [
+   {
+    "f": "Ibscha.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q11768",
+    "p": "P276"
+   },
+   {
+    "q": "Q163329",
+    "p": "P276"
+   }
+  ]
+ },
+ "Ahmose I": {
+  "q": "Q7222",
+  "imgs": [
+   {
+    "f": "AhmoseI-or-AmunhotepI-StatueHead BrooklynMuseum.png",
+    "p": "P18"
+   },
+   {
+    "f": "Head of Ahmose I MET DP140854.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": []
+ },
+ "Valley of the Kings": {
+  "q": "Q133423",
+  "imgs": [
+   {
+    "f": "Luxor, Tal der Könige (1995, 860x605).jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q22928561",
+    "p": "P131"
+   },
+   {
+    "q": "Q79",
+    "p": "P17"
+   },
+   {
+    "q": "Q29223",
+    "p": "P361"
+   }
+  ]
+ },
+ "Hatshepsut": {
+  "q": "Q129234",
+  "imgs": [
+   {
+    "f": "Sphinx of Hatshepsut c.jpg",
+    "p": "P18"
+   },
+   {
+    "f": "HatshepsutStatuette MuseumOfFineArtsBoston.png",
+    "p": "P18"
+   }
+  ],
+  "rel": []
+ },
+ "Battle of Megiddo (15th century BC)": {
+  "q": "Q733364",
+  "imgs": [
+   {
+    "f": "תל מגידו.JPG",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q180568",
+    "p": "P710"
+   },
+   {
+    "q": "Q1754790",
+    "p": "P710"
+   },
+   {
+    "q": "Q690035",
+    "p": "P710"
+   },
+   {
+    "q": "Q208379",
+    "p": "P710"
+   },
+   {
+    "q": "Q178665",
+    "p": "P710"
+   },
+   {
+    "q": "Q190394",
+    "p": "P710"
+   },
+   {
+    "q": "Q208379",
+    "p": "P276"
+   }
+  ]
+ },
+ "Amenhotep III": {
+  "q": "Q42606",
+  "imgs": [
+   {
+    "f": "Quartzite head of Amenhotep III.jpg",
+    "p": "P18"
+   },
+   {
+    "f": "Kneeling Amenhotep III as the god Neferhotep-1970.636-IMG 4834-gradient.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": []
+ },
+ "Akhenaten": {
+  "q": "Q81794",
+  "imgs": [
+   {
+    "f": "GD-EG-Caire-Musée061.JPG",
+    "p": "P18"
+   },
+   {
+    "f": "Pharaoh Akhenaten.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": []
+ },
+ "Amarna letters": {
+  "q": "Q235502",
+  "imgs": [
+   {
+    "f": "Amarna Akkadian letter.png",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q11768",
+    "p": "P17"
+   }
+  ]
+ },
+ "Tutankhamun": {
+  "q": "Q12154",
+  "imgs": [
+   {
+    "f": "Tutanchamun Maske.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": []
+ },
+ "Battle of Kadesh": {
+  "q": "Q203729",
+  "imgs": [
+   {
+    "f": "Ramses II at Kadesh.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q180568",
+    "p": "P710"
+   },
+   {
+    "q": "Q4496560",
+    "p": "P710"
+   },
+   {
+    "q": "Q690035",
+    "p": "P276"
+   },
+   {
+    "q": "Q858",
+    "p": "P17"
+   }
+  ]
+ },
+ "Abu Simbel": {
+  "q": "Q134140",
+  "imgs": [
+   {
+    "f": "Großer Tempel (Abu Simbel) 31.jpg",
+    "p": "P18"
+   },
+   {
+    "f": "Panorama Abu Simbel crop.jpg",
+    "p": "P18"
+   },
+   {
+    "f": "AbuSimbel copy.jpg",
+    "p": "P2716"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q39691",
+    "p": "P61"
+   },
+   {
+    "q": "Q6655437",
+    "p": "P276"
+   },
+   {
+    "q": "Q29937",
+    "p": "P131"
+   },
+   {
+    "q": "Q79",
+    "p": "P17"
+   },
+   {
+    "q": "Q4923872",
+    "p": "P361"
+   }
+  ]
+ },
+ "Egyptian–Hittite peace treaty": {
+  "q": "Q253155",
+  "imgs": [
+   {
+    "f": "Treaty of Kadesh.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q4496560",
+    "p": "P710"
+   },
+   {
+    "q": "Q11768",
+    "p": "P710"
+   },
+   {
+    "q": "Q181007",
+    "p": "P276"
+   },
+   {
+    "q": "Q210598",
+    "p": "P276"
+   }
+  ]
+ },
+ "Battle of the Delta": {
+  "q": "Q1036947",
+  "imgs": [
+   {
+    "f": "Philistine ship of war.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q180568",
+    "p": "P710"
+   },
+   {
+    "q": "Q193850",
+    "p": "P710"
+   },
+   {
+    "q": "Q179528",
+    "p": "P276"
+   },
+   {
+    "q": "Q79",
+    "p": "P17"
+   },
+   {
+    "q": "Q1059758",
+    "p": "P361"
+   }
+  ]
+ },
+ "Deir el-Medina": {
+  "q": "Q750212",
+  "imgs": [
+   {
+    "f": "Deir el-Medina, Luxor, Egipto, 2022-04-03, DD 18.jpg",
+    "p": "P18"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q22928561",
+    "p": "P131"
+   },
+   {
+    "q": "Q79",
+    "p": "P17"
+   }
+  ]
+ },
+ "Twentieth Dynasty of Egypt": {
+  "q": "Q583501",
+  "imgs": [],
+  "rel": [
+   {
+    "q": "Q11768",
+    "p": "P17"
+   },
+   {
+    "q": "Q180568",
+    "p": "P361"
+   }
+  ]
+ },
+ "Mehrgarh": {
+  "q": "Q242148",
+  "imgs": [
+   {
+    "f": "Mehrgarh pakistan rel96.JPG",
+    "p": "P18"
+   },
+   {
+    "f": "Mehrgarh ruins.jpg",
+    "p": "P18"
+   },
+   {
+    "f": "Carte Indus.jpg",
+    "p": "P242"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q254504",
+    "p": "P131"
+   },
+   {
+    "q": "Q843",
+    "p": "P17"
+   }
+  ]
+ },
+ "Yangshao culture": {
+  "q": "Q854631",
+  "imgs": [
+   {
+    "f": "CMOC Treasures of Ancient China exhibit - pottery ding.jpg",
+    "p": "P18"
+   },
+   {
+    "f": "Banshan painted pottery pot 2.jpg",
+    "p": "P18"
+   },
+   {
+    "f": "China 100.78713E 35.63718N-2010-23-08.jpg",
+    "p": "P242"
+   }
+  ],
+  "rel": [
+   {
+    "q": "Q148",
+    "p": "P17"
+   }
+  ]
+ },
+ "Botai culture": {
+  "q": "Q279792",
+  "imgs": [],
+  "rel": [
+   {
+    "q": "Q232",
+    "p": "P276"
+   },
+   {
+    "q": "Q232",
+    "p": "P17"
+   },
+   {
+    "q": "Q130253",
+    "p": "P361"
+   }
+  ]
+ }
+}

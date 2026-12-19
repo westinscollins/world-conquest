@@ -1,0 +1,50 @@
+[
+ {"era":"Prehistory & First Civilizations","span":"to 1200 BCE","branches":[
+  ["Human Origins & the Stone Age","From early hominins and fire to farming, megaliths and the first metalworking"],
+  ["Mesopotamia & the Ancient Near East","Sumer, Akkad, Babylon, Assyria, Hittites, Canaan, writing, law codes, the Bronze Age collapse"],
+  ["Ancient Egypt","Predynastic Egypt through the Old, Middle and New Kingdoms to about 1070 BCE"],
+  ["Early Asia, Aegean & the Americas","Indus Valley, early China (Xia/Shang), Minoans, Mycenaeans, Olmec, Norte Chico, early steppe peoples"]]},
+ {"era":"Classical Antiquity","span":"1200 BCE – 500 CE","branches":[
+  ["Ancient Greece","Archaic and Classical Greece and Alexander the Great"],
+  ["Rome: Republic & Empire","From the founding of Rome to the fall of the Western Empire in 476"],
+  ["Persia, Israel & the Hellenistic East","Achaemenid, Seleucid, Parthian, Sasanian empires, ancient Israel and Judah, the rise of Christianity"],
+  ["Classical India & China","Vedic India, the Buddha, Maurya and Gupta empires, Zhou, Warring States, Qin and Han China"],
+  ["Ancient Africa & the Americas","Phoenicia and Carthage, Kush, Aksum, Nok, Maya, Teotihuacan, Nazca, Moche"]]},
+ {"era":"The Middle Ages","span":"500 – 1450","branches":[
+  ["Byzantium & the Islamic World","Justinian, the rise of Islam, the Caliphates, the Islamic Golden Age, the fall of Constantinople"],
+  ["Early Medieval Europe","Franks, Charlemagne, the Church, Anglo-Saxons, feudal Europe to about 1000"],
+  ["Vikings, Normans & the North","Viking Age raids and voyages, Kievan Rus, the Norman Conquest, Scandinavia and the British Isles"],
+  ["High & Late Medieval Europe","Crusades, Magna Carta, universities, the Black Death, the Hundred Years' War, Joan of Arc"],
+  ["Medieval Asia & the Mongols","Tang and Song China, Japan, Korea, the Mongol Empire, Delhi Sultanate, Khmer and Southeast Asia"],
+  ["Medieval Africa & the Americas","Ghana, Mali, Songhai, Great Zimbabwe, Swahili coast, Maya cities, Toltecs, Aztecs, Inca, Cahokia, Polynesian voyages"]]},
+ {"era":"The Early Modern World","span":"1450 – 1750","branches":[
+  ["Renaissance & Reformation","Printing press, Renaissance art and politics, Luther, Calvin, the Counter-Reformation"],
+  ["Age of Exploration & Conquest","Voyages of discovery, the Columbian Exchange, conquest of the Americas, the Atlantic slave trade, colonies"],
+  ["Gunpowder Empires of Asia","Ottoman, Safavid and Mughal empires, Ming and Qing China, Tokugawa Japan, Joseon Korea"],
+  ["Wars, Kings & the Rise of States","Wars of religion, Spanish Armada, Thirty Years' War, English Civil War, Glorious Revolution, Louis XIV, Peter the Great"],
+  ["Scientific Revolution & Enlightenment","Copernicus to Newton, the Royal Society, Locke, Voltaire, the Encyclopédie"]]},
+ {"era":"The Age of Revolutions","span":"1750 – 1900","branches":[
+  ["The American Revolution & Young United States","From the French and Indian War to the Constitution, Louisiana Purchase and Manifest Destiny"],
+  ["The French Revolution & Napoleon","From the Estates-General to Waterloo and the Congress of Vienna"],
+  ["The Industrial Revolution","Steam, textiles, railways, factories, electricity, medicine and science of the 1700s and 1800s"],
+  ["Nations & Revolutions in Europe","1815 to 1900: revolutions of 1848, unification of Italy and Germany, Crimean War, abolition of serfdom, socialism"],
+  ["The Americas in the 1800s","Haitian Revolution, Latin American independence, US Civil War, abolition, Reconstruction, Mexican Revolution's roots"],
+  ["Empires in Asia & Africa","Opium Wars, Taiping, Meiji Restoration, British Raj, the Scramble for Africa, resistance to empire"]]},
+ {"era":"The World Wars","span":"1900 – 1945","branches":[
+  ["World War I & the Russian Revolution","From Sarajevo to the Treaty of Versailles, and the revolutions of 1917"],
+  ["Between the Wars","The 1920s, the Great Depression, fascism, Stalin's USSR, the Spanish Civil War, the road to war"],
+  ["World War II in Europe & the Holocaust","From the invasion of Poland to the fall of Berlin, and the Holocaust"],
+  ["World War II in Asia & the Pacific","From the Japanese invasion of China to Hiroshima, Nagasaki and Japan's surrender"]]},
+ {"era":"The Cold War","span":"1945 – 1991","branches":[
+  ["Superpowers & the Nuclear Age","United Nations, Iron Curtain, Berlin, NATO, the Cuban Missile Crisis, arms control"],
+  ["Hot Wars & Revolutions","Chinese Revolution, Korean War, Vietnam War, Cuban Revolution, Iranian Revolution, Arab-Israeli wars"],
+  ["Decolonization & New Nations","Independence of India and Pakistan, Africa, Southeast Asia, the Non-Aligned Movement, apartheid"],
+  ["Civil Rights & Social Change","US civil rights movement, women's rights, youth and protest movements, human rights"],
+  ["Space Race & the Technology Age","Sputnik to Apollo, computers, the internet's beginnings, medical breakthroughs"],
+  ["The End of the Cold War","Détente to Solidarity, Gorbachev, the fall of the Berlin Wall, the collapse of the USSR"]]},
+ {"era":"The Contemporary World","span":"1991 – today","branches":[
+  ["Globalization & the World Economy","EU, NAFTA, WTO, rise of China, the 2008 financial crisis, Brexit"],
+  ["Conflicts & Terrorism","Yugoslav wars, Rwandan genocide, 9/11, wars in Afghanistan and Iraq, Arab Spring, Syria, Ukraine"],
+  ["The Digital Age","World Wide Web, search, smartphones, social media, the Human Genome Project, AI"],
+  ["People, Planet & Health","End of apartheid, climate agreements, pandemics, disasters, rights movements"]]}
+]
