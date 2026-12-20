@@ -5,7 +5,7 @@ year: 1948
 date: 15 May 1948 – 10 March 1949 (civil war phase from 30 November 1947)
 place: Mandatory Palestine and surrounding areas
 wiki: 1948 Arab–Israeli War
-parent: Chinese Civil War
+parent: -
 ---
 When the State of Israel declared independence on 14 May 1948, the armies of Egypt, Transjordan, Syria, Iraq and Lebanon invaded the next day, turning months of fighting between Jews and Arabs in Palestine into a full regional war. Israel survived and ended the war controlling more territory than the United Nations had proposed for it, while some 700,000 Palestinian Arabs fled or were expelled from their homes. Israelis call it the War of Independence; Palestinians remember it as the Nakba, the "catastrophe," and it began the Arab–Israeli conflict that shaped the Middle East throughout the Cold War.
 

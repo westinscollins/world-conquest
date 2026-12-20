@@ -20,10 +20,10 @@ function curl(url, out) {
   return { code: +r.slice(-3), body: r.slice(0, -3) };
 }
 async function getJSON(url) {
-  for (let t = 0; t < 8; t++) {
+  for (let t = 0; t < 30; t++) {
     const r = curl(url);
     if (r.code === 200) return JSON.parse(r.body);
-    console.log('  http', r.code, '- waiting'); await sleep(5000 * (t + 1));
+    console.log('  http', r.code, '- waiting'); await sleep(Math.min(90000, 8000 * (t + 1)));
   }
   throw new Error('failed ' + url);
 }

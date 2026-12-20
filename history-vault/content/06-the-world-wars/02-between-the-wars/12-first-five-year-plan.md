@@ -35,4 +35,4 @@ The plan dramatically increased Soviet output of coal, steel and machinery, thou
 The five-year plan became the model for Soviet economic management until 1991, and for other communist states such as China. While Western economies sank into depression after 1929, many observers abroad admired the Soviet Union's apparent progress without knowing the full extent of the suffering it caused.
 
 ## Did you know?
-A popular Soviet slogan of the time urged workers to complete "the five-year plan in four years," and some posters simply showed the sum "2 + 2 = 5."
+A popular Soviet slogan of the time urged workers to complete "the five-year plan in four years," and a famous 1931 poster by the artist Yakov Guminer displayed the sum "2 + 2 = 5," boasting that workers' enthusiasm could defeat ordinary arithmetic.

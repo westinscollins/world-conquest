@@ -5,7 +5,7 @@ year: -3000
 date: c. 3000–1800 BCE
 place: Supe Valley, Peru
 wiki: Caral
-parent: Mehrgarh
+parent: -
 ---
 Caral is an ancient city in the Supe Valley of coastal Peru, about 180 kilometres north of Lima, whose monumental pyramids and plazas were built from around 3000–2600 BCE. It was a leading centre of the Norte Chico (or Caral–Supe) civilisation, the oldest known complex society in the Americas. Its people built large-scale architecture at about the same time as the pyramids of Egypt, yet without pottery or, as far as we know, writing.
 

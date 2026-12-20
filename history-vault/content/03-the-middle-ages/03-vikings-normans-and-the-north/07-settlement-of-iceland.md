@@ -19,7 +19,7 @@ Tradition later linked the wave of settlement to the rise of Harald Fairhair in 
 ## What happened
 The *Book of the Icelanders* (*Íslendingabók*), written by the priest Ari Thorgilsson around 1122–1133, dates the settlement to about 870, and the *Book of Settlements* (*Landnámabók*) records the names, land claims and family histories of around 400 principal settlers. According to *Landnámabók*, Ingólfr threw his high-seat pillars, carved wooden posts from his house in Norway, overboard as he approached the coast and vowed to settle wherever they washed ashore. His slaves found them after three years of searching, at Reykjavík.
 
-Archaeology broadly supports the traditional dates. A layer of volcanic ash known as the "Settlement Layer," produced by an eruption dated to about 877, lies just below or at the level of the earliest structures. Excavations in central Reykjavík have uncovered a longhouse and a wall built shortly before and after that eruption.
+Archaeology broadly supports the traditional dates. A layer of volcanic ash known as the "Settlement Layer," produced by an eruption dated to about 871 (give or take a couple of years), lies just below or at the level of the earliest structures. Excavations in central Reykjavík have uncovered a longhouse and a wall built shortly before and after that eruption.
 
 Settlers brought cattle, sheep, horses, pigs and goats, and cleared birch woodland for pasture, causing rapid deforestation and soil erosion. Genetic studies show that while most male settlers were of Scandinavian descent, a large share of the women had Gaelic ancestry from Ireland and Scotland, many probably brought as wives or as enslaved people.
 

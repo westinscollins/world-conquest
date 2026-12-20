@@ -5,7 +5,7 @@ year: -5000
 date: c. 5000–3000 BCE
 place: Yellow River valley, China
 wiki: Yangshao culture
-parent: Mehrgarh
+parent: -
 ---
 The Yangshao culture was a Neolithic farming culture that flourished along the middle Yellow River in northern China from about 5000 to 3000 BCE. Its villagers grew millet, raised pigs and dogs, and produced beautiful red pottery painted in black with spirals, fish and human faces. Yangshao is one of the most important foundations of Chinese civilisation and was the first prehistoric culture identified in China by modern archaeology.
 

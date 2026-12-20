@@ -4,7 +4,7 @@ title: Fifth Pan-African Congress
 year: 1945
 date: 15–21 October 1945
 place: Manchester, England
-wiki: Fifth Pan-African Congress
+wiki: Pan-African Congress
 parent: Atlantic Charter
 ---
 In October 1945, in a municipal hall in the industrial city of Manchester, around two hundred activists from Africa, the Caribbean, Britain and the United States met to plan the end of colonial rule in Africa. The Fifth Pan-African Congress brought together men who would soon lead new nations, including Kwame Nkrumah of the Gold Coast and Jomo Kenyatta of Kenya. Unlike earlier gatherings, it demanded not reform but outright independence, making it a turning point in the African freedom struggle.

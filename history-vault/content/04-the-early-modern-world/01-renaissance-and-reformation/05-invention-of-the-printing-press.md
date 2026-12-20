@@ -34,7 +34,7 @@ Printers trained in Mainz soon carried the technology elsewhere. By 1500 presses
 Printing made books far cheaper and more plentiful, so knowledge could spread faster and more widely than ever before. Identical copies meant scholars across Europe could refer to the same text, page and line, which helped science and scholarship advance. Printing fuelled the Renaissance by spreading classical learning, and it made the Protestant Reformation possible by allowing reformers' pamphlets to reach huge audiences quickly. It also helped standardise languages and spelling and encouraged literacy.
 
 ## Legacy
-The basic principles of Gutenberg's press remained in use until the 19th century, when steam-powered presses and later new technologies took over. Media historians often compare the impact of the printing revolution to that of the internet. In 1999 a group of American journalists voted Gutenberg the most important person of the second millennium.
+The basic principles of Gutenberg's press remained in use until the 19th century, when steam-powered presses and later new technologies took over. Media historians often compare the impact of the printing revolution to that of the internet. At the end of the 20th century, several popular rankings of the most influential people of the past thousand years placed Gutenberg at or near the top.
 
 ## Did you know?
 Books printed in Europe before 1501 are called incunabula, from the Latin word for "cradle" or "swaddling clothes," because they come from the infancy of printing.

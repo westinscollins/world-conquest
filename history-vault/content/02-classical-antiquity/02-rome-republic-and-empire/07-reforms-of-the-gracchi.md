@@ -5,7 +5,7 @@ year: -133
 date: 133–121 BCE
 place: Rome, Italy
 wiki: Gracchi
-parent: Destruction of Carthage
+parent: Battle of Pydna
 ---
 In 133 BCE the tribune Tiberius Sempronius Gracchus proposed a law to redistribute public land to poor Roman citizens. His opponents in the Senate had him beaten to death, and ten years later his younger brother Gaius met a similar fate after pursuing even broader reforms. The deaths of the Gracchi brothers marked the first time political violence on such a scale erupted in Rome and are often seen as the beginning of the end of the Roman Republic.
 

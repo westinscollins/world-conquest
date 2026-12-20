@@ -5,7 +5,7 @@ year: -73
 date: 73–71 BCE
 place: Southern and northern Italy
 wiki: Third Servile War
-parent: Destruction of Carthage
+parent: Battle of Pydna
 ---
 In 73 BCE a group of about seventy gladiators broke out of a training school in Capua, in southern Italy. Led by a Thracian named Spartacus, they gathered an army of escaped slaves that may have numbered tens of thousands and defeated several Roman armies. The revolt, known as the Third Servile War, was finally crushed in 71 BCE by Marcus Licinius Crassus, but Spartacus became one of history's most famous symbols of resistance to oppression.
 

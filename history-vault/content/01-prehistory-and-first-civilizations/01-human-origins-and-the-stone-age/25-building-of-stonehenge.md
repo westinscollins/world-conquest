@@ -32,7 +32,7 @@ The smaller bluestones came from the Preseli Hills in west Wales, about 240 kilo
 Stonehenge shows the organizational power of prehistoric societies without writing or metal tools in its earliest phases. Moving and shaping such stones demanded the labor of many people, careful planning and shared purpose. Its solar alignment suggests a concern with the seasons, important for farming communities. Excavations at nearby Durrington Walls revealed a large settlement where people feasted, especially in winter, possibly while building the monument. Many researchers think Stonehenge was a place of the ancestors, a monument of remembrance, though its meaning remains debated.
 
 ## Legacy
-Stonehenge became a UNESCO World Heritage Site in 1986, together with Avebury. It attracts around a million visitors a year, and thousands gather at the summer solstice. It has inspired legends, including medieval tales that the wizard Merlin built it, and modern movements such as Druidry. Debates continue over plans for a road tunnel near the monument.
+Stonehenge became a UNESCO World Heritage Site in 1986, together with Avebury. It attracts around a million visitors a year, and thousands gather at the summer solstice. It has inspired legends, including medieval tales that the wizard Merlin built it, and modern movements such as Druidry. It has also been at the center of a long-running debate over a proposed road tunnel beneath the surrounding landscape.
 
 ## Did you know?
 Ancient DNA shows that the population of Britain changed dramatically around 2450 BCE, so the people who used Stonehenge in its later phases were largely not descended from those who began it.

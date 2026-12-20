@@ -5,7 +5,7 @@ year: -1046
 date: c. 1046 BCE (Battle of Muye)
 place: Muye, near Anyang, Henan, China
 wiki: Battle of Muye
-parent: Composition of the Rigveda
+parent: -
 ---
 Around 1046 BCE, while Vedic India was still a land of tribes and hymns, the Zhou people of western China defeated the last Shang king at the Battle of Muye and founded the Zhou dynasty, which would last longer than any other in Chinese history. The Zhou justified their victory with the idea of the "Mandate of Heaven," a theory of rightful rule that shaped Chinese politics for three thousand years.
 

@@ -5,7 +5,7 @@ year: -3700
 date: c. 3700–3100 BCE
 place: Northern Kazakhstan
 wiki: Botai culture
-parent: Mehrgarh
+parent: -
 ---
 The Botai culture flourished on the steppes of northern Kazakhstan between about 3700 and 3100 BCE. Its people lived in large villages of pit-houses and depended overwhelmingly on horses, which they ate, and which many researchers believe they also tamed, milked and perhaps rode. Botai has become the centre of one of archaeology's liveliest debates: where and when people first domesticated the horse.
 
