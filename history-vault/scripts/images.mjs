@@ -13,9 +13,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const load = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(CACHE, f), 'utf8')) } catch { return d } };
 const store = (f, v) => fs.writeFileSync(path.join(CACHE, f), JSON.stringify(v, null, 1));
 
-function curl(url, out) {
-  const args = ['-s', '-L', '-m', '60', '-A', UA, '-w', '%{http_code}', '-o', out || '-', url];
-  const r = execFileSync('curl', args, { maxBuffer: 64 << 20 }).toString();
+function curl(url, out, maxBytes) {
+  const args = ['-s', '-L', '-m', '60', '-A', UA, '-w', '%{http_code}', '-o', out || '-', ...(maxBytes ? ['--max-filesize', String(maxBytes)] : []), url];
+  let r; try { r = execFileSync('curl', args, { maxBuffer: 64 << 20 }).toString() } catch (e) { r = '000' }
   if (out) return { code: +r.slice(-3) };
   return { code: +r.slice(-3), body: r.slice(0, -3) };
 }
@@ -83,23 +83,24 @@ function thumbUrl(f, w) {
 }
 async function download() {
   const picks = load('picks.json', {}); const failed = load('failed.json', {});
-  const files = [...new Set(Object.values(picks).flatMap(c => c.map(x => x.f)))];
-  const todo = files.filter(f => !fs.existsSync(path.join(IMG, imgName(f))) && !failed[f]);
+  const hero = new Set(Object.values(picks).map(c => c[0]?.f).filter(Boolean));
+  const files = [...new Set(Object.values(picks).flatMap(c => c.slice(0, 2).map(x => x.f)))];
+  // heroes first, so every event gets its main picture before any second pictures
+  const todo = files.filter(f => !fs.existsSync(path.join(IMG, imgName(f))) && !failed[f]).sort((a, b) => hero.has(b) - hero.has(a));
   console.log('images to download:', todo.length, 'of', files.length);
-  const tmp = path.join(CACHE, 'dl.tmp'); let k = 0, wait = 900;
+  const tmp = path.join(CACHE, 'dl.tmp'); let k = 0, t0 = Date.now();
   for (const f of todo) {
     k++; let ok = false;
-    for (const w of [500, 330, 0]) {
-      let r; for (let t = 0; t < 6; t++) { r = curl(thumbUrl(f, w), tmp); if (r.code !== 429) break; wait = Math.min(wait * 1.5, 8000); await sleep(10000 * (t + 1)) }
+    for (const w of hero.has(f) ? [500, 330, 250, 0] : [330, 250, 0]) {
+      let r; for (let t = 0; t < 30; t++) { r = curl(thumbUrl(f, w), tmp, w ? 0 : 4e6); if (r.code !== 429) break; await sleep(2000) }
       if (r.code === 200 && fs.statSync(tmp).size > 1500) {
-        try { execFileSync('convert', [tmp + '[0]', '-auto-orient', '-resize', '560x560>', '-strip', '-quality', '70', path.join(IMG, imgName(f))]); ok = true } catch { }
+        try { execFileSync('convert', [tmp + '[0]', '-auto-orient', '-resize', '560x560>', '-strip', '-quality', '72', path.join(IMG, imgName(f))]); ok = true } catch { }
         break;
       }
-      await sleep(400);
     }
     if (!ok) failed[f] = 1;
-    if (k % 20 === 0) { store('failed.json', failed); console.log('  ', k, '/', todo.length, 'failed so far', Object.keys(failed).length) }
-    wait = Math.max(700, wait * 0.97); await sleep(wait);
+    if (k % 25 === 0) { store('failed.json', failed); console.log('  ', k, '/', todo.length, 'failed', Object.keys(failed).length, Math.round((Date.now() - t0) / k / 100) / 10 + 's each') }
+    await sleep(1200);
   }
   store('failed.json', failed); console.log('done; failed', Object.keys(failed).length);
 }
