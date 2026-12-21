@@ -23,7 +23,7 @@ for (const e of all) {
   const body = fs.readFileSync(e.file, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '').trim();
   let id = slug(e.title).slice(0, 60); if (seen.has(id)) id += '-' + (seen.get(id) + 1); seen.set(id, (seen.get(id) || 0) + 1);
   const fs_ = fs.existsSync; const p = (picks[e.id] || []).filter(x => fs_(path.join(SITE, 'img', imgName(x.f))))
-    .map(x => ({ src: 'img/' + imgName(x.f), cap: x.cap, file: x.f }));
+    .map(x => ({ src: 'img/' + imgName(x.f), cap: x.cap || x.f.replace(/\.[a-z0-9]+$/i, '').replace(/[_-]+/g, ' ').trim(), file: x.f }));
   if (!p.length) missingPics++;
   const w = words(body); totalWords += w;
   out.push({ id, key: e.id, t: e.title, y: Number(e.year), d: e.date, pl: e.place, wiki: e.wiki, e: ei, b: bi, par: e.parent, w, pics: p,

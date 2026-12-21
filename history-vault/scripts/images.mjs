@@ -38,50 +38,40 @@ const REL_PROPS = ['P921', 'P710', 'P61', 'P170', 'P112', 'P50', 'P276', 'P1427'
 const val = c => c?.mainsnak?.datavalue?.value;
 const claimsOf = (ent, p) => (ent?.claims?.[p] || []).filter(c => c.rank !== 'deprecated').map(val).filter(Boolean);
 
+// Picture lookup via the English Wikipedia API: the article's lead image (pageimages) + other images in the article.
+const SKIP = /(logo|icon|flag[ _]of|coat[ _]of[ _]arms|symbol|wiki|commons-|edit-|question[ _]book|portal|crystal|nuvola|ambox|padlock|disambig|stub|emblem|seal[ _]of|signature|locator|blank|map[ _]legend|\.svg$|\.gif$|\.ogg$|\.oga$|\.webm$|\.ogv$|\.tif+$|\.pdf$|\.djvu$|\.mid$|\.wav$|\.mp3$)/i;
 async function lookup() {
-  const evs = events(); const wd = load('wikidata.json', {}); // wiki title -> {q, imgs:[], rel:[]}
-  const todo = [...new Set(evs.map(e => e.wiki))].filter(t => !(t in wd));
-  console.log('Wikidata lookups needed:', todo.length);
+  const evs = events(); const wp = load('enwiki.json', {}); // wiki title -> {lead, imgs[]}
+  const todo = [...new Set(evs.map(e => e.wiki))].filter(t => !(t in wp));
+  console.log('Wikipedia lookups needed:', todo.length);
   for (let i = 0; i < todo.length; i += 50) {
-    const batch = todo.slice(i, i + 50);
-    const j = await getJSON('https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&sites=enwiki&props=claims|sitelinks&sitefilter=enwiki&titles=' + encodeURIComponent(batch.join('|')));
-    if (j.error) { console.log("  api error", j.error.code); await sleep(15000); i -= 50; continue }
-    const byTitle = {};
-    for (const ent of Object.values(j.entities || {})) { const t = ent.sitelinks?.enwiki?.title; if (t) byTitle[t] = ent }
-    for (const t of batch) {
-      const ent = byTitle[t] || byTitle[t.replace(/_/g, ' ')] || byTitle[t.charAt(0).toUpperCase() + t.slice(1)];
-      if (!ent) { wd[t] = { q: null, imgs: [], rel: [] }; continue }
-      const imgs = []; for (const p of IMG_PROPS) for (const f of claimsOf(ent, p)) imgs.push({ f, p });
-      const rel = []; for (const p of REL_PROPS) for (const v of claimsOf(ent, p)) if (v.id) rel.push({ q: v.id, p });
-      wd[t] = { q: ent.id, imgs, rel: rel.slice(0, 12) };
-    }
-    store('wikidata.json', wd); console.log('  events', Math.min(i + 50, todo.length), '/', todo.length); await sleep(3000);
+    const batch = todo.slice(i, i + 50); const res = {}; const norm = {};
+    let cont = ''; let pages = 0;
+    do {
+      const j = await getJSON('https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageimages|images&piprop=name&imlimit=max&titles=' + encodeURIComponent(batch.join('|')) + cont);
+      if (j.error) { console.log('  api error', j.error.code); await sleep(15000); continue }
+      for (const n of [...(j.query?.normalized || []), ...(j.query?.redirects || [])]) norm[n.from] = n.to;
+      for (const p of Object.values(j.query?.pages || {})) { const r = res[p.title] ||= { lead: null, imgs: [] };
+        if (p.pageimage) r.lead = p.pageimage.replace(/_/g, ' '); for (const im of p.images || []) r.imgs.push(im.title.replace(/^File:/, '')) }
+      cont = j.continue ? '&' + new URLSearchParams(j.continue).toString() : ''; pages++;
+      await sleep(1500);
+    } while (cont && pages < 20);
+    for (const t of batch) { let k = t; for (let n = 0; n < 3 && norm[k]; n++) k = norm[k]; wp[t] = res[k] || { lead: null, imgs: [] } }
+    store('enwiki.json', wp); console.log('  events', Math.min(i + 50, todo.length), '/', todo.length);
   }
-  // images of related items (places, people, subjects)
-  const relWd = load('related.json', {});
-  const relTodo = [...new Set(Object.values(wd).flatMap(x => x.rel.map(r => r.q)))].filter(q => !(q in relWd));
-  console.log('Related lookups needed:', relTodo.length);
-  for (let i = 0; i < relTodo.length; i += 50) {
-    const batch = relTodo.slice(i, i + 50);
-    const j = await getJSON('https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=claims|labels&languages=en&ids=' + batch.join('|'));
-    for (const q of batch) { const ent = j.entities?.[q]; relWd[q] = { label: ent?.labels?.en?.value || '', img: claimsOf(ent, 'P18')[0] || null, map: claimsOf(ent, 'P242')[0] || null } }
-    store('related.json', relWd); console.log('  related', Math.min(i + 50, relTodo.length), '/', relTodo.length); await sleep(3000);
-  }
-  // pick up to 3 pictures per event, no picture used twice in the whole vault for the hero
   const picks = {}; const usedHero = new Set();
   for (const e of evs) {
-    const w = wd[e.wiki] || { imgs: [], rel: [] }; const c = [];
-    const add = (f, cap) => { if (f && !c.some(x => x.f === f) && !/\.(tif|tiff|webm|ogv|pdf|djvu)$/i.test(f)) c.push({ f, cap }) };
-    for (const x of w.imgs.filter(x => x.p === 'P18')) add(x.f, '');
-    for (const x of w.imgs.filter(x => x.p !== 'P18')) add(x.f, 'Map');
-    for (const r of w.rel) { const R = relWd[r.q]; if (!R) continue; if (['P276', 'P131', 'P17', 'P1427'].includes(r.p) && R.map && !c.length) add(R.map, R.label); add(R.img, R.label) }
-    let hi = c.findIndex(x => !usedHero.has(x.f)); if (hi > 0) c.unshift(c.splice(hi, 1)[0]);
-    if (c[0]) usedHero.add(c[0].f);
-    picks[e.id] = c.slice(0, 3);
+    const w = wp[e.wiki] || { lead: null, imgs: [] }; const c = [];
+    const add = f => { if (f && !c.includes(f) && !SKIP.test(f)) c.push(f) };
+    if (w.lead && !/\.(svg|gif|tif+)$/i.test(w.lead)) c.push(w.lead.replace(/_/g, ' '));
+    const rest = w.imgs.filter(f => !SKIP.test(f)); rest.sort((a, b) => (/\.jpe?g$/i.test(b) ? 1 : 0) - (/\.jpe?g$/i.test(a) ? 1 : 0)); rest.forEach(add);
+    let hi = c.findIndex(x => !usedHero.has(x)); if (hi > 0) c.unshift(c.splice(hi, 1)[0]); if (c[0]) usedHero.add(c[0]);
+    picks[e.id] = c.slice(0, 3).map(f => ({ f, cap: '' }));
   }
   store('picks.json', picks);
   const n = Object.values(picks); console.log('events with ≥1 picture:', n.filter(x => x.length).length, '/', n.length, ' ≥2:', n.filter(x => x.length > 1).length);
 }
+
 
 export const imgName = f => crypto.createHash('md5').update(f).digest('hex').slice(0, 12) + '.webp';
 function thumbUrl(f, w) {
