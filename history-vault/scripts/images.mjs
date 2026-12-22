@@ -41,7 +41,8 @@ const claimsOf = (ent, p) => (ent?.claims?.[p] || []).filter(c => c.rank !== 'de
 // Picture lookup via the English Wikipedia API: the article's lead image (pageimages) + other images in the article.
 const SKIP = /(logo|icon|flag[ _]of|coat[ _]of[ _]arms|symbol|wiki|commons-|edit-|question[ _]book|portal|crystal|nuvola|ambox|padlock|disambig|stub|emblem|seal[ _]of|signature|locator|blank|map[ _]legend|\.svg$|\.gif$|\.ogg$|\.oga$|\.webm$|\.ogv$|\.tif+$|\.pdf$|\.djvu$|\.mid$|\.wav$|\.mp3$)/i;
 async function lookup() {
-  const evs = events(); const wp = load('enwiki.json', {}); // wiki title -> {lead, imgs[]}
+  const ALT = JSON.parse(fs.readFileSync(path.join(ROOT, 'alt-pictures.json'), 'utf8'));
+  const evs = events().map(e => ({ ...e, wiki: ALT[e.wiki] || e.wiki })); const wp = load('enwiki.json', {}); // wiki title -> {lead, imgs[]}
   const todo = [...new Set(evs.map(e => e.wiki))].filter(t => !(t in wp));
   console.log('Wikipedia lookups needed:', todo.length);
   for (let i = 0; i < todo.length; i += 50) {
