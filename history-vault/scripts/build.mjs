@@ -39,6 +39,11 @@ for (const x of out) {
 for (const x of out) { let k = x, n = 0; while (k && k.par && n++ < 40) k = out.find(o => o.id === k.par); if (n >= 40) x.par = null }
 out.sort((a, b) => a.e - b.e || a.b - b.b || a.y - b.y);
 for (const [k, v] of Object.entries(bodies)) fs.writeFileSync(path.join(DATA, 'b' + k + '.json'), JSON.stringify(v));
+// picture packs: one file per branch mapping img/<hash>.webp -> data URI (the artifact host allows few files, so pictures travel in packs)
+const packs = {};
+for (const x of out) for (const pic of x.pics) (packs[x.e + '-' + x.b] ||= {})[pic.src] ||= 'data:image/webp;base64,' + fs.readFileSync(path.join(SITE, pic.src)).toString('base64');
+for (const f of fs.readdirSync(DATA)) if (/^p\d+-\d+\.json$/.test(f)) fs.unlinkSync(path.join(DATA, f));
+for (const [k, v] of Object.entries(packs)) fs.writeFileSync(path.join(DATA, 'p' + k + '.json'), JSON.stringify(v));
 fs.writeFileSync(path.join(DATA, 'index.json'), JSON.stringify({ eras, events: out, words: totalWords }));
 console.log('events', out.length, 'words', totalWords, 'min words', Math.min(...out.map(x => x.w)), 'without pictures', missingPics,
   'pictures', out.reduce((s, x) => s + x.pics.length, 0));

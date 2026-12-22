@@ -313,6 +313,10 @@ function md(s) {
     if (list) flush(); para.push(l) }
   flush(); return out.join('');
 }
+const packCache = new Map();
+function packFor(n) { const k = n.e + '-' + n.b; if (!packCache.has(k)) packCache.set(k, getJSON('data/p' + k + '.json').catch(e => { packCache.delete(k); throw e })); return packCache.get(k) }
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+async function fillPics(n, tok) { try { const pk = await packFor(n); if (tok !== openTok) return; document.querySelectorAll('#art img[data-src]').forEach(im => { const u = pk[im.dataset.src]; if (u) { im.src = u; im.removeAttribute('data-src') } }) } catch (e) { console.warn(e) } }
 async function bodyFor(n) { const k = n.e + '-' + n.b; if (!bodyCache.has(k)) bodyCache.set(k, getJSON('data/b' + k + '.json').catch(e => { bodyCache.delete(k); throw e })); return (await bodyCache.get(k))[n.ev.id] || '' }
 const commons = f => 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f.replace(/ /g, '_'));
 const credit = (p, title) => (p.cap ? esc(p.cap) + ' · ' : '') + '<a href="' + commons(p.file) + '" target="_blank" rel="noopener">Wikimedia Commons</a>';
@@ -327,17 +331,18 @@ async function openEvent(i, opts = {}) {
   const pics = ev.pics || []; const par = nodes[n.par]; const kids = n.kids.map(k => nodes[k]);
   const famBtn = m => '<button data-i="' + m.i + '" style="--c:' + m.col + '">' + esc(m.label) + (m.ev ? ' · ' + esc(fmtYear(m.ev.y)) : '') + '</button>';
   $('#art').innerHTML =
-    (pics[0] ? '<figure id="hero"><img src="' + esc(pics[0].src) + '" alt="' + esc(pics[0].cap || ev.t) + '"><figcaption>' + credit(pics[0], ev.t) + '</figcaption></figure>' : '') +
+    (pics[0] ? '<figure id="hero"><img src="' + BLANK + '" data-src="' + esc(pics[0].src) + '" alt="' + esc(pics[0].cap || ev.t) + '"><figcaption>' + credit(pics[0], ev.t) + '</figcaption></figure>' : '') +
     '<div class="ah"><div class="meta">' + esc(ev.d) + '<span>' + esc(ev.pl) + '</span></div><h2>' + esc(ev.t) + '</h2></div>' +
     '<div id="fam"><div class="row"><span>Descends from</span>' + (par.kind === 'ev' ? famBtn(par) : '<button data-br="' + n.e + ',' + n.b + '" style="--c:' + n.col + '">' + esc(br.name) + '</button>') + '</div>' +
     (kids.length ? '<div class="row"><span>Led to</span>' + kids.map(famBtn).join('') + '</div>' : '') + '</div>' +
     '<div id="body"><p style="color:var(--faint)">Opening file…</p></div>' +
-    (pics.length > 1 ? '<div class="gal">' + pics.slice(1).map(p => '<figure><img loading="lazy" src="' + esc(p.src) + '" alt="' + esc(p.cap || ev.t) + '"><figcaption>' + credit(p, ev.t) + '</figcaption></figure>').join('') + '</div>' : '') +
+    (pics.length > 1 ? '<div class="gal">' + pics.slice(1).map(p => '<figure><img src="' + BLANK + '" data-src="' + esc(p.src) + '" alt="' + esc(p.cap || ev.t) + '"><figcaption>' + credit(p, ev.t) + '</figcaption></figure>').join('') + '</div>' : '') +
     '<div class="foot"><span>' + ev.w.toLocaleString() + ' words · ' + esc(ev.file.split('/').pop()) + '</span><a href="https://en.wikipedia.org/wiki/' + encodeURIComponent(ev.wiki.replace(/ /g, '_')) + '" target="_blank" rel="noopener">Wikipedia article</a></div>';
   $('#art').scrollTop = 0;
   const sib = branchSiblings(n), si = sib.indexOf(n), pv = sib[si - 1], nx = sib[si + 1];
   const nb = (b, m, lab) => { b.disabled = !m; b.innerHTML = m ? lab + '<b>' + esc(m.label) + '</b>' : lab + '<b>—</b>'; b.onclick = () => m && openEvent(m.i) };
   nb($('#pPrev'), pv, 'Earlier'); nb($('#pNext'), nx, 'Later');
+  fillPics(n, tok);
   const wasOpen = panel.classList.contains('open'); panel.classList.add('open'); document.body.classList.add('reading');
   if (location.hash.slice(1) !== ev.id) history.replaceState(null, '', '#' + ev.id);
   if (!opts.noFly) setTimeout(() => flyToNode(i, wasOpen ? 1.1 : 1.4), wasOpen ? 0 : 60);

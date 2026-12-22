@@ -86,6 +86,7 @@ a{color:var(--cy)}
 #art{flex:1;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(134,236,255,.25) transparent}
 #hero{margin:0;position:relative;background:#05090c}
 #hero img{display:block;width:100%;max-height:340px;object-fit:cover}
+img[data-src]{min-height:240px;background:linear-gradient(100deg,#0b1218 30%,#16212b 50%,#0b1218 70%) 0 0/200% 100%;animation:shim 1.4s linear infinite}@keyframes shim{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){img[data-src]{animation:none}}
 #hero figcaption,.gal figcaption{font:400 11.5px/1.4 Inter;color:var(--faint);padding:6px 22px 0}
 #hero figcaption a,.gal figcaption a{color:var(--faint)}
 .ah{padding:18px 24px 0}
